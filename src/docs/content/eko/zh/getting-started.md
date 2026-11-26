@@ -1,6 +1,6 @@
-# Eclip 快速开始
+# Echo 快速开始
 
-本页是经过审阅的快速开始投影；精确配置、构建与打包行为以 Eclip 仓库长期维护的文档为准。
+本页是经过审阅的快速开始投影；精确配置、构建与打包行为以 Echo 仓库长期维护的文档为准。
 
 ## 前置条件
 
@@ -23,7 +23,7 @@ cd echo-agent-cli
 
 构建前请阅读[当前依赖风险说明](https://github.com/EchoYue-lp/echo-agent-cli/blob/main/docs/zh/adr/0062-current-five-risk-binding.md)。本次接受仅绑定其中列出的精确源码与锁文件，五项既有风险仍未修复；后续源码或依赖变化需要重新评估。风险门禁通过也不代表安装包已经完成原生验收或发布。
 
-在 GUI 设置中配置 provider 与 model，也可以使用 `./eko.yaml` 或 `~/.eko/config.yaml`。API key 应放在配置引用的环境变量中，不要把 secret 写进配置文件。
+在 GUI 设置中配置 provider 与 model，也可以使用 `./eko.yaml` 或 `~/.echo/config.yaml`。API key 应放在配置引用的环境变量中，不要把 secret 写进配置文件。
 
 ## 启动 GUI
 
@@ -49,7 +49,7 @@ cargo gui-bundle
 例如在 macOS 本机构建后，从生成的完整应用包启动：
 
 ```bash
-open target/release/bundle/macos/Eclip.app
+open target/release/bundle/macos/Echo.app
 ```
 
 包格式和声明版本不代表已经发布。当前本机 arm64 App 的验收不覆盖 Intel、Windows 或正式分发签名／公证；
@@ -104,6 +104,6 @@ SSH 登录、远端目录验证与真实文件/命令执行各有独立结果；
 
 ## 本地数据
 
-Eclip 默认使用 `~/.eko/`，可通过 `EKO_DATA_DIR` 覆盖。每个工作空间的 conversation、TaskRuntime journal、memory、artifact 和 trace 属于本机产品数据，与本地或远端的项目代码位置分开。Eclip 不启用 SQLite。
+Echo 默认使用 `~/.echo/`，可通过 `EKO_DATA_DIR` 覆盖。会话、运行状态和记忆保存在所属作用域的本机 SQLite 数据库。附件与大型工具产物保留在应用托管目录，项目代码可以位于本地或远端。详见[本地数据](/eko/docs/storage)。
 
-更完整的构建、配置与平台打包命令以 [Eclip README](https://github.com/EchoYue-lp/echo-agent-cli#readme) 为准。
+更完整的构建、配置与平台打包命令以 [Echo README](https://github.com/EchoYue-lp/echo-agent-cli#readme) 为准。

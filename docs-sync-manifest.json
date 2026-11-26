@@ -1680,7 +1680,7 @@
   "applicationProjection": {
     "repository": "https://github.com/EchoYue-lp/echo-agent-cli",
     "reviewedRevision": "233516378c2b3e8e552ee0842cc8001bdfc6c407",
-    "status": "source-reviewed-with-execution-limitations",
+    "status": "source-correction-pending-source-review",
     "authority": "2026-11-09 最终实际 main 来源：Framework 3413d64dae23353c6d02c546ac374deded855827、CLI 233516378c2b3e8e552ee0842cc8001bdfc6c407。沿原 canonical collector 重新核对完整干净来源与固定 Git blob、应用 parity；框架镜像逐字同步，应用中文 ADR0055/0062 的实际后继摘要进入完整 sourceFiles。八页产品投影保持既有范围，中文页同步 SSH 输入/有界未知与当前精确依赖风险说明，历史英文页面不新增翻译，不新增应用 ADR 全文镜像。实际镜像、来源、投影和发现路由数量以本次生成产物记录，保原路由边界。五项风险仍未修复，精确人类接受及 scanner1/gate0 分列；网站全量 verify/audit、精确 main CI、综合 App、真实 GUI/手机/SSH 和发布分别验收，源码同步不代替运行或部署资格。",
     "sourceFiles": [
       {
@@ -2299,35 +2299,35 @@
     "files": [
       {
         "destination": "src/docs/content/eko/en/capabilities.md",
-        "sha256": "049e926edcabe84ef0df306e28cb05a091df2c00ceca2b82774051e26fd57fad"
+        "sha256": "eeec696968ca795b66f754711a6664ee1286be930f021746faf81a3df6ce259f"
       },
       {
         "destination": "src/docs/content/eko/en/getting-started.md",
-        "sha256": "3e7884bb9a9215e209380a64f9babd12ec145eab25fab457bd4e7d7fd59acbdf"
+        "sha256": "9be6e7a646a2dd8ee749dc01e5761a3b5ae26255059e2cb5b13599a98b110ff8"
       },
       {
         "destination": "src/docs/content/eko/en/overview.md",
-        "sha256": "c05815dc8a55087c590b3cea4f4007c5cb55beec9bc6efb35680f2b55df1bb0c"
+        "sha256": "ceaf67070bbc842b736eedb593d47a185236667ac066ad6cf2410bc04171c64c"
       },
       {
         "destination": "src/docs/content/eko/en/storage.md",
-        "sha256": "76c29de800ff12803f2cb3f5dd55c99e336d456416245d9cdad417ddc21b5844"
+        "sha256": "133874a646799b3271601783453c0e51adbc58293132804753cf786d1da01255"
       },
       {
         "destination": "src/docs/content/eko/zh/capabilities.md",
-        "sha256": "a2626aa5b39fa439d95e8c50f26f5840efaf74204b0a5dd9019ce157239ebde7"
+        "sha256": "3db6f5b64721be433a1b90416a788e5f651ca0570a1d806cfff7e7e93b1ddcc0"
       },
       {
         "destination": "src/docs/content/eko/zh/getting-started.md",
-        "sha256": "185d3c2c45078d5a42081f72d82eb3bbe303de15e5bb003f42b126d29362da65"
+        "sha256": "f8b60e6ed8f0825b11389e1d947183753eb76278570f850ff62319d3b795d1d2"
       },
       {
         "destination": "src/docs/content/eko/zh/overview.md",
-        "sha256": "6962a716545fbf600b4456401479da2e9e05f9f036979b06d7ea0f0c7304609e"
+        "sha256": "eb68b5f8379dc707f7cecd76f5bff202b522a779d79538cc32358d2d201f5313"
       },
       {
         "destination": "src/docs/content/eko/zh/storage.md",
-        "sha256": "ee879e4767f16504d6aed045145368e951f8642cdd0d20bc4dab0a340980ee7e"
+        "sha256": "c8ad7b19e0df94e4801bc1df69954bc4235ab2ad9d476120dff439cc6c70e24c"
       }
     ]
   }

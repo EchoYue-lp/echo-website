@@ -1,37 +1,38 @@
-# Eclip 本地数据
+# Echo 本地数据
 
-Eclip 面向用户自己的机器，产品层使用普通文件或内存保存状态，不启用 SQLite。framework 为其它消费者提供的 Store 实现是独立问题。
+Echo 运行在用户自己的机器上。当前源码的存储改造采用 SQLite 业务当前状态表，保存会话、恢复状态、任务、聊天控制、投递、定时触发、记忆演进、工具输出和 Trace；原先“不启用 SQLite”及“由 events.jsonl 恢复当前状态”的说明已过时。改造仍在最终集成与验收，不表示已发布或所有运行场景均已通过。
 
-## 数据职责
+## 状态与历史的职责
 
-- `FileConversationStore` 保存用户可见 conversation history；`FileRuntimeStateStore` 保存 framework Agent checkpoint。两者都不拥有 Task graph。
-- TaskRuntime `events.jsonl` 是 turn-run Goal、用户中途约束与正式任务执行状态的事实权威；`checkpoint.json`、`plan.json`、`run-state.json` 以及有界 artifact/review history segment 都是可重建投影或索引。
-- Task journal 保留 canonical 执行事实，包括中断请求以及结果缺省与显式 null 的区别。原 owner 的未结算 intent 跨重启保留，阻止该 run 重复执行，同时允许恢复其它无关 run。
-- 已确认物理执行完成但结算保存失败时，由同一 owner 仅重试结算持久化与确认，不重新运行 Agent 或工具；资源保留到匹配的完成事实获得持久确认。
-- 每个 store-backed turn 都急切绑定 TaskRun。typed execution provenance 区分内部 conversation turn 与 orchestrated run；普通 GUI 的无 plan 轻量回合保留 journal，但不进入任务 UI。IM／cron 的原 Run 即使没有 plan，也进入最近任务与历史，状态仍以原 Run 为准。
-- 普通 chat 同时使用独立 `ChatEventLog` 保存输入输出交付与 surface 重放。它和 TaskRuntime journal 可以关联同一 turn，但互不替代。
-- 当前格式的消息呈现、已保存公开图表和累计用量按原日志及来源坐标读取，不新增执行状态权威。保存确认后和冷恢复继续读取原事实；来源缺失或冲突时保留正文并提示详情未恢复，不从普通文本推测工具成功或图表。
-- 累计用量按实际调用和尝试去重，重复回放不重计，重试或失败中已经报告的消耗仍保留，主链与 Subagent 分列。导入或分叉的历史保留来源，源会话已有用量不作为目标会话的新消耗；缺失报告、价格或速度证据保留未知，统计不冒充金额账单。
-- 输入的持久接收、目标 TaskRun 绑定、进入上下文和执行/完成是不同事实。两份原 journal 不被描述为一个事务；durability 未确认时不冒已准入或重新投向另一个目标。
-- journal 保存完整 user steer 及来源与投递事实；近期四条短文或 400 字符预览不是完整历史。主模型结合历史理解输入，不另建要求解释器、GoalStore 或强制要求/计划/验收流水线。必要早期原文沿原引用与 `read_artifact` 恢复，canonical Goal 保持自己的 revision/hash；后继完整来源投影与冷重开读取资格仍须独立验证。
-- 每个 workspace 拥有本地 memory Store、一个 generation-bound `MemoryLayerManager` 和一个在 model safe point 消费的 immutable hot-memory projection。
-- AgentPool 在构建父 Agent、默认继承实例和 Fork 工厂前绑定同一 generation 的 Store；共享 Store 不等于共享可变对话上下文或执行实例，工作区与 Fork 隔离继续保留。
-- `enabled-skills.json` 是用户 Skill 启用状态的唯一持久事实，version 3 只保存 `{enabled}` flat map 并原子写入；当前项目 `.eko/skills/` 的项目 Skill 不写入该文件。Eclip 不再捆绑 Skill、生成默认启用集或注入 baseline，运行时 reconcile 只返回即时 target receipt，不保留 generation 或 repair debt。
-- artifact 与 trace 保持 workspace scope；trace 只用于诊断，不能判定 TaskRun 或 PlanTask 是否已提交。
-- GUI、IM 与 cron 通过同一应用核心访问这些权威。独立 TUI、REPL、CLI/JSONL 产品入口已退出；GUI 内置终端、Agent shell、MCP 与共享恢复继续保留，未新增另一套状态权威。
+- 会话和消息历史由 `SqliteConversationStore` 保存；ReAct 当前窗口和类型化 Agent checkpoint 由 `SqliteRuntimeStateStore` 保存。两者共享所属作用域的数据库 owner，但都不拥有任务图。
+- TaskRuntime 保留轻量 Run、目标说明、会话级 Todo、Agent session/invocation 和真实工具结果。结果由原执行路径保存，界面/Trace/通知只观察；不要求通用 Goal/Review/产物证明链。主 Agent 根据已保存的真实结果判断目标完成。进程重启后，失去执行者的旧运行标记为中断，新 Run 读取原会话和 Todo 接续。Framework 保留供独立消费者选用的 DAG。
+- 聊天输入、HITL、接纳、使用量和后台观察保存在聊天业务表。`ChatEventLog` 名称保留，变化记录用于有限订阅补读，不再要求文件 journal 才能恢复当前控制。
+- Agent/渠道投递保存稳定身份、当前状态和逐次尝试；cron 定义与触发实例分开保存。已开始但效果未知的外部发送保留 unknown，不因重启自动重发；同库相关状态通过同一事务提交。
+- 记忆 KV、技能候选、Curator、Review 和变更操作使用注入的 SQL 存储。恢复只处理未完成操作并核对原指纹，不把已结算历史重新覆盖到当前值。
+- 工具详情和输出片段按需读取；Trace 保存执行观察，仅用于诊断。后台回执、进入上下文、物理执行完成和最终持久确认仍是不同事实。保存或观察失败不会自动重跑已经接纳的命令。
 
-后台回执、输出与最终结算继续保存在原有记录中。拿到回执不等于命令已启动或完成，保存成功也不能替未知执行补造成功；结束或回收尚未确认时，系统保留原执行与恢复线索，不因保存或观察失败重跑已经接纳的命令。
+同一个 owner 只有在真实提交成功后才确认保存。输入、IM、cron 与 HITL 回复通过稳定身份处理必要入口重复；未确认、失败和缺失结果保持可见，不能补造成功。历史分页使用稳定消息身份与冻结快照；历史正文可读不等于模型恢复已就绪，来源或详情未加载也不等于不存在。
 
-较大对话的保存保留原始消息、已确认消息和恢复校验。保存异常仍如实记录为未完成或未知，不通过删减历史原件或放宽成功判定掩盖失败。
+## 数据根与保留的文件
 
-读取对话历史时，应用沿原始日志补齐所需的派生视图；无需裁剪的追加不预付这项维护。真正裁剪前仍须确认原始记录与耐久覆盖，投影失败时保留原段。此调度调整不减少历史内容，也不把保存失败改成成功。
+默认用户数据根是 `~/.echo/`，绝对 `EKO_DATA_DIR` 可以覆盖它。工作区业务状态位于按原工作区布局解析的本机 `state.sqlite`，SQLite 自身管理存在时的 WAL/SHM 文件。全局服务和工作区状态保持各自归属，切换界面不会把已接纳操作改投另一个数据根。
 
-默认产品数据根目录是 `~/.eko/`，可以用 `EKO_DATA_DIR` 覆盖。每个工作空间的 conversation、task、memory、artifact 与 trace 留在本机产品数据目录。
+SQLite 接管的是内部结构化业务持久化。用户规则、`MEMORY.md`、`learned-rules.md`、AGENTS/Skill/Hook 源文件、凭据与普通配置继续保留各自文件职责；附件、大型工具产物和普通文本诊断日志也可保留文件。用户自有 `.jsonl` 输入及外部网络/stdio 协议不因本次改造被删除。
 
-工作空间的项目代码位置可以是已有本地目录、新建目录或 SSH 远程目录。原 Workspace manifest 记录项目位置和验证后的执行身份；本机 `Workspace.root` 产品数据不是远端命令的工作目录。文件、Git/worktree 与 Agent 执行使用同一已捕获项目目标，不能因界面切换自动改投；未知写入也不能当作从未发生后重放。
+`enabled-skills.json` 只保存用户 Skill 的 `{enabled}` 选择；当前项目 `.echo/skills/` 的项目 Skill 不写入该文件。Echo 不生成内置 Skill baseline。Framework 为其它宿主保留合理文件/内存后端，不代表 Echo 可以通过默认构造或错误回退继续内部 JSONL 双写。
 
-本页是官网投影，不是 storage schema。Eclip persistence 文档与源码仓库仍是权威。
+工作空间的项目代码可以位于已有本地目录、新建目录或 SSH 远程目录；代码位置与本机产品数据根是两个职责。文件、Git 和 Agent 执行保持已捕获的项目身份，不因界面切换自动改投，也不把未知写入视作未发生。
 
-当前格式的只读 completion 查询使用同一已校验 journal projection 及其项目绑定；可选派生修复失败保留 degraded 诊断。损坏 journal、异项目绑定和真实耐久性欠账仍沿原边界拒绝，不能把缺失 checkpoint 或缓存当作执行事实。
+## 删除、备份与旧数据
 
-性能基线继续覆盖会话列表/搜索、任务列表/筛选、journal 冷恢复、完整记忆写入、GUI 列表及工具 schema/结果开销。测量必须绑定同源数据、源码/锁、规模和冷暖条件；准备就绪或被依赖阻塞的分类不算实测。当前没有据此发布性能保证或存储优化收益。
+删除协调记录、epoch 和清理步骤保存在业务库，原会话删除后仍保留未完成清理债务；迟到写入不能复活已退休代次。内容回收须核对当前窗口、Fork/Side、快照及未结算操作的引用，不能只凭界面不再显示就删除原件。
+
+一致备份需要包含 WAL 中已提交的内容，并核对数据库身份、完整性、外键和内容摘要；单独复制主库文件不能替代这一保证。默认应用包还包含托管附件、user-input 和工具输出清单；外部项目、用户数据库及远程环境列为依赖。恢复到新目标前完整验证包，安装后就是普通可写数据根，不在启动时对照旧快照 SHA 或全量扫描；旧托管文件按清单定位并在读取时校验。恢复不运行模型、工具或投递，单库快照不承诺与任意外部文件同时原子备份。
+
+本次只处理隔离新根与当前新格式。改名前的用户数据、旧 SQLite schema 和旧 checkpoint 原样保留，不自动读取、迁移、合并或清空；不以旧文件回读掩盖新库初始化失败。
+
+## 当前验收边界
+
+内部 JSONL 的创建、追加和恢复路径必须在真实生产装配的新数据根中核对，静态零引用或局部 Store 测试不能替代全应用验收。目前没有据此发布完整备份恢复、代表性性能矩阵、人工 GUI≤1秒或存储收益保证；最终源码门禁、新根能力、故障恢复、真实 Provider/手机、精确 main CI 与发布分别记录。
+
+本页是产品说明纠正，尚待源版本复审，不是存储 schema 或发布凭证。正式权威仍为 Echo 源仓的中文持久化说明、ADR 与实现；页面纠正不会重新签署旧来源版本或 Framework 文档同步资格。

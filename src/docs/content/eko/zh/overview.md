@@ -1,8 +1,8 @@
-# Eclip
+# Echo
 
-**/ˈɛk.lɪp/** · **EK-lip**
+**/ˈɛk.oʊ/** · **EK-oh**
 
-Eclip 是基于 echo-agent 构建的本地个人 AI 助理，以 GUI 为主入口，保留 IM 消息和 cron 定时任务作为后台触发方式。它们复用同一套会话、TaskRuntime、Subagent、工具、HITL 和记忆服务。
+Echo 是基于 echo-agent 构建的本地个人 AI 助理，以 GUI 为主入口，保留 IM 消息和 cron 定时任务作为后台触发方式。它们复用同一套会话、TaskRuntime、Subagent、工具、HITL 和记忆服务。
 
 当前源码已退出独立 TUI、REPL、CLI/JSONL 产品入口。GUI 内置终端、Agent shell 和独立 SDK Host stdio 继续保留；源码退出与新版安装包的实际运行验收分别核对。
 
@@ -10,15 +10,15 @@ Eclip 是基于 echo-agent 构建的本地个人 AI 助理，以 GUI 为主入�
 
 - 读取项目指令、文件和代码上下文
 - 调用工具、技能、hooks、插件和用户配置的 MCP server
-- 在一个 revisioned TaskRun graph 中组织有依赖的 `PlanTask` 与 Subagent 执行；framework `TaskStatus` 是执行权威，Todo 只是只读投影
-- 通过六个有界 `agent_*` 工具发现、检查、发送消息、follow up、等待与中断 Conversation Agent 或精确的 Task Subagent attempt
+- 由主智能体维护会话级 Todo、自行执行或按需委派独立 Subagent，并根据真实结果判断工作完成；同会话新 Run 可继续更新原 Todo，不建立应用 DAG
+- 通过六个有界 `agent_*` 工具发现、检查、发送消息、follow up、等待与中断 Conversation Agent 或精确的子调用 session/execution
 - 在已有本地文件夹、新建文件夹或 SSH 远程项目中工作；工作空间就是项目，任务与会话归属该工作空间
 - 从 GUI 管理已有 IM 渠道和定时任务；个人微信按源码提供扫码、必要数字确认与受限的本人私聊文字入口，实际登录和手机收件须分别验证
-- 跨重启恢复基于 cursor 的 Agent wait 与 TaskRun，保持 workspace 与原 TaskRun 身份；已结算执行以真实且已持久确认的结算回执为准
+- 跨重启读取已保存消息、Todo 与结果；失去执行 owner 的旧运行标为中断，使用新 Run 接续，不自动重发效果未知的写入
 - 执行结果尚不确定时保持非终态并保留原 owner；未知结果不授权重放或重复执行
-- 通过 scoped 应用权威控制 Skills、prepared Plugin generation、MCP、Hooks、Browser 与用户直接设置的工具可见性；Eclip 的 LSP 消费入口已退出
+- 通过 scoped 应用权威控制 Skills、prepared Plugin generation、MCP、Hooks、Browser 与用户直接设置的工具可见性；Echo 的 LSP 消费入口已退出
 - 在下一个 model safe point 向 primary、已有 pool Agent 和 future Agent 发布同一个 generation-bound hot memory
-- 用本地文件或内存保存对话、memory、task journal、checkpoint 与产品投影，不要求 SQLite
+- 用 SQLite 保存内部结构化会话、运行、Todo、工具结果和必要历史；配置、源文件、附件与大型输出保留各自文件职责
 
 任务可以继续思考或等待后台结果，这些等待本身不占实际命令的执行名额。前台 Shell、后台命令和代码执行共享本助理的同一执行上限；打开或切换工作空间不会另增名额，命令仍在原先选定的本地或远端目标执行。
 
@@ -38,4 +38,4 @@ Eclip 是基于 echo-agent 构建的本地个人 AI 助理，以 GUI 为主入�
 
 累计用量来自模型实际报告和原有日志；缓存率按已报告的输入加权，缺少可靠速度或费用证据时保留未知。分叉继承的历史不会再次计入目标会话的新消耗。这些观测不承诺固定缓存率、速度或节省费用。
 
-官网是经过审阅的产品事实投影，不定义 Eclip 行为或公共 API。实现与配置以 [Eclip 源码仓库](https://github.com/EchoYue-lp/echo-agent-cli)、其中长期维护的文档和 ADR 为准。
+官网是经过审阅的产品事实投影，不定义 Echo 行为或公共 API。实现与配置以 [Echo 源码仓库](https://github.com/EchoYue-lp/echo-agent-cli)、其中长期维护的文档和 ADR 为准。

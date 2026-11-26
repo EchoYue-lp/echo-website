@@ -1,9 +1,9 @@
-# Eclip Getting Started
+# Echo Getting Started
 
 > **历史英文参考**
 > 本页保留旧版产品说明；当前产品请阅读[中文说明](/eko/docs/getting-started)。下文不是当前中文主维护文档的同步译文。
 
-This page is a reviewed quick-start projection. Use the maintained Eclip repository docs as the authority for exact configuration, build, and packaging behavior.
+This page is a reviewed quick-start projection. Use the maintained Echo repository docs as the authority for exact configuration, build, and packaging behavior.
 
 ## Prerequisites
 
@@ -20,7 +20,7 @@ cargo fetch
 ```
 
 Create a provider and model in the GUI, or prepare `./eko.yaml` or
-`~/.eko/config.yaml`.
+`~/.echo/config.yaml`.
 
 ## Launch the GUI
 
@@ -44,7 +44,7 @@ waiting for the model or tools. It does not mean execution or task completion.
 Preparation or admission failure preserves the draft, and late results do not
 clear a newer draft after navigation or editing. Stop remains a separate action.
 
-Eclip is a local personal assistant running on the user's machine. The approved
+Echo is a local personal assistant running on the user's machine. The approved
 target has one GUI product entry, with IM messages and cron as retained background
 triggers. GUI terminals, Agent shell tools, desktop launch arguments and the
 independent SDK Host stdio protocol remain valid capabilities.
@@ -57,6 +57,6 @@ This documentation change does not delete any runtime entry or protocol.
 
 ## Local data
 
-Eclip uses `~/.eko/` by default and accepts `EKO_DATA_DIR` as an override. User rules, memory, conversations and journals remain local. Eclip does not enable SQLite.
+Echo uses `~/.echo/` by default and accepts `EKO_DATA_DIR` as an override. Echo stores conversations, runtime state, and memory in the local SQLite database. Application-managed attachments and large tool outputs can remain files.
 
-Use the [Eclip README](https://github.com/EchoYue-lp/echo-agent-cli#readme) as the source of truth for complete build, configuration, and platform packaging commands.
+Use the [Echo README](https://github.com/EchoYue-lp/echo-agent-cli#readme) as the source of truth for complete build, configuration, and platform packaging commands.

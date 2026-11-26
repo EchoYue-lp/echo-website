@@ -1,10 +1,10 @@
-# Eclip 能力边界
+# Echo 能力边界
 
-Eclip 是基于 `echo-agent` 构建的本地个人 AI 助理。以下内容说明当前源码的能力与边界，不构成性能或验收承诺：结果与持续时长取决于模型配置、工具、来源可用性和本机环境。
+Echo 是基于 `echo-agent` 构建的本地个人 AI 助理。以下内容说明当前源码的能力与边界，不构成性能或验收承诺：结果与持续时长取决于模型配置、工具、来源可用性和本机环境。
 
 ## Coding
 
-编码工作使用文件操作、交互式 Shell、Git、隔离 Worktree 和边界明确的 Subagent。工作空间支持已有本地目录、新建目录与 SSH 项目；项目文件和 Agent 命令使用绑定的同一真实目标。Eclip 的 LSP 消费入口及框架的 A2A/LSP 实现已从当前源码退役；MCP、IM、cron、GUI 内置终端、Agent shell 和独立 SDK Host stdio 继续保留。源码退出与各消费者、原生宿主和发布验收分别核对，历史说明见 [LSP 退役与恢复](/docs/lsp)和 [A2A 退役与恢复](/docs/a2a-protocol)。
+编码工作使用文件操作、交互式 Shell、Git、隔离 Worktree 和边界明确的 Subagent。工作空间支持已有本地目录、新建目录与 SSH 项目；项目文件和 Agent 命令使用绑定的同一真实目标。Echo 的 LSP 消费入口及框架的 A2A/LSP 实现已从当前源码退役；MCP、IM、cron、GUI 内置终端、Agent shell 和独立 SDK Host stdio 继续保留。源码退出与各消费者、原生宿主和发布验收分别核对，历史说明见 [LSP 退役与恢复](/docs/lsp)和 [A2A 退役与恢复](/docs/a2a-protocol)。
 
 SSH 命令保留原输入、正常输出与退出状态。取消或超时后会在观察期限内结束等待；远端脚本派生的子进程仍可能运行并持有输出管道，此时保留未知状态与原执行记录，继续跟踪实际结束和回收。重新执行前先核对远端状态，避免重复副作用。精确边界见[项目工作空间 ADR 0055](https://github.com/EchoYue-lp/echo-agent-cli/blob/main/docs/zh/adr/0055-project-workspaces.md)；源码和本地验证不代替真实 SSH 或新版 App 验收。
 
@@ -42,7 +42,7 @@ SSH 命令保留原输入、正常输出与退出状态。取消或超时后会�
 
 启用续接的长任务还会在原 Goal 上下文中收到轮次收尾提示：简短说明本轮推进、实际证据及验证层级、剩余义务、障碍与下一步；没有新增验收证据时明确说明。总 Goal 对模型只读，每轮执行重点可变，用户明确指定的输出格式继续适用。该能力是模型行为提示策略，实际遵循情况须单独验收；总结文字不代替运行时完成回执，也不新增独立反思模型调用。
 
-任务关系只有一个权威：revisioned `TaskRun -> PlanTask -> SubagentRun` graph。framework `TaskStatus` 管执行状态，Plan 是可编辑 artifact，Todo 是只读展示投影。同一 run 内的依赖使用 `PlanRevision.tasks[].depends_on`；Eclip 不维护第二套跨 run 依赖图。
+Echo 已确认采用个人桌面轻量设计：由主智能体理解目标、维护同会话跨 Run 共享的 Todo、自行工作或按需委派，并依据真实结果判断完成；同一子会话可以继续相关工作，一项 Todo 可以对应多个调用。运行时保留原资源、权限、消息/HITL、取消、恢复和真实物理结算；测试或 review 作为普通工作按需实际执行，失败和未执行情况如实显示；不设通用 Goal/Review/产物证明门禁。Todo 完成、调用 outcome、TaskRun 结算和投递状态分别表达事实，不另建依赖图、Workflow 引擎或人工协作组控制台。Framework 的独立可选 DAG 继续保留。当前源码的应用执行沿普通会话和委派入口运行。安装包与人工 GUI 的验收单独进行。
 
 默认仅主智能体可派发首层 Subagent，首层不能继续派发，即额外嵌套深度为 0。GUI 以“最大 Subagent 总层数”配置同一规则：默认 1、可选 1—3，主智能体为第 0 层，绝不准入第 4 层。修改只影响新 run/turn；已有 TaskRun、新增任务、重试与恢复继续原绑定。
 
@@ -50,7 +50,7 @@ SSH 命令保留原输入、正常输出与退出状态。取消或超时后会�
 
 ## Context 压缩
 
-Eclip 默认通过 `compress_window: 0` 使用模型窗口 25%、至多 20K token 的近期原文预算。压缩保留 canonical 指令与最新用户请求，工具调用与结果成组处理。活跃任务的 goal 和恢复约束从 TaskRuntime 重建，完整历史仍保存在 ConversationStore。显式正数窗口选择旧消息条数上限；adaptive 策略继续使用自己的 L1-L5 配置。
+Echo 默认通过 `compress_window: 0` 使用模型窗口 25%、至多 20K token 的近期原文预算。压缩保留 canonical 指令与最新用户请求，工具调用与结果成组处理。活跃任务的 goal 和恢复约束从 TaskRuntime 重建，完整历史仍保存在 ConversationStore。显式正数窗口选择旧消息条数上限；adaptive 策略继续使用自己的 L1-L5 配置。
 
 普通 Steer 由主模型结合历史理解，并在执行中按需调整计划；不先调用独立模型解释意图，也不强制串联“有效要求更新 → 计划调整 → 验收调整”。新输入不会自动改写 Goal。同一 TaskRun 只有一个 Goal：没有 Goal 时智能体可初始化；已有 Goal 的更新、结束和删除由用户显式操作，沿原 revision/CAS 与安全点处理。普通取消执行保留历史 Goal，不等于删除目标原文。
 
@@ -60,7 +60,7 @@ Eclip 默认通过 `compress_window: 0` 使用模型窗口 25%、至多 20K toke
 
 当前源码分别保留 reasoning、助手正文、工具调用及结果和运行时执行状态；进度或一段文字结束不等于整个执行完成。最终候选仍须经过已配置校验、Stop Hook、持久化与真实结算，才可发布成功；Agent 执行结束与整个 TaskRun 目标完成分别判断。
 
-框架当前源码不再注册内置 `think` / `final_answer` 控制工具，也不再要求工具调用前输出强制分析。Eclip 的 GUI、IM 与 cron 消费原生消息，删除旧 Token／Think 事件的专用分支；模型的原生 reasoning、普通助手正文和运行时最终通知继续保留。60 秒进度提醒只统计原 sink 已接受的公开正文与确认回答，Reasoning、候选和工具日志不重置计时。
+框架当前源码不再注册内置 `think` / `final_answer` 控制工具，也不再要求工具调用前输出强制分析。Echo 的 GUI、IM 与 cron 消费原生消息，删除旧 Token／Think 事件的专用分支；模型的原生 reasoning、普通助手正文和运行时最终通知继续保留。60 秒进度提醒只统计原 sink 已接受的公开正文与确认回答，Reasoning、候选和工具日志不重置计时。
 
 IM 保持原消息顺序：已确认正文之后发生清理失败或执行未结算，正文仍可见，执行结果继续保留失败或未知。错误不能越过原队列中已经接受的有限正文前缀；这不等待未知 owner 的 EOF，也不制造完成。普通 turn 取消保留 IM service，真正停止 service 后停止发送并排空原投影；发送 Accepted 仍不等于手机收到。新版原生窗口、真实平台、SDK 正式依赖修订和发布继续分别验收。
 
@@ -76,11 +76,11 @@ builtin、plugin、direct、planned、fork、teammate、team member 与 primary 
 
 ## 确定性 CommandCell watch
 
-`watch_cell` 使用 framework `CommandCellWatcher` retained 一个后台 command、drain byte cursor，并在不派发 model 或 Subagent 的前提下发布 typed terminal truth。Eclip 只增加 exact workspace/conversation/root identity、generation 幂等、durable Ready/delivery/ack fact、恢复与共享 surface projection。interrupt watch 不会停止底层 command。
+`watch_cell` 使用 framework `CommandCellWatcher` retained 一个后台 command、drain byte cursor，并在不派发 model 或 Subagent 的前提下发布 typed terminal truth。Echo 只增加 exact workspace/conversation/root identity、generation 幂等、durable Ready/delivery/ack fact、恢复与共享 surface projection。interrupt watch 不会停止底层 command。
 
 ## Local application core
 
-GUI、IM 与 cron 使用共享应用核心，不各自装配另一份 task、recovery、pool 或 maintenance runtime。当前源码已退出独立 TUI、REPL、CLI/JSONL 产品入口，保留 GUI 内置终端、Agent shell、MCP 和独立 SDK Host stdio。会话与运行时状态使用本机文件或内存，Eclip 不需要 SQLite。
+GUI、IM 与 cron 使用共享应用核心，不各自装配另一份 task、recovery、pool 或 maintenance runtime。当前源码已退出独立 TUI、REPL、CLI/JSONL 产品入口，保留 GUI 内置终端、Agent shell、MCP 和独立 SDK Host stdio。会话、运行状态和必要历史保存在本机 SQLite，由各自所属作用域管理。
 
 ## GUI 渠道与定时任务
 
@@ -92,9 +92,11 @@ GUI、IM 与 cron 使用共享应用核心，不各自装配另一份 task、rec
 
 ## Extension 控制
 
-Skills、Plugins、MCP servers、Hooks 与 Browser 控制使用同一个应用核心权威。Eclip 只消费用户安装到 `~/.eko/skills/` 的独立 Skill、当前项目 `.eko/skills/` 的项目 Skill 与 Plugin generation 提供的 Skill，不再捆绑 catalog、默认启用集、baseline 或 Tauri Skill resource。`enabled-skills.json` version 3 只保存用户 Skill 的 `{enabled}` 选择；项目根到当前工作目录的 `AGENTS.md` 链进入同一 instruction projection。相同名称按项目 Skill、Plugin Skill、用户 Skill 优先。typed receipt 返回 settled 或 degraded，下一次操作、重启或 workspace load 会重新收敛。
+Skills、Plugins、MCP servers 与 Hooks 使用同一个应用核心权威。Echo 只消费用户安装到 `~/.echo/skills/` 的独立 Skill、当前项目 `.echo/skills/` 的项目 Skill 与 Plugin generation 提供的 Skill，不再捆绑 catalog、默认启用集、baseline 或 Tauri Skill resource。`enabled-skills.json` version 3 只保存用户 Skill 的 `{enabled}` 选择；项目根到当前工作目录的 `AGENTS.md` 链进入同一 instruction projection。相同名称按项目 Skill、Plugin Skill、用户 Skill 优先。typed receipt 返回 settled 或 degraded，下一次操作、重启或 workspace load 会重新收敛。
 
-portable Plugin component 只解析一次，形成不可变 framework `PreparedPluginSet`。Eclip 捕获精确 workspace target，增加 executable Subagent、scoped monitor、theme 与 output style 产品策略。rollback 使用 prepared generation，不重新读取可能已变化的文件。
+浏览器自动化通过用户自行配置的 MCP 服务提供；应用不再内置或自动启动 Playwright MCP。
+
+portable Plugin component 只解析一次，形成不可变 framework `PreparedPluginSet`。Echo 捕获精确 workspace target，增加 executable Subagent、scoped monitor、theme 与 output style 产品策略。rollback 使用 prepared generation，不重新读取可能已变化的文件。
 
 插件变更已提交但部分组件未启用时，插件页会刷新实际列表与配置，并提示相关诊断。真正失败、回滚或仅验证不会显示为已提交；切换页面或工作空间后，迟到结果不会覆盖当前内容。
 
@@ -108,4 +110,4 @@ portable Plugin component 只解析一次，形成不可变 framework `PreparedP
 
 类别开关只操作当前目录中的可选工具；系统必需工具显示锁定原因，直接调用关闭接口也会被后端拒绝。分类和必需标记不扩大只读或允许工具范围。选择只影响后续运行，当前运行保持已捕获的工具快照；批量操作逐项反馈，部分失败会保留，不承诺原子完成或跨重启保存。用户主动打开终端或连接 MCP 继续沿原交互入口处理。
 
-以上内容是经过审阅的源码行为摘要；精确配置、命令与合同仍以 Eclip 仓库为准。
+以上内容是经过审阅的源码行为摘要；精确配置、命令与合同仍以 Echo 仓库为准。
