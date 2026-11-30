@@ -45,7 +45,7 @@ const pngIcon = manifest.icons?.find(
   (icon) => icon.src === '/app-icon.png' && icon.sizes === '256x256' && icon.type === 'image/png',
 );
 if (!pngIcon) {
-  throw new Error('manifest.webmanifest must declare the real 256x256 Eclip application icon');
+  throw new Error('manifest.webmanifest must declare the real 256x256 Echo application icon');
 }
 await access(path.join(publicDir, 'app-icon.png'), constants.R_OK);
 
@@ -109,7 +109,7 @@ if (/^Disallow:/m.test(robots) || !robots.includes('Sitemap: https://echo-agent.
   throw new Error('robots.txt must allow crawlers and name the canonical sitemap');
 }
 
-for (const requiredFact of ['echo-agent', 'Eclip', '/en/eko/docs/capabilities']) {
+for (const requiredFact of ['echo-agent', 'Echo', '/en/eko/docs/capabilities']) {
   if (!llms.includes(requiredFact) || !llmsFull.includes(requiredFact)) {
     throw new Error(`LLM discovery files are missing ${requiredFact}`);
   }

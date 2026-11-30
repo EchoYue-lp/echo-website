@@ -1,7 +1,7 @@
 {
   "name": "Echo Agent",
   "short_name": "Echo",
-  "description": "echo-agent framework and Eclip local personal assistant",
+  "description": "echo-agent framework and Echo local personal assistant",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b0d0c",

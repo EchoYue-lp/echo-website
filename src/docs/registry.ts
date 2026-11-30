@@ -363,7 +363,7 @@ export const frameworkDocCategories: DocCategory[] = [
 
 export const ekoDocCategories: DocCategory[] = [
   {
-    title: { zh: 'Eclip', en: 'Eclip' },
+    title: { zh: 'Echo', en: 'Echo' },
     icon: 'monitor',
     docs: [
       {

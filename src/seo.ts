@@ -43,24 +43,24 @@ export const metadata: Record<Product, Record<'home' | 'docs', Record<Language, 
   eko: {
     home: {
       zh: {
-        title: 'Eclip - 本地个人 AI 助理',
+        title: 'Echo - 本地个人 AI 助理',
         description:
-          'Eclip 是面向 Coding、数据处理与分析、学术研究、生物医学文献研究和数十小时长程任务的本地个人 AI 助理。',
+          'Echo 是面向 Coding、数据处理与分析、学术研究、生物医学文献研究和数十小时长程任务的本地个人 AI 助理。',
       },
       en: {
-        title: 'Eclip - Local Personal AI Assistant',
+        title: 'Echo - Local Personal AI Assistant',
         description:
-          'Eclip is a local personal AI assistant for coding, data processing and analysis, academic and biomedical literature research, and long-horizon tasks designed to run for hours.',
+          'Echo is a local personal AI assistant for coding, data processing and analysis, academic and biomedical literature research, and long-horizon tasks designed to run for hours.',
       },
     },
     docs: {
       zh: {
-        title: 'Eclip 文档',
-        description: 'Eclip 的安装、启动与本地数据说明。',
+        title: 'Echo 文档',
+        description: 'Echo 的安装、启动与本地数据说明。',
       },
       en: {
-        title: 'Eclip Documentation',
-        description: 'Installation, startup, and local data guidance for Eclip.',
+        title: 'Echo Documentation',
+        description: 'Installation, startup, and local data guidance for Echo.',
       },
     },
   },
@@ -124,7 +124,7 @@ export function structuredData(route: StructuredDataRoute): object {
           }
         : {
             '@type': 'SoftwareApplication',
-            name: 'Eclip',
+            name: 'Echo',
             description: route.description,
             applicationCategory: 'DeveloperApplication',
             license: 'https://opensource.org/licenses/MIT',
@@ -156,7 +156,7 @@ export function structuredData(route: StructuredDataRoute): object {
           {
             '@type': 'ListItem',
             position: 1,
-            name: route.product === 'eko' ? 'Eclip' : 'echo-agent',
+            name: route.product === 'eko' ? 'Echo' : 'echo-agent',
             item: `${origin}${withLanguage(route.product === 'eko' ? '/eko' : '/', route.language)}`,
           },
           {
@@ -206,7 +206,7 @@ export function getDocPageMetadata(
   language: Language,
   doc: DocEntry,
 ): PageMetadata {
-  const productName = product === 'eko' ? 'Eclip' : 'echo-agent';
+  const productName = product === 'eko' ? 'Echo' : 'echo-agent';
   return {
     title: `${doc.title[language]} | ${productName} ${language === 'zh' ? '文档' : 'Documentation'}`,
     description:

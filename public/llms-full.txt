@@ -1,6 +1,6 @@
 # Echo Agent
 
-> Official discovery index for echo-agent and Eclip. Chinese routes are the default; English routes use `/en`.
+> Official discovery index for echo-agent and Echo. Chinese routes are the default; English routes use `/en`.
 
 # echo-agent
 Build agents from explicit, composable runtime parts.
@@ -19,22 +19,22 @@ Every item below corresponds to code and documentation in the echo-agent workspa
 - Tasks and Subagents: Model task graphs and delegate bounded work through one Subagent vocabulary.
 - Open integration boundaries: Connect MCP, channels, hooks, and tracing through optional adapters.
 
-# Eclip
+# Echo
 Hear your voice. Let ideas leap.
-Eclip is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.
+Echo is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.
 ## Purpose-built local workspaces
 In the GUI, a Workspace is a project. New task opens a conversation draft in the selected Workspace without creating a directory. Use the Workspace menu to select an existing local folder, create a folder, or open an SSH device and remote project directory.
-- Workspace: A Workspace is a project. User rules, memory, conversations and journals remain local.
+- Workspace: A Workspace is a project. Conversations and runtime state stay in the local SQLite database.
 - Research trail: Sources + artifacts. Research connectors and workspaces keep sources, entities, citations, and outputs visible.
 - Long horizon: Budget + checkpoint + resume. Task runtime state supports scheduled, pausable, and resumable work on the local machine.
-## Work Eclip is designed to carry
+## Work Echo is designed to carry
 Each capability below is grounded in a production binding in the current application code. Duration and results depend on configuration, models, tools, and source availability.
 - Coding: Work with files, shells, Git, isolated worktrees, and bounded Subagent runs.
 - Data processing and analysis: Use data workspaces and Polars-backed tools with reviewable Python or R scripts, manifests, and artifacts.
 - Academic research: Search arXiv and Semantic Scholar, work with Zotero, and retain sources in a research workspace.
 - Biomedical literature research: Search PubMed and Europe PMC and organize biomedical entities and sources for literature synthesis, not diagnosis.
 - Tens-of-hours long-horizon tasks: TaskRuntime, checkpoints, pause and resume, budgets, and scheduling support work designed to continue for hours or tens of hours.
-- Local personal AI assistant: Eclip is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.
+- Local personal AI assistant: Echo is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.
 
 ## Documentation
 - echo-agent 文档: https://echo-agent.dev/docs
@@ -205,11 +205,11 @@ Each capability below is grounded in a production binding in the current applica
 - 技能系统指南 | echo-agent 文档: https://echo-agent.dev/docs/skill-system-guide
 - LSP退役与历史恢复 | echo-agent 文档: https://echo-agent.dev/docs/lsp
 - A2A退役与历史恢复 | echo-agent 文档: https://echo-agent.dev/docs/a2a-protocol
-- Eclip 文档: https://echo-agent.dev/eko/docs
-- 产品概述 | Eclip 文档: https://echo-agent.dev/eko/docs/overview
-- 快速开始 | Eclip 文档: https://echo-agent.dev/eko/docs/getting-started
-- 能力边界 | Eclip 文档: https://echo-agent.dev/eko/docs/capabilities
-- 本地数据 | Eclip 文档: https://echo-agent.dev/eko/docs/storage
+- Echo 文档: https://echo-agent.dev/eko/docs
+- 产品概述 | Echo 文档: https://echo-agent.dev/eko/docs/overview
+- 快速开始 | Echo 文档: https://echo-agent.dev/eko/docs/getting-started
+- 能力边界 | Echo 文档: https://echo-agent.dev/eko/docs/capabilities
+- 本地数据 | Echo 文档: https://echo-agent.dev/eko/docs/storage
 - echo-agent Documentation: https://echo-agent.dev/en/docs
 - Overview | echo-agent Documentation: https://echo-agent.dev/en/docs/overview
 - Getting Started | echo-agent Documentation: https://echo-agent.dev/en/docs/getting-started
@@ -378,11 +378,11 @@ Each capability below is grounded in a production binding in the current applica
 - Skill System Guide | echo-agent Documentation: https://echo-agent.dev/en/docs/skill-system-guide
 - LSP退役与历史恢复 | echo-agent Documentation: https://echo-agent.dev/en/docs/lsp
 - A2A退役与历史恢复 | echo-agent Documentation: https://echo-agent.dev/en/docs/a2a-protocol
-- Eclip Documentation: https://echo-agent.dev/en/eko/docs
-- Overview | Eclip Documentation: https://echo-agent.dev/en/eko/docs/overview
-- Getting Started | Eclip Documentation: https://echo-agent.dev/en/eko/docs/getting-started
-- Capability Scope | Eclip Documentation: https://echo-agent.dev/en/eko/docs/capabilities
-- Local Data | Eclip Documentation: https://echo-agent.dev/en/eko/docs/storage
+- Echo Documentation: https://echo-agent.dev/en/eko/docs
+- Overview | Echo Documentation: https://echo-agent.dev/en/eko/docs/overview
+- Getting Started | Echo Documentation: https://echo-agent.dev/en/eko/docs/getting-started
+- Capability Scope | Echo Documentation: https://echo-agent.dev/en/eko/docs/capabilities
+- Local Data | Echo Documentation: https://echo-agent.dev/en/eko/docs/storage
 
 ---
 
@@ -27746,7 +27746,7 @@ Source: https://echo-agent.dev/docs/adr-0106-file-system-read-session
 
 远程文件提供者若为每次 stat/read/list 重新建立子通道，通用加载算法会放大连接开销。永久连接池会扩大退出、重连和写入语义；由产品按文件提供者类型向下转换则破坏已有抽象。
 
-采用 `FileSystem::begin_read_session`，默认返回 `None`；支持批次复用的提供者返回 `FileSystemReadSession`，暴露当前目标内的 `files()`，并通过可失败的 `finish` 结算。它表达有界只读传输借用，不承诺事务快照、不缓存跨调用内容、不含任何 SSH 或 Eclip 产品字段。
+采用 `FileSystem::begin_read_session`，默认返回 `None`；支持批次复用的提供者返回 `FileSystemReadSession`，暴露当前目标内的 `files()`，并通过可失败的 `finish` 结算。它表达有界只读传输借用，不承诺事务快照、不缓存跨调用内容、不含任何 SSH 或 Echo 产品字段。
 
 ## 契约与取舍
 
@@ -27756,7 +27756,7 @@ Source: https://echo-agent.dev/docs/adr-0106-file-system-read-session
 
 ## 影响与验收
 
-新增默认只读会话和有序 `first_existing_path` trait 方法及一个对象安全的会话 trait，没有依赖变更。编译文档展示使用方式；Eclip 消费者验证一次准备复用、多消息刷新、失败时关闭和真实本地 SFTP 协议。SDK Protocol 和 Host 合同未变化；没有删除现有公共能力。
+新增默认只读会话和有序 `first_existing_path` trait 方法及一个对象安全的会话 trait，没有依赖变更。编译文档展示使用方式；Echo 消费者验证一次准备复用、多消息刷新、失败时关闭和真实本地 SFTP 协议。SDK Protocol 和 Host 合同未变化；没有删除现有公共能力。
 
 
 ---
@@ -27769,7 +27769,7 @@ Source: https://echo-agent.dev/docs/adr-0106-provider-http-client-injection
 
 ## 背景
 
-应用经 LlmConfig 工厂创建客户端，但既有工厂无法传入宿主已经配置的 reqwest::Client。部分兼容网关拒绝没有 User-Agent 的请求。产品身份属于宿主，框架不能写入 Eclip 或其它具体产品品牌。Chat 与 Responses 已有 with_client 构造入口；Anthropic 缺少工厂内部注入接缝。
+应用经 LlmConfig 工厂创建客户端，但既有工厂无法传入宿主已经配置的 reqwest::Client。部分兼容网关拒绝没有 User-Agent 的请求。产品身份属于宿主，框架不能写入 Echo 或其它具体产品品牌。Chat 与 Responses 已有 with_client 构造入口；Anthropic 缺少工厂内部注入接缝。
 
 ## 参考与候选
 
@@ -27912,7 +27912,7 @@ exact marker 的查询、替换与删除通过同一中立 parser 支持 v1/v2�
 
 公开结构体字面构造需改用 `ContextProjection::replacing` 或 `versioned`；默认 placement 保留边界替换含义。示例 `context_projection_cache` 随 examples 构建。SDK 的精确 pin 独立，不自动更新；工具配对、原厂 ID、签名、权限、发布和 usage 口径均沿原权威。
 
-消费者盘点确认 SDK Host 的 `ExtensionAgentComponentProxy` 仍按其独立精确 revision `340993201cc937fc8e4783b66be399ef9f14e3d5` 构造旧二字段投影。本次不修改该 pin 或已接受的扩展 wire；将来升级 framework pin 时须同步适配构造入口，并单独决定是否向跨语言合同开放版本语义。本地框架与 Eclip 验证不构成该 SDK 新 revision 资格。官网当前没有依赖这份构造 API 的缓存说明，不新增命中率量化宣传。
+消费者盘点确认 SDK Host 的 `ExtensionAgentComponentProxy` 仍按其独立精确 revision `340993201cc937fc8e4783b66be399ef9f14e3d5` 构造旧二字段投影。本次不修改该 pin 或已接受的扩展 wire；将来升级 framework pin 时须同步适配构造入口，并单独决定是否向跨语言合同开放版本语义。本地框架与 Echo 验证不构成该 SDK 新 revision 资格。官网当前没有依赖这份构造 API 的缓存说明，不新增命中率量化宣传。
 
 固定规则仍可能使前缀冷启动。内部合同及真实 adapter 输出稳定只能证明没有内部前置重写；真实命中收益仍需相同 vendor/endpoint/protocol/model 下的连续增长 workload 对照，不能承诺固定 95%。
 
@@ -29430,11 +29430,11 @@ SDK 原 Plan04 撤销269项身份／23条路由／39个操作的证明保持，�
 
 Source: https://echo-agent.dev/eko/docs/overview
 
-# Eclip
+# Echo
 
-**/ˈɛk.lɪp/** · **EK-lip**
+**/ˈɛk.oʊ/** · **EK-oh**
 
-Eclip 是基于 echo-agent 构建的本地个人 AI 助理，以 GUI 为主入口，保留 IM 消息和 cron 定时任务作为后台触发方式。它们复用同一套会话、TaskRuntime、Subagent、工具、HITL 和记忆服务。
+Echo 是基于 echo-agent 构建的本地个人 AI 助理，以 GUI 为主入口，保留 IM 消息和 cron 定时任务作为后台触发方式。它们复用同一套会话、TaskRuntime、Subagent、工具、HITL 和记忆服务。
 
 当前源码已退出独立 TUI、REPL、CLI/JSONL 产品入口。GUI 内置终端、Agent shell 和独立 SDK Host stdio 继续保留；源码退出与新版安装包的实际运行验收分别核对。
 
@@ -29442,15 +29442,15 @@ Eclip 是基于 echo-agent 构建的本地个人 AI 助理，以 GUI 为主入�
 
 - 读取项目指令、文件和代码上下文
 - 调用工具、技能、hooks、插件和用户配置的 MCP server
-- 在一个 revisioned TaskRun graph 中组织有依赖的 `PlanTask` 与 Subagent 执行；framework `TaskStatus` 是执行权威，Todo 只是只读投影
-- 通过六个有界 `agent_*` 工具发现、检查、发送消息、follow up、等待与中断 Conversation Agent 或精确的 Task Subagent attempt
+- 由主智能体维护会话级 Todo、自行执行或按需委派独立 Subagent，并根据真实结果判断工作完成；同会话新 Run 可继续更新原 Todo，不建立应用 DAG
+- 通过六个有界 `agent_*` 工具发现、检查、发送消息、follow up、等待与中断 Conversation Agent 或精确的子调用 session/execution
 - 在已有本地文件夹、新建文件夹或 SSH 远程项目中工作；工作空间就是项目，任务与会话归属该工作空间
 - 从 GUI 管理已有 IM 渠道和定时任务；个人微信按源码提供扫码、必要数字确认与受限的本人私聊文字入口，实际登录和手机收件须分别验证
-- 跨重启恢复基于 cursor 的 Agent wait 与 TaskRun，保持 workspace 与原 TaskRun 身份；已结算执行以真实且已持久确认的结算回执为准
+- 跨重启读取已保存消息、Todo 与结果；失去执行 owner 的旧运行标为中断，使用新 Run 接续，不自动重发效果未知的写入
 - 执行结果尚不确定时保持非终态并保留原 owner；未知结果不授权重放或重复执行
-- 通过 scoped 应用权威控制 Skills、prepared Plugin generation、MCP、Hooks、Browser 与用户直接设置的工具可见性；Eclip 的 LSP 消费入口已退出
+- 通过 scoped 应用权威控制 Skills、prepared Plugin generation、MCP、Hooks、Browser 与用户直接设置的工具可见性；Echo 的 LSP 消费入口已退出
 - 在下一个 model safe point 向 primary、已有 pool Agent 和 future Agent 发布同一个 generation-bound hot memory
-- 用本地文件或内存保存对话、memory、task journal、checkpoint 与产品投影，不要求 SQLite
+- 用 SQLite 保存内部结构化会话、运行、Todo、工具结果和必要历史；配置、源文件、附件与大型输出保留各自文件职责
 
 任务可以继续思考或等待后台结果，这些等待本身不占实际命令的执行名额。前台 Shell、后台命令和代码执行共享本助理的同一执行上限；打开或切换工作空间不会另增名额，命令仍在原先选定的本地或远端目标执行。
 
@@ -29470,16 +29470,16 @@ Eclip 是基于 echo-agent 构建的本地个人 AI 助理，以 GUI 为主入�
 
 累计用量来自模型实际报告和原有日志；缓存率按已报告的输入加权，缺少可靠速度或费用证据时保留未知。分叉继承的历史不会再次计入目标会话的新消耗。这些观测不承诺固定缓存率、速度或节省费用。
 
-官网是经过审阅的产品事实投影，不定义 Eclip 行为或公共 API。实现与配置以 [Eclip 源码仓库](https://github.com/EchoYue-lp/echo-agent-cli)、其中长期维护的文档和 ADR 为准。
+官网是经过审阅的产品事实投影，不定义 Echo 行为或公共 API。实现与配置以 [Echo 源码仓库](https://github.com/EchoYue-lp/echo-agent-cli)、其中长期维护的文档和 ADR 为准。
 
 
 ---
 
 Source: https://echo-agent.dev/eko/docs/getting-started
 
-# Eclip 快速开始
+# Echo 快速开始
 
-本页是经过审阅的快速开始投影；精确配置、构建与打包行为以 Eclip 仓库长期维护的文档为准。
+本页是经过审阅的快速开始投影；精确配置、构建与打包行为以 Echo 仓库长期维护的文档为准。
 
 ## 前置条件
 
@@ -29502,7 +29502,7 @@ cd echo-agent-cli
 
 构建前请阅读[当前依赖风险说明](https://github.com/EchoYue-lp/echo-agent-cli/blob/main/docs/zh/adr/0062-current-five-risk-binding.md)。本次接受仅绑定其中列出的精确源码与锁文件，五项既有风险仍未修复；后续源码或依赖变化需要重新评估。风险门禁通过也不代表安装包已经完成原生验收或发布。
 
-在 GUI 设置中配置 provider 与 model，也可以使用 `./eko.yaml` 或 `~/.eko/config.yaml`。API key 应放在配置引用的环境变量中，不要把 secret 写进配置文件。
+在 GUI 设置中配置 provider 与 model，也可以使用 `./eko.yaml` 或 `~/.echo/config.yaml`。API key 应放在配置引用的环境变量中，不要把 secret 写进配置文件。
 
 ## 启动 GUI
 
@@ -29528,7 +29528,7 @@ cargo gui-bundle
 例如在 macOS 本机构建后，从生成的完整应用包启动：
 
 ```bash
-open target/release/bundle/macos/Eclip.app
+open target/release/bundle/macos/Echo.app
 ```
 
 包格式和声明版本不代表已经发布。当前本机 arm64 App 的验收不覆盖 Intel、Windows 或正式分发签名／公证；
@@ -29583,22 +29583,22 @@ SSH 登录、远端目录验证与真实文件/命令执行各有独立结果；
 
 ## 本地数据
 
-Eclip 默认使用 `~/.eko/`，可通过 `EKO_DATA_DIR` 覆盖。每个工作空间的 conversation、TaskRuntime journal、memory、artifact 和 trace 属于本机产品数据，与本地或远端的项目代码位置分开。Eclip 不启用 SQLite。
+Echo 默认使用 `~/.echo/`，可通过 `EKO_DATA_DIR` 覆盖。会话、运行状态和记忆保存在所属作用域的本机 SQLite 数据库。附件与大型工具产物保留在应用托管目录，项目代码可以位于本地或远端。详见[本地数据](/eko/docs/storage)。
 
-更完整的构建、配置与平台打包命令以 [Eclip README](https://github.com/EchoYue-lp/echo-agent-cli#readme) 为准。
+更完整的构建、配置与平台打包命令以 [Echo README](https://github.com/EchoYue-lp/echo-agent-cli#readme) 为准。
 
 
 ---
 
 Source: https://echo-agent.dev/eko/docs/capabilities
 
-# Eclip 能力边界
+# Echo 能力边界
 
-Eclip 是基于 `echo-agent` 构建的本地个人 AI 助理。以下内容说明当前源码的能力与边界，不构成性能或验收承诺：结果与持续时长取决于模型配置、工具、来源可用性和本机环境。
+Echo 是基于 `echo-agent` 构建的本地个人 AI 助理。以下内容说明当前源码的能力与边界，不构成性能或验收承诺：结果与持续时长取决于模型配置、工具、来源可用性和本机环境。
 
 ## Coding
 
-编码工作使用文件操作、交互式 Shell、Git、隔离 Worktree 和边界明确的 Subagent。工作空间支持已有本地目录、新建目录与 SSH 项目；项目文件和 Agent 命令使用绑定的同一真实目标。Eclip 的 LSP 消费入口及框架的 A2A/LSP 实现已从当前源码退役；MCP、IM、cron、GUI 内置终端、Agent shell 和独立 SDK Host stdio 继续保留。源码退出与各消费者、原生宿主和发布验收分别核对，历史说明见 [LSP 退役与恢复](/docs/lsp)和 [A2A 退役与恢复](/docs/a2a-protocol)。
+编码工作使用文件操作、交互式 Shell、Git、隔离 Worktree 和边界明确的 Subagent。工作空间支持已有本地目录、新建目录与 SSH 项目；项目文件和 Agent 命令使用绑定的同一真实目标。Echo 的 LSP 消费入口及框架的 A2A/LSP 实现已从当前源码退役；MCP、IM、cron、GUI 内置终端、Agent shell 和独立 SDK Host stdio 继续保留。源码退出与各消费者、原生宿主和发布验收分别核对，历史说明见 [LSP 退役与恢复](/docs/lsp)和 [A2A 退役与恢复](/docs/a2a-protocol)。
 
 SSH 命令保留原输入、正常输出与退出状态。取消或超时后会在观察期限内结束等待；远端脚本派生的子进程仍可能运行并持有输出管道，此时保留未知状态与原执行记录，继续跟踪实际结束和回收。重新执行前先核对远端状态，避免重复副作用。精确边界见[项目工作空间 ADR 0055](https://github.com/EchoYue-lp/echo-agent-cli/blob/main/docs/zh/adr/0055-project-workspaces.md)；源码和本地验证不代替真实 SSH 或新版 App 验收。
 
@@ -29636,7 +29636,7 @@ SSH 命令保留原输入、正常输出与退出状态。取消或超时后会�
 
 启用续接的长任务还会在原 Goal 上下文中收到轮次收尾提示：简短说明本轮推进、实际证据及验证层级、剩余义务、障碍与下一步；没有新增验收证据时明确说明。总 Goal 对模型只读，每轮执行重点可变，用户明确指定的输出格式继续适用。该能力是模型行为提示策略，实际遵循情况须单独验收；总结文字不代替运行时完成回执，也不新增独立反思模型调用。
 
-任务关系只有一个权威：revisioned `TaskRun -> PlanTask -> SubagentRun` graph。framework `TaskStatus` 管执行状态，Plan 是可编辑 artifact，Todo 是只读展示投影。同一 run 内的依赖使用 `PlanRevision.tasks[].depends_on`；Eclip 不维护第二套跨 run 依赖图。
+Echo 已确认采用个人桌面轻量设计：由主智能体理解目标、维护同会话跨 Run 共享的 Todo、自行工作或按需委派，并依据真实结果判断完成；同一子会话可以继续相关工作，一项 Todo 可以对应多个调用。运行时保留原资源、权限、消息/HITL、取消、恢复和真实物理结算；测试或 review 作为普通工作按需实际执行，失败和未执行情况如实显示；不设通用 Goal/Review/产物证明门禁。Todo 完成、调用 outcome、TaskRun 结算和投递状态分别表达事实，不另建依赖图、Workflow 引擎或人工协作组控制台。Framework 的独立可选 DAG 继续保留。当前源码的应用执行沿普通会话和委派入口运行。安装包与人工 GUI 的验收单独进行。
 
 默认仅主智能体可派发首层 Subagent，首层不能继续派发，即额外嵌套深度为 0。GUI 以“最大 Subagent 总层数”配置同一规则：默认 1、可选 1—3，主智能体为第 0 层，绝不准入第 4 层。修改只影响新 run/turn；已有 TaskRun、新增任务、重试与恢复继续原绑定。
 
@@ -29644,7 +29644,7 @@ SSH 命令保留原输入、正常输出与退出状态。取消或超时后会�
 
 ## Context 压缩
 
-Eclip 默认通过 `compress_window: 0` 使用模型窗口 25%、至多 20K token 的近期原文预算。压缩保留 canonical 指令与最新用户请求，工具调用与结果成组处理。活跃任务的 goal 和恢复约束从 TaskRuntime 重建，完整历史仍保存在 ConversationStore。显式正数窗口选择旧消息条数上限；adaptive 策略继续使用自己的 L1-L5 配置。
+Echo 默认通过 `compress_window: 0` 使用模型窗口 25%、至多 20K token 的近期原文预算。压缩保留 canonical 指令与最新用户请求，工具调用与结果成组处理。活跃任务的 goal 和恢复约束从 TaskRuntime 重建，完整历史仍保存在 ConversationStore。显式正数窗口选择旧消息条数上限；adaptive 策略继续使用自己的 L1-L5 配置。
 
 普通 Steer 由主模型结合历史理解，并在执行中按需调整计划；不先调用独立模型解释意图，也不强制串联“有效要求更新 → 计划调整 → 验收调整”。新输入不会自动改写 Goal。同一 TaskRun 只有一个 Goal：没有 Goal 时智能体可初始化；已有 Goal 的更新、结束和删除由用户显式操作，沿原 revision/CAS 与安全点处理。普通取消执行保留历史 Goal，不等于删除目标原文。
 
@@ -29654,7 +29654,7 @@ Eclip 默认通过 `compress_window: 0` 使用模型窗口 25%、至多 20K toke
 
 当前源码分别保留 reasoning、助手正文、工具调用及结果和运行时执行状态；进度或一段文字结束不等于整个执行完成。最终候选仍须经过已配置校验、Stop Hook、持久化与真实结算，才可发布成功；Agent 执行结束与整个 TaskRun 目标完成分别判断。
 
-框架当前源码不再注册内置 `think` / `final_answer` 控制工具，也不再要求工具调用前输出强制分析。Eclip 的 GUI、IM 与 cron 消费原生消息，删除旧 Token／Think 事件的专用分支；模型的原生 reasoning、普通助手正文和运行时最终通知继续保留。60 秒进度提醒只统计原 sink 已接受的公开正文与确认回答，Reasoning、候选和工具日志不重置计时。
+框架当前源码不再注册内置 `think` / `final_answer` 控制工具，也不再要求工具调用前输出强制分析。Echo 的 GUI、IM 与 cron 消费原生消息，删除旧 Token／Think 事件的专用分支；模型的原生 reasoning、普通助手正文和运行时最终通知继续保留。60 秒进度提醒只统计原 sink 已接受的公开正文与确认回答，Reasoning、候选和工具日志不重置计时。
 
 IM 保持原消息顺序：已确认正文之后发生清理失败或执行未结算，正文仍可见，执行结果继续保留失败或未知。错误不能越过原队列中已经接受的有限正文前缀；这不等待未知 owner 的 EOF，也不制造完成。普通 turn 取消保留 IM service，真正停止 service 后停止发送并排空原投影；发送 Accepted 仍不等于手机收到。新版原生窗口、真实平台、SDK 正式依赖修订和发布继续分别验收。
 
@@ -29670,11 +29670,11 @@ builtin、plugin、direct、planned、fork、teammate、team member 与 primary 
 
 ## 确定性 CommandCell watch
 
-`watch_cell` 使用 framework `CommandCellWatcher` retained 一个后台 command、drain byte cursor，并在不派发 model 或 Subagent 的前提下发布 typed terminal truth。Eclip 只增加 exact workspace/conversation/root identity、generation 幂等、durable Ready/delivery/ack fact、恢复与共享 surface projection。interrupt watch 不会停止底层 command。
+`watch_cell` 使用 framework `CommandCellWatcher` retained 一个后台 command、drain byte cursor，并在不派发 model 或 Subagent 的前提下发布 typed terminal truth。Echo 只增加 exact workspace/conversation/root identity、generation 幂等、durable Ready/delivery/ack fact、恢复与共享 surface projection。interrupt watch 不会停止底层 command。
 
 ## Local application core
 
-GUI、IM 与 cron 使用共享应用核心，不各自装配另一份 task、recovery、pool 或 maintenance runtime。当前源码已退出独立 TUI、REPL、CLI/JSONL 产品入口，保留 GUI 内置终端、Agent shell、MCP 和独立 SDK Host stdio。会话与运行时状态使用本机文件或内存，Eclip 不需要 SQLite。
+GUI、IM 与 cron 使用共享应用核心，不各自装配另一份 task、recovery、pool 或 maintenance runtime。当前源码已退出独立 TUI、REPL、CLI/JSONL 产品入口，保留 GUI 内置终端、Agent shell、MCP 和独立 SDK Host stdio。会话、运行状态和必要历史保存在本机 SQLite，由各自所属作用域管理。
 
 ## GUI 渠道与定时任务
 
@@ -29686,9 +29686,11 @@ GUI、IM 与 cron 使用共享应用核心，不各自装配另一份 task、rec
 
 ## Extension 控制
 
-Skills、Plugins、MCP servers、Hooks 与 Browser 控制使用同一个应用核心权威。Eclip 只消费用户安装到 `~/.eko/skills/` 的独立 Skill、当前项目 `.eko/skills/` 的项目 Skill 与 Plugin generation 提供的 Skill，不再捆绑 catalog、默认启用集、baseline 或 Tauri Skill resource。`enabled-skills.json` version 3 只保存用户 Skill 的 `{enabled}` 选择；项目根到当前工作目录的 `AGENTS.md` 链进入同一 instruction projection。相同名称按项目 Skill、Plugin Skill、用户 Skill 优先。typed receipt 返回 settled 或 degraded，下一次操作、重启或 workspace load 会重新收敛。
+Skills、Plugins、MCP servers 与 Hooks 使用同一个应用核心权威。Echo 只消费用户安装到 `~/.echo/skills/` 的独立 Skill、当前项目 `.echo/skills/` 的项目 Skill 与 Plugin generation 提供的 Skill，不再捆绑 catalog、默认启用集、baseline 或 Tauri Skill resource。`enabled-skills.json` version 3 只保存用户 Skill 的 `{enabled}` 选择；项目根到当前工作目录的 `AGENTS.md` 链进入同一 instruction projection。相同名称按项目 Skill、Plugin Skill、用户 Skill 优先。typed receipt 返回 settled 或 degraded，下一次操作、重启或 workspace load 会重新收敛。
 
-portable Plugin component 只解析一次，形成不可变 framework `PreparedPluginSet`。Eclip 捕获精确 workspace target，增加 executable Subagent、scoped monitor、theme 与 output style 产品策略。rollback 使用 prepared generation，不重新读取可能已变化的文件。
+浏览器自动化通过用户自行配置的 MCP 服务提供；应用不再内置或自动启动 Playwright MCP。
+
+portable Plugin component 只解析一次，形成不可变 framework `PreparedPluginSet`。Echo 捕获精确 workspace target，增加 executable Subagent、scoped monitor、theme 与 output style 产品策略。rollback 使用 prepared generation，不重新读取可能已变化的文件。
 
 插件变更已提交但部分组件未启用时，插件页会刷新实际列表与配置，并提示相关诊断。真正失败、回滚或仅验证不会显示为已提交；切换页面或工作空间后，迟到结果不会覆盖当前内容。
 
@@ -29702,50 +29704,51 @@ portable Plugin component 只解析一次，形成不可变 framework `PreparedP
 
 类别开关只操作当前目录中的可选工具；系统必需工具显示锁定原因，直接调用关闭接口也会被后端拒绝。分类和必需标记不扩大只读或允许工具范围。选择只影响后续运行，当前运行保持已捕获的工具快照；批量操作逐项反馈，部分失败会保留，不承诺原子完成或跨重启保存。用户主动打开终端或连接 MCP 继续沿原交互入口处理。
 
-以上内容是经过审阅的源码行为摘要；精确配置、命令与合同仍以 Eclip 仓库为准。
+以上内容是经过审阅的源码行为摘要；精确配置、命令与合同仍以 Echo 仓库为准。
 
 
 ---
 
 Source: https://echo-agent.dev/eko/docs/storage
 
-# Eclip 本地数据
+# Echo 本地数据
 
-Eclip 面向用户自己的机器，产品层使用普通文件或内存保存状态，不启用 SQLite。framework 为其它消费者提供的 Store 实现是独立问题。
+Echo 运行在用户自己的机器上。当前源码的存储改造采用 SQLite 业务当前状态表，保存会话、恢复状态、任务、聊天控制、投递、定时触发、记忆演进、工具输出和 Trace；原先“不启用 SQLite”及“由 events.jsonl 恢复当前状态”的说明已过时。改造仍在最终集成与验收，不表示已发布或所有运行场景均已通过。
 
-## 数据职责
+## 状态与历史的职责
 
-- `FileConversationStore` 保存用户可见 conversation history；`FileRuntimeStateStore` 保存 framework Agent checkpoint。两者都不拥有 Task graph。
-- TaskRuntime `events.jsonl` 是 turn-run Goal、用户中途约束与正式任务执行状态的事实权威；`checkpoint.json`、`plan.json`、`run-state.json` 以及有界 artifact/review history segment 都是可重建投影或索引。
-- Task journal 保留 canonical 执行事实，包括中断请求以及结果缺省与显式 null 的区别。原 owner 的未结算 intent 跨重启保留，阻止该 run 重复执行，同时允许恢复其它无关 run。
-- 已确认物理执行完成但结算保存失败时，由同一 owner 仅重试结算持久化与确认，不重新运行 Agent 或工具；资源保留到匹配的完成事实获得持久确认。
-- 每个 store-backed turn 都急切绑定 TaskRun。typed execution provenance 区分内部 conversation turn 与 orchestrated run；普通 GUI 的无 plan 轻量回合保留 journal，但不进入任务 UI。IM／cron 的原 Run 即使没有 plan，也进入最近任务与历史，状态仍以原 Run 为准。
-- 普通 chat 同时使用独立 `ChatEventLog` 保存输入输出交付与 surface 重放。它和 TaskRuntime journal 可以关联同一 turn，但互不替代。
-- 当前格式的消息呈现、已保存公开图表和累计用量按原日志及来源坐标读取，不新增执行状态权威。保存确认后和冷恢复继续读取原事实；来源缺失或冲突时保留正文并提示详情未恢复，不从普通文本推测工具成功或图表。
-- 累计用量按实际调用和尝试去重，重复回放不重计，重试或失败中已经报告的消耗仍保留，主链与 Subagent 分列。导入或分叉的历史保留来源，源会话已有用量不作为目标会话的新消耗；缺失报告、价格或速度证据保留未知，统计不冒充金额账单。
-- 输入的持久接收、目标 TaskRun 绑定、进入上下文和执行/完成是不同事实。两份原 journal 不被描述为一个事务；durability 未确认时不冒已准入或重新投向另一个目标。
-- journal 保存完整 user steer 及来源与投递事实；近期四条短文或 400 字符预览不是完整历史。主模型结合历史理解输入，不另建要求解释器、GoalStore 或强制要求/计划/验收流水线。必要早期原文沿原引用与 `read_artifact` 恢复，canonical Goal 保持自己的 revision/hash；后继完整来源投影与冷重开读取资格仍须独立验证。
-- 每个 workspace 拥有本地 memory Store、一个 generation-bound `MemoryLayerManager` 和一个在 model safe point 消费的 immutable hot-memory projection。
-- AgentPool 在构建父 Agent、默认继承实例和 Fork 工厂前绑定同一 generation 的 Store；共享 Store 不等于共享可变对话上下文或执行实例，工作区与 Fork 隔离继续保留。
-- `enabled-skills.json` 是用户 Skill 启用状态的唯一持久事实，version 3 只保存 `{enabled}` flat map 并原子写入；当前项目 `.eko/skills/` 的项目 Skill 不写入该文件。Eclip 不再捆绑 Skill、生成默认启用集或注入 baseline，运行时 reconcile 只返回即时 target receipt，不保留 generation 或 repair debt。
-- artifact 与 trace 保持 workspace scope；trace 只用于诊断，不能判定 TaskRun 或 PlanTask 是否已提交。
-- GUI、IM 与 cron 通过同一应用核心访问这些权威。独立 TUI、REPL、CLI/JSONL 产品入口已退出；GUI 内置终端、Agent shell、MCP 与共享恢复继续保留，未新增另一套状态权威。
+- 会话和消息历史由 `SqliteConversationStore` 保存；ReAct 当前窗口和类型化 Agent checkpoint 由 `SqliteRuntimeStateStore` 保存。两者共享所属作用域的数据库 owner，但都不拥有任务图。
+- TaskRuntime 保留轻量 Run、目标说明、会话级 Todo、Agent session/invocation 和真实工具结果。结果由原执行路径保存，界面/Trace/通知只观察；不要求通用 Goal/Review/产物证明链。主 Agent 根据已保存的真实结果判断目标完成。进程重启后，失去执行者的旧运行标记为中断，新 Run 读取原会话和 Todo 接续。Framework 保留供独立消费者选用的 DAG。
+- 聊天输入、HITL、接纳、使用量和后台观察保存在聊天业务表。`ChatEventLog` 名称保留，变化记录用于有限订阅补读，不再要求文件 journal 才能恢复当前控制。
+- Agent/渠道投递保存稳定身份、当前状态和逐次尝试；cron 定义与触发实例分开保存。已开始但效果未知的外部发送保留 unknown，不因重启自动重发；同库相关状态通过同一事务提交。
+- 记忆 KV、技能候选、Curator、Review 和变更操作使用注入的 SQL 存储。恢复只处理未完成操作并核对原指纹，不把已结算历史重新覆盖到当前值。
+- 工具详情和输出片段按需读取；Trace 保存执行观察，仅用于诊断。后台回执、进入上下文、物理执行完成和最终持久确认仍是不同事实。保存或观察失败不会自动重跑已经接纳的命令。
 
-后台回执、输出与最终结算继续保存在原有记录中。拿到回执不等于命令已启动或完成，保存成功也不能替未知执行补造成功；结束或回收尚未确认时，系统保留原执行与恢复线索，不因保存或观察失败重跑已经接纳的命令。
+同一个 owner 只有在真实提交成功后才确认保存。输入、IM、cron 与 HITL 回复通过稳定身份处理必要入口重复；未确认、失败和缺失结果保持可见，不能补造成功。历史分页使用稳定消息身份与冻结快照；历史正文可读不等于模型恢复已就绪，来源或详情未加载也不等于不存在。
 
-较大对话的保存保留原始消息、已确认消息和恢复校验。保存异常仍如实记录为未完成或未知，不通过删减历史原件或放宽成功判定掩盖失败。
+## 数据根与保留的文件
 
-读取对话历史时，应用沿原始日志补齐所需的派生视图；无需裁剪的追加不预付这项维护。真正裁剪前仍须确认原始记录与耐久覆盖，投影失败时保留原段。此调度调整不减少历史内容，也不把保存失败改成成功。
+默认用户数据根是 `~/.echo/`，绝对 `EKO_DATA_DIR` 可以覆盖它。工作区业务状态位于按原工作区布局解析的本机 `state.sqlite`，SQLite 自身管理存在时的 WAL/SHM 文件。全局服务和工作区状态保持各自归属，切换界面不会把已接纳操作改投另一个数据根。
 
-默认产品数据根目录是 `~/.eko/`，可以用 `EKO_DATA_DIR` 覆盖。每个工作空间的 conversation、task、memory、artifact 与 trace 留在本机产品数据目录。
+SQLite 接管的是内部结构化业务持久化。用户规则、`MEMORY.md`、`learned-rules.md`、AGENTS/Skill/Hook 源文件、凭据与普通配置继续保留各自文件职责；附件、大型工具产物和普通文本诊断日志也可保留文件。用户自有 `.jsonl` 输入及外部网络/stdio 协议不因本次改造被删除。
 
-工作空间的项目代码位置可以是已有本地目录、新建目录或 SSH 远程目录。原 Workspace manifest 记录项目位置和验证后的执行身份；本机 `Workspace.root` 产品数据不是远端命令的工作目录。文件、Git/worktree 与 Agent 执行使用同一已捕获项目目标，不能因界面切换自动改投；未知写入也不能当作从未发生后重放。
+`enabled-skills.json` 只保存用户 Skill 的 `{enabled}` 选择；当前项目 `.echo/skills/` 的项目 Skill 不写入该文件。Echo 不生成内置 Skill baseline。Framework 为其它宿主保留合理文件/内存后端，不代表 Echo 可以通过默认构造或错误回退继续内部 JSONL 双写。
 
-本页是官网投影，不是 storage schema。Eclip persistence 文档与源码仓库仍是权威。
+工作空间的项目代码可以位于已有本地目录、新建目录或 SSH 远程目录；代码位置与本机产品数据根是两个职责。文件、Git 和 Agent 执行保持已捕获的项目身份，不因界面切换自动改投，也不把未知写入视作未发生。
 
-当前格式的只读 completion 查询使用同一已校验 journal projection 及其项目绑定；可选派生修复失败保留 degraded 诊断。损坏 journal、异项目绑定和真实耐久性欠账仍沿原边界拒绝，不能把缺失 checkpoint 或缓存当作执行事实。
+## 删除、备份与旧数据
 
-性能基线继续覆盖会话列表/搜索、任务列表/筛选、journal 冷恢复、完整记忆写入、GUI 列表及工具 schema/结果开销。测量必须绑定同源数据、源码/锁、规模和冷暖条件；准备就绪或被依赖阻塞的分类不算实测。当前没有据此发布性能保证或存储优化收益。
+删除协调记录、epoch 和清理步骤保存在业务库，原会话删除后仍保留未完成清理债务；迟到写入不能复活已退休代次。内容回收须核对当前窗口、Fork/Side、快照及未结算操作的引用，不能只凭界面不再显示就删除原件。
+
+一致备份需要包含 WAL 中已提交的内容，并核对数据库身份、完整性、外键和内容摘要；单独复制主库文件不能替代这一保证。默认应用包还包含托管附件、user-input 和工具输出清单；外部项目、用户数据库及远程环境列为依赖。恢复到新目标前完整验证包，安装后就是普通可写数据根，不在启动时对照旧快照 SHA 或全量扫描；旧托管文件按清单定位并在读取时校验。恢复不运行模型、工具或投递，单库快照不承诺与任意外部文件同时原子备份。
+
+本次只处理隔离新根与当前新格式。改名前的用户数据、旧 SQLite schema 和旧 checkpoint 原样保留，不自动读取、迁移、合并或清空；不以旧文件回读掩盖新库初始化失败。
+
+## 当前验收边界
+
+内部 JSONL 的创建、追加和恢复路径必须在真实生产装配的新数据根中核对，静态零引用或局部 Store 测试不能替代全应用验收。目前没有据此发布完整备份恢复、代表性性能矩阵、人工 GUI≤1秒或存储收益保证；最终源码门禁、新根能力、故障恢复、真实 Provider/手机、精确 main CI 与发布分别记录。
+
+本页是产品说明纠正，尚待源版本复审，不是存储 schema 或发布凭证。正式权威仍为 Echo 源仓的中文持久化说明、ADR 与实现；页面纠正不会重新签署旧来源版本或 Framework 文档同步资格。
 
 
 ---
@@ -57335,7 +57338,7 @@ Source: https://echo-agent.dev/en/docs/adr-0106-file-system-read-session
 
 远程文件提供者若为每次 stat/read/list 重新建立子通道，通用加载算法会放大连接开销。永久连接池会扩大退出、重连和写入语义；由产品按文件提供者类型向下转换则破坏已有抽象。
 
-采用 `FileSystem::begin_read_session`，默认返回 `None`；支持批次复用的提供者返回 `FileSystemReadSession`，暴露当前目标内的 `files()`，并通过可失败的 `finish` 结算。它表达有界只读传输借用，不承诺事务快照、不缓存跨调用内容、不含任何 SSH 或 Eclip 产品字段。
+采用 `FileSystem::begin_read_session`，默认返回 `None`；支持批次复用的提供者返回 `FileSystemReadSession`，暴露当前目标内的 `files()`，并通过可失败的 `finish` 结算。它表达有界只读传输借用，不承诺事务快照、不缓存跨调用内容、不含任何 SSH 或 Echo 产品字段。
 
 ## 契约与取舍
 
@@ -57345,7 +57348,7 @@ Source: https://echo-agent.dev/en/docs/adr-0106-file-system-read-session
 
 ## 影响与验收
 
-新增默认只读会话和有序 `first_existing_path` trait 方法及一个对象安全的会话 trait，没有依赖变更。编译文档展示使用方式；Eclip 消费者验证一次准备复用、多消息刷新、失败时关闭和真实本地 SFTP 协议。SDK Protocol 和 Host 合同未变化；没有删除现有公共能力。
+新增默认只读会话和有序 `first_existing_path` trait 方法及一个对象安全的会话 trait，没有依赖变更。编译文档展示使用方式；Echo 消费者验证一次准备复用、多消息刷新、失败时关闭和真实本地 SFTP 协议。SDK Protocol 和 Host 合同未变化；没有删除现有公共能力。
 
 
 ---
@@ -57358,7 +57361,7 @@ Source: https://echo-agent.dev/en/docs/adr-0106-provider-http-client-injection
 
 ## 背景
 
-应用经 LlmConfig 工厂创建客户端，但既有工厂无法传入宿主已经配置的 reqwest::Client。部分兼容网关拒绝没有 User-Agent 的请求。产品身份属于宿主，框架不能写入 Eclip 或其它具体产品品牌。Chat 与 Responses 已有 with_client 构造入口；Anthropic 缺少工厂内部注入接缝。
+应用经 LlmConfig 工厂创建客户端，但既有工厂无法传入宿主已经配置的 reqwest::Client。部分兼容网关拒绝没有 User-Agent 的请求。产品身份属于宿主，框架不能写入 Echo 或其它具体产品品牌。Chat 与 Responses 已有 with_client 构造入口；Anthropic 缺少工厂内部注入接缝。
 
 ## 参考与候选
 
@@ -57501,7 +57504,7 @@ exact marker 的查询、替换与删除通过同一中立 parser 支持 v1/v2�
 
 公开结构体字面构造需改用 `ContextProjection::replacing` 或 `versioned`；默认 placement 保留边界替换含义。示例 `context_projection_cache` 随 examples 构建。SDK 的精确 pin 独立，不自动更新；工具配对、原厂 ID、签名、权限、发布和 usage 口径均沿原权威。
 
-消费者盘点确认 SDK Host 的 `ExtensionAgentComponentProxy` 仍按其独立精确 revision `340993201cc937fc8e4783b66be399ef9f14e3d5` 构造旧二字段投影。本次不修改该 pin 或已接受的扩展 wire；将来升级 framework pin 时须同步适配构造入口，并单独决定是否向跨语言合同开放版本语义。本地框架与 Eclip 验证不构成该 SDK 新 revision 资格。官网当前没有依赖这份构造 API 的缓存说明，不新增命中率量化宣传。
+消费者盘点确认 SDK Host 的 `ExtensionAgentComponentProxy` 仍按其独立精确 revision `340993201cc937fc8e4783b66be399ef9f14e3d5` 构造旧二字段投影。本次不修改该 pin 或已接受的扩展 wire；将来升级 framework pin 时须同步适配构造入口，并单独决定是否向跨语言合同开放版本语义。本地框架与 Echo 验证不构成该 SDK 新 revision 资格。官网当前没有依赖这份构造 API 的缓存说明，不新增命中率量化宣传。
 
 固定规则仍可能使前缀冷启动。内部合同及真实 adapter 输出稳定只能证明没有内部前置重写；真实命中收益仍需相同 vendor/endpoint/protocol/model 下的连续增长 workload 对照，不能承诺固定 95%。
 
@@ -59025,14 +59028,14 @@ SDK 原 Plan04 撤销269项身份／23条路由／39个操作的证明保持，�
 
 Source: https://echo-agent.dev/en/eko/docs/overview
 
-# Eclip
+# Echo
 
 > **历史英文参考**
 > 本页保留旧版产品说明；当前产品请阅读[中文说明](/eko/docs/overview)。下文不是当前中文主维护文档的同步译文。
 
-**/ˈɛk.lɪp/** · **EK-lip**
+**/ˈɛk.oʊ/** · **EK-oh**
 
-Eclip is a local personal assistant running on the user's machine. The approved
+Echo is a local personal assistant running on the user's machine. The approved
 target has one GUI product entry, with IM messages and cron as retained background
 triggers. GUI terminals, Agent shell tools, desktop launch arguments and the
 independent SDK Host stdio protocol remain valid capabilities.
@@ -59043,7 +59046,7 @@ to keep expanding all console surfaces has been superseded. Removing console
 entry points must wait for GUI-owned IM lifecycle, cron and recovery acceptance.
 This documentation change does not delete any runtime entry or protocol.
 
-Eclip no longer requests the framework LSP feature, registers language-server tools,
+Echo no longer requests the framework LSP feature, registers language-server tools,
 or exposes LSP commands/settings/IPC. Old configuration and plugin declarations
 receive explicit retirement diagnostics without deleting user files. Mixed plugins
 retain legal components and their existing publication/cleanup receipts. Framework
@@ -59054,27 +59057,27 @@ IM, cron, MCP and Subagent are retained in this consumer-only change.
 
 - Read project instructions, files, and code context
 - Use tools, skills, hooks, plugins, and user-configured MCP servers
-- Organize dependent `PlanTask` work and Subagent execution in one revisioned TaskRun graph, with framework `TaskStatus` as execution authority and Todo as a read-only projection
+- Organize work with a conversation Todo. The main Agent can act directly or delegate, and a new Run can continue the same Todo.
 - Discover, inspect, message, follow up, wait for, and interrupt Conversation Agents and exact Task Subagent attempts through six bounded `agent_*` tools
-- Resume cursor-based Agent waits and TaskRuns across restart, preserving workspace and original TaskRun identity; GUI, TUI, CLI, JSONL, and channels publish a single typed terminal for a settled execution, based on a genuine, durably acknowledged settlement receipt
+- Mark interrupted runs after restart and use saved conversation state, Todo, and results to continue in a new Run. GUI, IM, and cron share the application runtime.
 - Keep an unsettled execution nonterminal and retain its original owner; an unknown outcome does not authorize replay or duplicate execution
 - Control Skills, prepared Plugin generations, MCP, Hooks, Browser, and direct-user tool visibility through scoped application authorities
 - Publish generation-bound hot memory once for the primary, existing pooled Agents, and future Agents at the next model safe point
-- Store conversations, memory, task journals, checkpoints, and product projections in local files or memory without requiring SQLite
+- Store structured application state, including conversations, memory, runs, and checkpoints, in local SQLite. Application-managed attachments and large outputs can remain files.
 
-This website is a reviewed projection of product facts; it does not define Eclip behavior or public APIs. The [Eclip source repository](https://github.com/EchoYue-lp/echo-agent-cli), its maintained docs, and its ADRs remain authoritative for implementation and configuration.
+This website is a reviewed projection of product facts; it does not define Echo behavior or public APIs. The [Echo source repository](https://github.com/EchoYue-lp/echo-agent-cli), its maintained docs, and its ADRs remain authoritative for implementation and configuration.
 
 
 ---
 
 Source: https://echo-agent.dev/en/eko/docs/getting-started
 
-# Eclip Getting Started
+# Echo Getting Started
 
 > **历史英文参考**
 > 本页保留旧版产品说明；当前产品请阅读[中文说明](/eko/docs/getting-started)。下文不是当前中文主维护文档的同步译文。
 
-This page is a reviewed quick-start projection. Use the maintained Eclip repository docs as the authority for exact configuration, build, and packaging behavior.
+This page is a reviewed quick-start projection. Use the maintained Echo repository docs as the authority for exact configuration, build, and packaging behavior.
 
 ## Prerequisites
 
@@ -59091,7 +59094,7 @@ cargo fetch
 ```
 
 Create a provider and model in the GUI, or prepare `./eko.yaml` or
-`~/.eko/config.yaml`.
+`~/.echo/config.yaml`.
 
 ## Launch the GUI
 
@@ -59115,7 +59118,7 @@ waiting for the model or tools. It does not mean execution or task completion.
 Preparation or admission failure preserves the draft, and late results do not
 clear a newer draft after navigation or editing. Stop remains a separate action.
 
-Eclip is a local personal assistant running on the user's machine. The approved
+Echo is a local personal assistant running on the user's machine. The approved
 target has one GUI product entry, with IM messages and cron as retained background
 triggers. GUI terminals, Agent shell tools, desktop launch arguments and the
 independent SDK Host stdio protocol remain valid capabilities.
@@ -59128,27 +59131,27 @@ This documentation change does not delete any runtime entry or protocol.
 
 ## Local data
 
-Eclip uses `~/.eko/` by default and accepts `EKO_DATA_DIR` as an override. User rules, memory, conversations and journals remain local. Eclip does not enable SQLite.
+Echo uses `~/.echo/` by default and accepts `EKO_DATA_DIR` as an override. Echo stores conversations, runtime state, and memory in the local SQLite database. Application-managed attachments and large tool outputs can remain files.
 
-Use the [Eclip README](https://github.com/EchoYue-lp/echo-agent-cli#readme) as the source of truth for complete build, configuration, and platform packaging commands.
+Use the [Echo README](https://github.com/EchoYue-lp/echo-agent-cli#readme) as the source of truth for complete build, configuration, and platform packaging commands.
 
 
 ---
 
 Source: https://echo-agent.dev/en/eko/docs/capabilities
 
-# Eclip capability scope
+# Echo capability scope
 
 > **历史英文参考**
 > 本页保留旧版产品说明；当前产品请阅读[中文说明](/eko/docs/capabilities)。下文不是当前中文主维护文档的同步译文。
 
-Eclip is a local personal AI assistant built on `echo-agent`. The capabilities on this page reflect production bindings in the application core. They are not performance guarantees: results and duration depend on the configured model, tools, source availability, and local machine.
+Echo is a local personal AI assistant built on `echo-agent`. The capabilities on this page reflect production bindings in the application core. They are not performance guarantees: results and duration depend on the configured model, tools, source availability, and local machine.
 
 ## Coding
 
-Eclip integrates transactional file edits, workspace diff, analytics execution,
+Echo integrates transactional file edits, workspace diff, analytics execution,
 interactive local/system-OpenSSH terminal sessions (source prepared; native/remote
-qualification pending), Browser/Chrome, workflow catalog, structured
+qualification pending), browser automation through user-configured MCP services, structured
 extraction, MCP, Tool output projections, model-driven Agent collaboration controls,
 Hooks/Webhooks, Plugins, and Skills.
 
@@ -59189,18 +59192,18 @@ profile names remain readable; they do not authorize new professional execution.
 
 `TaskRuntime`, checkpoints, pause and resume, execution budgets, and scheduling support work designed to continue for hours or tens of hours. The runtime preserves inspectable state and continuation points; it does not promise a fixed completion time or success rate.
 
-Task relationships have one authority: a revisioned `TaskRun -> PlanTask -> SubagentRun` graph. Framework `TaskStatus` owns execution state, Plan is an editable artifact, and Todo is a read-only display projection. Same-run dependencies use `PlanRevision.tasks[].depends_on`; Eclip does not maintain a second cross-run dependency graph.
+The main Agent maintains a conversation Todo and can act directly or delegate. A new Run can continue the same Todo, and the same Subagent conversation can receive further work. The framework retains its optional task graph for independent consumers.
 
-For an exact Task Subagent attempt, the interruption request is recorded before its original execution is signalled; the request itself is not a completion or cancellation receipt. Continuation uses the existing TaskRun identity, Goal, route, and execution profile, with the caller workspace, conversation, and root checked against that identity.
+For an exact Task Subagent attempt, the interruption request is recorded before its original execution is signalled; the request itself is not a completion or cancellation receipt. After a restart, a new Run continues from the saved conversation, Todo, and results. Outcomes that remain unknown await verification.
 
-Eclip's GUI selects 1, 2 or 3 child layers, defaults to 1, and never admits layer 4.
+Echo's GUI selects 1, 2 or 3 child layers, defaults to 1, and never admits layer 4.
 Primary is layer 0; the first actual child is layer 1.
 
 Only integers 1, 2 and 3 are accepted; the default is 1. Primary is layer 0. Changes apply to new runs/turns; existing runs, new tasks within them, retries and recovery keep their original binding. Invalid configuration files fail explicitly instead of silently loading defaults.
 
 ## Context compression
 
-Eclip defaults to a recent-text token budget of 25% of the model window, capped at 20K tokens, with `compress_window: 0`. Compression preserves canonical instructions and the latest user request, and keeps tool calls and results together. Active task goals and recovery constraints are rebuilt from TaskRuntime; complete conversation history remains in the conversation store. CLI, TUI, GUI, and channels share the installed strategy and optional compression focus. An explicit positive `compress_window` selects the legacy message cap; the adaptive strategy uses its own L1-L5 policy.
+Echo defaults to a recent-text token budget of 25% of the model window, capped at 20K tokens, with `compress_window: 0`. Compression preserves canonical instructions and the latest user request, and keeps tool calls and results together. Active task goals and recovery constraints are rebuilt from TaskRuntime; complete conversation history remains in the conversation store. CLI, TUI, GUI, and channels share the installed strategy and optional compression focus. An explicit positive `compress_window` selects the legacy message cap; the adaptive strategy uses its own L1-L5 policy.
 
 Queued additions acknowledge receipt from the original durable `queue_chat_input` result, without waiting for the model, physical tool or mailbox drain. Frontier refresh and tracked-steer observation stay with the original input service and attempt owner. Receipt, drain, context inclusion and terminal outcome are separate facts; receipt does not mean an active tool stopped or the correction executed.
 
@@ -59214,7 +59217,7 @@ Built-in, plugin, direct, planned, fork, teammate, team-member, and primary Task
 
 ## Deterministic command-cell watch
 
-`watch_cell` uses the framework `CommandCellWatcher` to retain one background command, drain its byte cursor, and publish typed terminal truth without dispatching a model or Subagent. Eclip adds exact workspace/conversation/root identity, generation idempotency, durable Ready/delivery/ack facts, recovery, and shared surface projection. Interrupting a watch does not stop the underlying command.
+`watch_cell` uses the framework `CommandCellWatcher` to retain one background command, drain its byte cursor, and publish typed terminal truth without dispatching a model or Subagent. Echo adds exact workspace/conversation/root identity, generation idempotency, durable Ready/delivery/ack facts, recovery, and shared surface projection. Interrupting a watch does not stop the underlying command.
 
 ## Personal Weixin
 
@@ -59229,7 +59232,7 @@ do not execute remaining text. No OpenClaw Gateway or desktop injection is used.
 
 ## Local application core
 
-Eclip is a local personal assistant running on the user's machine. The approved
+Echo is a local personal assistant running on the user's machine. The approved
 target has one GUI product entry, with IM messages and cron as retained background
 triggers. GUI terminals, Agent shell tools, desktop launch arguments and the
 independent SDK Host stdio protocol remain valid capabilities.
@@ -59242,9 +59245,11 @@ This documentation change does not delete any runtime entry or protocol.
 
 ## Extension control
 
-Skills, Plugins, MCP servers, Hooks, and Browser controls enter one application-core authority from the GUI, TUI, CLI/JSONL, and channels. Eclip consumes independent Skills installed under `~/.eko/skills/`, project Skills under the current project's `.eko/skills/`, and Skills supplied by plugin generations; it no longer bundles a catalog, default active set, baseline, or Tauri Skill resource. Version 3 `enabled-skills.json` stores only user `{enabled}` choices. The project's root-to-working-directory `AGENTS.md` chain enters the same instruction projection. Name collisions use project Skills, plugin Skills, then user Skills as the precedence order. Typed receipts return settled or degraded, and the next operation, restart, or workspace load converges again.
+Skills, Plugins, MCP servers, and Hooks enter one application-core authority from GUI, IM, and cron. Echo consumes independent Skills installed under `~/.echo/skills/`, project Skills under the current project's `.echo/skills/`, and Skills supplied by plugin generations; it no longer bundles a catalog, default active set, baseline, or Tauri Skill resource. Version 3 `enabled-skills.json` stores only user `{enabled}` choices. The project's root-to-working-directory `AGENTS.md` chain enters the same instruction projection. Name collisions use project Skills, plugin Skills, then user Skills as the precedence order. Typed receipts return settled or degraded, and the next operation, restart, or workspace load converges again.
 
-Portable Plugin components are parsed once into an immutable framework `PreparedPluginSet`. Eclip captures exact workspace targets and adds only product policy for executable Subagents, scoped monitors, themes, and output styles. Rollback uses the prepared generation rather than rereading changed files.
+Browser automation uses user-configured MCP services; Echo does not bundle or automatically start Playwright MCP.
+
+Portable Plugin components are parsed once into an immutable framework `PreparedPluginSet`. Echo captures exact workspace targets and adds only product policy for executable Subagents, scoped monitors, themes, and output styles. Rollback uses the prepared generation rather than rereading changed files.
 
 ## Memory and direct-user tool control
 
@@ -59252,39 +59257,23 @@ Each workspace memory generation shares one `MemoryLayerManager`. A successful m
 
 Direct-user tool visibility is a separate application policy projected through the framework's disabled-tools snapshot. It is not an approval mode and is not gated by automated-agent permission settings.
 
-These statements summarize reviewed source behavior. The Eclip repository remains the authority for exact configuration, commands, and contracts.
+These statements summarize reviewed source behavior. The Echo repository remains the authority for exact configuration, commands, and contracts.
 
 
 ---
 
 Source: https://echo-agent.dev/en/eko/docs/storage
 
-# Eclip Local Data
+# Echo Local Data
 
-> **历史英文参考**
-> 本页保留旧版产品说明；当前产品请阅读[中文说明](/eko/docs/storage)。下文不是当前中文主维护文档的同步译文。
+> **历史英文入口**
+> 当前产品文档以[中文本地数据说明](/eko/docs/storage)为准。本页只纠正过时存储结论，不新增完整英文译文，也不表示官网已发布新版本。
 
-Eclip runs on the user's own machine. Its product layer stores state in ordinary files or memory and does not enable SQLite. Framework Store implementations available to other consumers are a separate concern.
+Echo 当前源码改造采用 SQLite 业务当前状态表，覆盖会话/恢复、TaskRuntime、聊天控制、投递、cron、记忆/技能演进、工具输出及 Trace。旧版“不启用 SQLite”和“events.jsonl 是当前状态恢复权威”的说明已退出；必要历史按需读取，不能重放覆盖当前状态。
 
-## Data responsibilities
+用户规则、AGENTS/Skill/Hook 源文件、记忆/规则源文本、普通配置、凭据、附件和大型产物保留原文件职责。用户数据根默认 `~/.echo/`，可用绝对 `EKO_DATA_DIR` 覆盖；项目代码位置与本机产品数据根分别管理。
 
-- `FileConversationStore` persists user-visible conversation history; `FileRuntimeStateStore` persists framework Agent checkpoints. Neither owns the Task graph.
-- TaskRuntime `events.jsonl` is the fact authority for turn-run Goals, mid-turn user constraints, and formal task execution state. `checkpoint.json`, `plan.json`, `run-state.json`, and bounded artifact/review history segments are rebuildable projections or indexes.
-- The Task journal preserves canonical execution facts, including interruption requests and the distinction between an absent result and an explicit null. Unresolved original-owner intent survives restart and blocks duplicate execution for that run while unrelated runs can recover.
-- If physical completion is known but saving its settlement fails, the same owner retries only settlement persistence and acknowledgement. It does not run the Agent or tool again; resources remain retained until the matching completion is durably acknowledged.
-- Every store-backed turn eagerly owns a TaskRun. Typed execution provenance distinguishes an internal conversation turn from an orchestrated run; a planless conversation run keeps its journal but stays out of the task UI.
-- Ordinary chat also uses its own `ChatEventLog` for input/output delivery and surface replay. It can correlate with the TaskRuntime journal for the same turn, but neither journal replaces the other.
-- Each workspace owns its local memory Store, one generation-bound `MemoryLayerManager`, and an immutable hot-memory projection consumed at model safe points.
-- `enabled-skills.json` is the sole persistent enablement fact for user Skills. Version 3 stores only the atomically written `{enabled}` flat map; project Skills under the current project's `.eko/skills/` are not written there. Eclip no longer bundles Skills, creates a default active set, or injects a baseline; runtime reconciliation returns immediate target receipts and retains no generation or repair debt.
-- Artifacts and traces remain workspace-scoped. Trace data is diagnostic and does not determine whether a TaskRun or PlanTask committed.
+本次只面向隔离新根与当前格式，改名前的用户数据和旧 schema 不自动读取、迁移、合并或清空。真实提交、执行回执和外部效果分别核对，未知结果不补成功、不自动重跑。
 
-The default product data root is `~/.eko/`, overridable with `EKO_DATA_DIR`.
-
-A Workspace is a project or engineering workspace; tasks and conversations belong to it, and TaskRun/PlanTask lists contain execution records. Workspace creation selects an existing local folder, creates one new local folder, or opens an SSH project. Creating a task does not create a folder. Code location is separate from local `Workspace.root` product data. Legacy manifests still resolve `project_root`, then `root`, without moving directories. The original manifest and `project_root_revision` own configured location and verified execution identity.
-
-User rules, memory, conversations and journals remain local.
-
-Receipt, drain, context inclusion and terminal outcome are separate facts; receipt does not mean an active tool stopped or the correction executed.
-
-This page is a website projection, not a storage schema. The Eclip persistence documentation and source repository remain authoritative.
+全应用无内部 JSONL、一致备份恢复、代表性性能、人工 GUI≤1秒、真实 Provider/手机、精确 main CI 与发布仍须各自实际验收。本页纠正不重新签署来源 reviewed revision，也不代表 Framework 源文档已同步。
 

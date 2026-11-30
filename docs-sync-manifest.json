@@ -753,12 +753,12 @@
       {
         "sourcePath": "docs/adr/0106-file-system-read-session.md",
         "destination": "src/docs/content/echo-agent/en/adr/0106-file-system-read-session.md",
-        "sha256": "56552c276ae3c5eca1a76aa145b4d5c5744073e34e4660a04996f42a8f57b63d"
+        "sha256": "19130725a70f7a7151b740002a05e2200e132c4a7ec2136f891efe5858fd5516"
       },
       {
         "sourcePath": "docs/adr/0106-provider-http-client-injection.md",
         "destination": "src/docs/content/echo-agent/en/adr/0106-provider-http-client-injection.md",
-        "sha256": "8f51f62473fc14a8df6b6a43cb5ec90b04b1ec4969113c649a2389caed3bad50"
+        "sha256": "8800c95604a8990f7c30532b266a3c64d4070041181b298ed9e30f31814c3e85"
       },
       {
         "sourcePath": "docs/adr/0107-command-cell-admission-and-save-work.md",
@@ -768,7 +768,7 @@
       {
         "sourcePath": "docs/adr/0108-versioned-context-projections.md",
         "destination": "src/docs/content/echo-agent/en/adr/0108-versioned-context-projections.md",
-        "sha256": "4c77990c26a538cd85cd095e83e3d45624a3ed9db4113985781e2e183c2f2037"
+        "sha256": "ddbfb3faa766e81faf9a771f67502ebf73452d1ab096a14a64b5c34e797a406f"
       },
       {
         "sourcePath": "docs/adr/0109-model-call-observation.md",
@@ -1588,12 +1588,12 @@
       {
         "sourcePath": "docs/adr/0106-file-system-read-session.md",
         "destination": "src/docs/content/echo-agent/zh/adr/0106-file-system-read-session.md",
-        "sha256": "56552c276ae3c5eca1a76aa145b4d5c5744073e34e4660a04996f42a8f57b63d"
+        "sha256": "19130725a70f7a7151b740002a05e2200e132c4a7ec2136f891efe5858fd5516"
       },
       {
         "sourcePath": "docs/adr/0106-provider-http-client-injection.md",
         "destination": "src/docs/content/echo-agent/zh/adr/0106-provider-http-client-injection.md",
-        "sha256": "8f51f62473fc14a8df6b6a43cb5ec90b04b1ec4969113c649a2389caed3bad50"
+        "sha256": "8800c95604a8990f7c30532b266a3c64d4070041181b298ed9e30f31814c3e85"
       },
       {
         "sourcePath": "docs/adr/0107-command-cell-admission-and-save-work.md",
@@ -1603,7 +1603,7 @@
       {
         "sourcePath": "docs/adr/0108-versioned-context-projections.md",
         "destination": "src/docs/content/echo-agent/zh/adr/0108-versioned-context-projections.md",
-        "sha256": "4c77990c26a538cd85cd095e83e3d45624a3ed9db4113985781e2e183c2f2037"
+        "sha256": "ddbfb3faa766e81faf9a771f67502ebf73452d1ab096a14a64b5c34e797a406f"
       },
       {
         "sourcePath": "docs/adr/0109-model-call-observation.md",
@@ -1675,7 +1675,44 @@
         "destination": "src/docs/content/echo-agent/zh/skill-authoring.md",
         "sha256": "db3555fad53618c7952ec63bd69447e36b372ffefb4c540cff68d2ce7ee996c3"
       }
-    ]
+    ],
+    "status": "source-correction-pending-source-review",
+    "sourceCorrection": {
+      "date": "2026-11-15",
+      "reason": "用户要求统一产品名称为 Echo；仅更新名称，保留原来源 revision，待源版本复审。",
+      "files": [
+        {
+          "destination": "src/docs/content/echo-agent/en/adr/0106-file-system-read-session.md",
+          "reviewed_sha256": "56552c276ae3c5eca1a76aa145b4d5c5744073e34e4660a04996f42a8f57b63d",
+          "corrected_sha256": "19130725a70f7a7151b740002a05e2200e132c4a7ec2136f891efe5858fd5516"
+        },
+        {
+          "destination": "src/docs/content/echo-agent/en/adr/0106-provider-http-client-injection.md",
+          "reviewed_sha256": "8f51f62473fc14a8df6b6a43cb5ec90b04b1ec4969113c649a2389caed3bad50",
+          "corrected_sha256": "8800c95604a8990f7c30532b266a3c64d4070041181b298ed9e30f31814c3e85"
+        },
+        {
+          "destination": "src/docs/content/echo-agent/en/adr/0108-versioned-context-projections.md",
+          "reviewed_sha256": "4c77990c26a538cd85cd095e83e3d45624a3ed9db4113985781e2e183c2f2037",
+          "corrected_sha256": "ddbfb3faa766e81faf9a771f67502ebf73452d1ab096a14a64b5c34e797a406f"
+        },
+        {
+          "destination": "src/docs/content/echo-agent/zh/adr/0106-file-system-read-session.md",
+          "reviewed_sha256": "56552c276ae3c5eca1a76aa145b4d5c5744073e34e4660a04996f42a8f57b63d",
+          "corrected_sha256": "19130725a70f7a7151b740002a05e2200e132c4a7ec2136f891efe5858fd5516"
+        },
+        {
+          "destination": "src/docs/content/echo-agent/zh/adr/0106-provider-http-client-injection.md",
+          "reviewed_sha256": "8f51f62473fc14a8df6b6a43cb5ec90b04b1ec4969113c649a2389caed3bad50",
+          "corrected_sha256": "8800c95604a8990f7c30532b266a3c64d4070041181b298ed9e30f31814c3e85"
+        },
+        {
+          "destination": "src/docs/content/echo-agent/zh/adr/0108-versioned-context-projections.md",
+          "reviewed_sha256": "4c77990c26a538cd85cd095e83e3d45624a3ed9db4113985781e2e183c2f2037",
+          "corrected_sha256": "ddbfb3faa766e81faf9a771f67502ebf73452d1ab096a14a64b5c34e797a406f"
+        }
+      ]
+    }
   },
   "applicationProjection": {
     "repository": "https://github.com/EchoYue-lp/echo-agent-cli",

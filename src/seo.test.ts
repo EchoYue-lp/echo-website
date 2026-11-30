@@ -23,7 +23,7 @@ describe('applyPageMetadata', () => {
   it('sets product and route-specific canonical metadata', () => {
     applyPageMetadata('eko', 'docs', 'en', '/en/eko/docs/getting-started');
 
-    expect(document.title).toBe('Eclip Documentation');
+    expect(document.title).toBe('Echo Documentation');
     expect(document.querySelector('link[rel="icon"]')).toHaveAttribute('href', '/app-icon.svg');
     expect(document.documentElement.lang).toBe('en');
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
