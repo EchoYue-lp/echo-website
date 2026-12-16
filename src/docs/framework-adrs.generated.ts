@@ -897,4 +897,68 @@ export const frameworkAdrDocs = [
     },
     filePath: './content/echo-agent/adr/0110-exa-search-provider.md',
   },
+  {
+    slug: 'adr-0111-shared-sqlite-persistence-foundation',
+    title: {
+      zh: 'ADR 0111：共享 SQLite 持久化基础（内容去重与同库事务）',
+      en: 'ADR 0111：共享 SQLite 持久化基础（内容去重与同库事务）',
+    },
+    filePath: './content/echo-agent/adr/0111-shared-sqlite-persistence-foundation.md',
+  },
+  {
+    slug: 'adr-0112-database-development-tools',
+    title: {
+      zh: 'ADR 0112：参数化数据库开发工具与任务测试库',
+      en: 'ADR 0112：参数化数据库开发工具与任务测试库',
+    },
+    filePath: './content/echo-agent/adr/0112-database-development-tools.md',
+  },
+  {
+    slug: 'adr-0113-business-storage-contracts',
+    title: {
+      zh: 'ADR 0113：业务存储契约、可注入后端与可选 journal 的边界',
+      en: 'ADR 0113：业务存储契约、可注入后端与可选 journal 的边界',
+    },
+    filePath: './content/echo-agent/adr/0113-business-storage-contracts.md',
+  },
+  {
+    slug: 'adr-0114-invocation-delegation-scope',
+    title: {
+      zh: 'ADR 0114：调用级委派归属与独立子会话',
+      en: 'ADR 0114：调用级委派归属与独立子会话',
+    },
+    filePath: './content/echo-agent/adr/0114-invocation-delegation-scope.md',
+  },
+  {
+    slug: 'adr-0115-assistant-block-assembly',
+    title: {
+      zh: '0115 按一次模型调用组装输出块',
+      en: '0115 按一次模型调用组装输出块',
+    },
+    filePath: './content/echo-agent/adr/0115-assistant-block-assembly.md',
+  },
+  {
+    slug: 'adr-0116-wecom-channel',
+    title: {
+      zh: 'ADR 0116 企业微信智能机器人长连接',
+      en: 'ADR 0116 企业微信智能机器人长连接',
+    },
+    filePath: './content/echo-agent/adr/0116-wecom-channel.md',
+  },
+  {
+    slug: 'adr-0117-protocol-native-provider-layout',
+    title: {
+      zh: '0117 按协议组织 Provider 适配器',
+      en: '0117 按协议组织 Provider 适配器',
+    },
+    filePath: './content/echo-agent/adr/0117-protocol-native-provider-layout.md',
+  },
+  {
+    slug: 'adr-0118-registry-media',
+    title: {
+      zh: 'ADR 0118 回归上游的 Excel 与 Polars 依赖',
+      en: 'ADR 0118 回归上游的 Excel 与 Polars 依赖',
+    },
+    filePath: './content/echo-agent/adr/0118-registry-media.md',
+  },
 ];

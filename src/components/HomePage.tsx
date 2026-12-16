@@ -285,13 +285,13 @@ export const content: Record<Product, Record<Language, ProductContent>> = {
   eko: {
     en: {
       eyebrow: 'Local personal AI assistant',
-      title: 'Eclip',
+      title: 'Echo',
       tagline: 'Hear your voice. Let ideas leap.',
       description:
-        "Eclip is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.",
+        "Echo is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.",
       command: 'cargo gui-dev',
       repository: 'https://github.com/EchoYue-lp/echo-agent-cli',
-      docsLabel: 'Read Eclip docs',
+      docsLabel: 'Read Echo docs',
       repositoryLabel: 'Open repository',
       evidenceTitle: 'Purpose-built local workspaces',
       evidenceIntro:
@@ -300,7 +300,7 @@ export const content: Record<Product, Record<Language, ProductContent>> = {
         {
           label: 'Workspace',
           value: 'A Workspace is a project',
-          detail: 'User rules, memory, conversations and journals remain local.',
+          detail: 'Conversations and runtime state stay in the local SQLite database.',
         },
         {
           label: 'Research trail',
@@ -315,7 +315,7 @@ export const content: Record<Product, Record<Language, ProductContent>> = {
             'Task runtime state supports scheduled, pausable, and resumable work on the local machine.',
         },
       ],
-      capabilitiesTitle: 'Work Eclip is designed to carry',
+      capabilitiesTitle: 'Work Echo is designed to carry',
       capabilitiesIntro:
         'Each capability below is grounded in a production binding in the current application code. Duration and results depend on configuration, models, tools, and source availability.',
       capabilityLinkLabel: 'See implementation scope',
@@ -363,7 +363,7 @@ export const content: Record<Product, Record<Language, ProductContent>> = {
         {
           title: 'Local personal AI assistant',
           description:
-            "Eclip is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.",
+            "Echo is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.",
           icon: Layers3,
           accent: 'text-sky-300',
           href: '/eko/docs/capabilities#local-application-core',
@@ -382,34 +382,34 @@ export const content: Record<Product, Record<Language, ProductContent>> = {
             'Task runtime state supports scheduled, pausable, and resumable work on the local machine.',
         },
         { label: 'Channels', detail: 'IM messages and cron' },
-        { label: 'File + memory stores', detail: 'Local conversation and runtime state' },
+        { label: 'SQLite', detail: 'Local conversations, runs, and tool results' },
       ],
       quickStartTitle: 'Run GUI',
-      quickStartIntro: 'Clone the Eclip repository.',
+      quickStartIntro: 'Clone the Echo repository.',
       quickStart: [
         'git clone https://github.com/EchoYue-lp/echo-agent-cli.git',
         'cd echo-agent-cli',
         'cargo gui-dev',
       ],
       quickStartNote:
-        'Provider credentials are configured locally. Desktop setup is covered in the Eclip docs.',
-      docsCta: 'Browse all Eclip documentation',
+        'Provider credentials are configured locally. Desktop setup is covered in the Echo docs.',
+      docsCta: 'Browse all Echo documentation',
       scene: [
         'TaskRun { status: Running }',
-        'PlanTask { dependencies: [] }',
-        'SubagentRun { status: Running }',
-        'FileRuntimeStateStore::save',
+        'Conversation Todo',
+        'Subagent invocation',
+        'SQLite checkpoint',
       ],
     },
     zh: {
       eyebrow: '本地个人超级智能助理',
-      title: 'Eclip',
+      title: 'Echo',
       tagline: '听见你的声音，让想法飞跃。',
       description:
-        'Eclip 是基于 echo-agent 的本地个人助理，以 GUI 为主入口，保留 IM 消息与定时任务。项目、会话、Subagent、工具和记忆复用同一应用核心；旧独立终端与 CLI 入口仍在迁移期。',
+        'Echo 是基于 echo-agent 的本地个人助理，以 GUI 为主入口，保留 IM 消息与定时任务。项目、会话、Subagent、工具和记忆复用同一应用核心。',
       command: 'cargo gui-dev',
       repository: 'https://github.com/EchoYue-lp/echo-agent-cli',
-      docsLabel: '阅读 Eclip 文档',
+      docsLabel: '阅读 Echo 文档',
       repositoryLabel: '打开代码仓库',
       evidenceTitle: '面向真实任务的本地工作空间',
       evidenceIntro:
@@ -431,7 +431,7 @@ export const content: Record<Product, Record<Language, ProductContent>> = {
           detail: '任务运行时状态支持在本机调度、暂停并恢复工作。',
         },
       ],
-      capabilitiesTitle: 'Eclip 面向的核心任务',
+      capabilitiesTitle: 'Echo 面向的核心任务',
       capabilitiesIntro:
         '以下说明当前源码的能力与边界，持续时长和结果取决于配置、模型、工具与来源；源码接线不代替原生、微信手机或 SSH 验收。',
       capabilityLinkLabel: '查看实现边界',
@@ -439,7 +439,7 @@ export const content: Record<Product, Record<Language, ProductContent>> = {
         {
           title: 'Coding 编码',
           description:
-            '使用项目文件、Shell、Git、隔离 Worktree 与 Subagent；Eclip 的 LSP 消费入口已退出。',
+            '使用项目文件、Shell、Git、隔离 Worktree 与 Subagent；Echo 的 LSP 消费入口已退出。',
           icon: Terminal,
           accent: 'text-amber-300',
           href: '/eko/docs/capabilities#coding',
@@ -493,23 +493,23 @@ export const content: Record<Product, Record<Language, ProductContent>> = {
           detail: '默认仅主智能体派发首层；子智能体默认不可再派发，总层数可配 1—3',
         },
         { label: 'IM 与 cron', detail: '共享会话、HITL、任务和恢复权威' },
-        { label: '文件 + 内存存储', detail: '本地会话与运行时状态' },
+        { label: 'SQLite', detail: '本地会话、运行状态和工具结果' },
       ],
       quickStartTitle: '启动 GUI',
-      quickStartIntro: '克隆 Eclip 仓库并使用已有桌面开发 alias。',
+      quickStartIntro: '克隆 Echo 仓库并使用已有桌面开发 alias。',
       quickStart: [
         'git clone https://github.com/EchoYue-lp/echo-agent-cli.git',
         'cd echo-agent-cli',
         'cargo gui-dev',
       ],
       quickStartNote:
-        '模型凭据保存在本地；“已收到”只表示持久接收，不表示已执行。旧独立入口的退役与真实平台验收仍需分别收口。',
-      docsCta: '浏览全部 Eclip 文档',
+        '模型凭据保存在本地；“已收到”只表示持久接收，不表示已执行。桌面安装与实际运行按平台验收。',
+      docsCta: '浏览全部 Echo 文档',
       scene: [
         'TaskRun { status: Running }',
-        'PlanTask { dependencies: [] }',
-        'SubagentRun { status: Running }',
-        'FileRuntimeStateStore::save',
+        'Conversation Todo',
+        'Subagent invocation',
+        'SQLite checkpoint',
       ],
     },
   },
@@ -558,7 +558,7 @@ export default function HomePage({ language, product }: { language: Language; pr
                   src="/app-icon.svg"
                   width="40"
                   height="40"
-                  alt="Eclip application icon"
+                  alt="Echo application icon"
                   className="size-10 rounded-md"
                 />
               ) : (
@@ -573,11 +573,8 @@ export default function HomePage({ language, product }: { language: Language; pr
                 {copy.title}
               </h1>
               {product === 'eko' && (
-                <span
-                  className="text-lg font-normal text-zinc-400"
-                  aria-label="Eclip pronunciation"
-                >
-                  /ˈɛk.lɪp/
+                <span className="text-lg font-normal text-zinc-400" aria-label="Echo pronunciation">
+                  /ˈɛk.oʊ/
                 </span>
               )}
             </div>
@@ -622,7 +619,7 @@ export default function HomePage({ language, product }: { language: Language; pr
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
           <div className="max-w-3xl">
             <p className="text-xs font-bold text-emerald-800 uppercase">
-              {product === 'eko' ? 'Eclip / application' : 'echo-agent / framework'}
+              {product === 'eko' ? 'Echo / application' : 'echo-agent / framework'}
             </p>
             <h2 id="product-evidence-heading" className="mt-3 text-3xl font-semibold sm:text-4xl">
               {copy.evidenceTitle}

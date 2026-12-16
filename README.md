@@ -1,13 +1,17 @@
 # Echo Website
 
-本仓库展示独立的 echo-agent 框架与 **Eclip /ˈɛk.lɪp/** 本地个人助理。Eclip 读作 **EK-lip**，两个音节；标语为「听见你的声音，让想法飞跃。」
+本仓库展示独立的 echo-agent 框架与 **Echo /ˈɛk.oʊ/** 本地个人助理。Echo 读作 **EK-oh**，两个音节；标语为「听见你的声音，让想法飞跃。」
 
 品牌展示沿用 `/eko` 路由，官网、发现索引与文档首页展示新名称和音标。框架镜像与产品投影分别记录其真实来源身份。
 
-## 当前来源与发行边界（2026-11-09）
+## 当前来源与发行边界（2026-12-16）
+
+本轮同步框架 `676c3109` 和应用 `dbaf66c2` 的 main 源码。中文快速开始补充模型预设、思考等级、企业微信扫码、成员权限和应用风险核对说明。完整修订与文件摘要见 [同步清单](docs-sync-manifest.json)。本文仅说明源码范围，实际发布、部署和真实设备收发分别验收。
+
+## 历史来源与发行边界（2026-11-09）
 
 本次从官网 `7468bc0357e77940d3bda7b5e138cc507fce8564` 继续，使用原 canonical 同步器，
-框架镜像绑定干净 main 提交 `3413d64dae23353c6d02c546ac374deded855827`，Eclip 产品投影绑定
+框架镜像绑定干净 main 提交 `3413d64dae23353c6d02c546ac374deded855827`，Echo 产品投影绑定
 干净 main 提交 `233516378c2b3e8e552ee0842cc8001bdfc6c407`。两仓来源已经合入各自 main；
 本次重新核对完整实际来源，应用中文 ADR 0055／0062 的后继正文进入原来源清单，
 中文产品投影补充 SSH 未知结果与依赖风险说明，其余页面依原范围保持。
@@ -30,7 +34,7 @@ Exa 沿原 SearchProvider 和 `web_search` 的 limit/cursor 合同工作，标�
 ## 历史来源与发行边界（2026-11-02）
 
 本次文档同步从官网本地提交 `4badb0c` 继续。原同步器已在 Root 给出的共同 clean 窗口自然退出0，
-Framework 镜像绑定 `a8a8511d9ec2cd3da382bd5f7b151ac537374aa8`，Eclip 产品来源绑定
+Framework 镜像绑定 `a8a8511d9ec2cd3da382bd5f7b151ac537374aa8`，Echo 产品来源绑定
 `20070d3f7171a95926bdd5c8153f5f382767fea2`。322份镜像中7份正文更新，148份产品来源的实际摘要变化以本批manifest为准；
 8份产品页仅中文快速开始变化，其余7页保持。中文ADR按原镜像规则同时进入两种路由，不新增英文译文。
 最初合法WIP导致的 clean-source guard 退出1与其原件保留，不由后继成功覆盖。
@@ -41,13 +45,13 @@ Framework 镜像绑定 `a8a8511d9ec2cd3da382bd5f7b151ac537374aa8`，Eclip 产品
 | 对象      | 当前源码／版本                                                 | 已有资格与未完成边界                                                                                                                                                                                                                                                                                                      |
 | --------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Framework | 本批a8a8511／crate声明0.2.0                                    | 真实双父1376＋f568，本地静态／Runtime3／格式及task Source／Final按原范围成立；文件名修复原67项focused保原切点。[PR201精确七项CI](https://github.com/EchoYue-lp/echo-agent/actions/runs/41294793482)只覆盖mainf568的Stage0，不覆盖a8a后继或完整矩阵。正常registry包不继承消费根patch，现Zstd补丁不能据此宣称可直接发布。   |
-| Eclip     | 本批20070d3／Eclip1.0.0／`com.eko.desktop`                     | 承接指南、工具页、侧栏与b04 Hook恢复；R03新增真实进度测试及原精风险绑定，normal1P／owner3按预期与task Source／Final限其原范围。原前端945P／4既有opt-in未跑与类型／构建资格仍按对应输入；它们不等Tauri实际操作。旧微信／手动cron人工结果不续给本批源码；新自动cron、最终GUI／SSH／恢复组合及Intel／Windows安装运行仍待验。 |
+| Echo      | 本批20070d3／Echo1.0.0／`com.eko.desktop`                      | 承接指南、工具页、侧栏与b04 Hook恢复；R03新增真实进度测试及原精风险绑定，normal1P／owner3按预期与task Source／Final限其原范围。原前端945P／4既有opt-in未跑与类型／构建资格仍按对应输入；它们不等Tauri实际操作。旧微信／手动cron人工结果不续给本批源码；新自动cron、最终GUI／SSH／恢复组合及Intel／Windows安装运行仍待验。 |
 | SDK       | 正式本地83ae／pin340／accepted5344／routes430；源码包声明0.1.0 | 36测试根修复本身只有PY7／Node16及静态、task Source／Final资格，之后完整语言结果仍须绑定其准确切点。SDK [main747／PR15九项CI](https://github.com/EchoYue-lp/echo-agent-sdk/actions/runs/41327296993)是独立消费者退役阶段，pin008／5352／431；当前原生合流候选八项focused不等最终接收／完整门禁通过。                       |
 | 官网      | package声明0.0.0／private                                      | 本次只是源码投影；旧站点测试／build仅保原输入资格。当前快照的检查、完整构建及部署分别验收，尚未部署。                                                                                                                                                                                                                     |
 
 Framework八个crate的正常package与独立registry消费仍是发行前置；SDK保持source-only、
 Rust `publish=false`／TypeScript `private=true`，本地tgz／wheel／sdist／JAR准备不等上传。
-Eclip的macOS `.app`／`.dmg`、Linux `.deb`／`.AppImage`、Windows MSI／NSIS只是上游声明的打包格式，
+Echo的macOS `.app`／`.dmg`、Linux `.deb`／`.AppImage`、Windows MSI／NSIS只是上游声明的打包格式，
 不是已发布平台清单；最终版本、CPU、分发签名／公证、包SHA与安装启动恢复须逐项验收。
 本次不执行包上传、Release或网站部署，也不把未验平台写成已支持的发行产物。
 
@@ -92,7 +96,7 @@ scanner自然1／精确gate0分别保留。它们均只按原task／globalClosur
 当时 `docs-sync-manifest.json` 保留旧完整应用审阅的 `reviewedRevision` 与 `sourceFiles`，只刷新中文投影摘要，状态为 `policy-correction-pending-source-review`。后继退役纠正使用 `source-correction-pending-source-review`；这两次页面纠正均不代表dirty来源通过。它们与原失败作为历史保留；clean A71／6c0／667／6fc／4c2／23f3／61d3／5132及068的复审是前置历史，当时产品来源以具名20070切点和正常生成结果为准；当前来源以本页2026-11-09记录和manifest为准。
 
 官网只负责展示。框架行为以 [`echo-agent`](https://github.com/EchoYue-lp/echo-agent) 为准；
-Eclip 产品行为以 [`echo-agent-cli`](https://github.com/EchoYue-lp/echo-agent-cli) 为准。
+Echo 产品行为以 [`echo-agent-cli`](https://github.com/EchoYue-lp/echo-agent-cli) 为准。
 
 框架的跨语言SDK产品、协议合同与Host适配由独立的
 [`echo-agent-sdk`](https://github.com/EchoYue-lp/echo-agent-sdk)仓库维护；
@@ -132,7 +136,7 @@ CI runs on pushes to `main`; task branches and pull requests must pass the local
 ## 本轮原生消息文档的同步范围
 
 2026-10-29 切片使用 Framework 已保存的 `684ad1d9d0de9bff57e27e4c04f04232c6af9f1f`
-clean Git 来源，沿原同步器生成框架正文、ADR 索引和摘要。Eclip 中文页依据应用
+clean Git 来源，沿原同步器生成框架正文、ADR 索引和摘要。Echo 中文页依据应用
 `df405760208fbf88fffd2304d72dd5e00a88902c` 的入口配置、README 和 features 完成最初纠正；
 随后以clean A71／6c0完成产品源码复审，本次沿clean 667复核后继差异，并说明独立终端入口已退出；
 原生控制工具退役与强制分析退出以 Framework 同源文档和实现为准。
@@ -213,7 +217,7 @@ framework repository instead of producing a false bilingual route. Every copied 
 source revision, and SHA-256 digest is recorded in `docs-sync-manifest.json`.
 
 CI deliberately checks out both `echo-agent/main` and `echo-agent-cli/main` in separate paths and
-runs the source-aware drift check. A framework documentation change or Eclip application change
+runs the source-aware drift check. A framework documentation change or Echo application change
 therefore fails the website gate until the snapshot or reviewed projection is synchronized.
 
 From the normal sibling-repository layout:
@@ -228,19 +232,19 @@ The source-aware commands discover both the normal sibling checkout and the repo
 worktree layout. Set `ECHO_AGENT_ROOT` and `ECHO_AGENT_CLI_ROOT` to use other source checkouts
 explicitly.
 Framework synchronization preserves the existing application projection metadata. Pass
-`--application-revision <sha>` only when advancing the independently reviewed Eclip projection.
+`--application-revision <sha>` only when advancing the independently reviewed Echo projection.
 
 框架文档的同步和带来源检查共用同一份固定 HEAD 文档集合：从 Git 树枚举受控 Markdown，保留原双语
 配对规则，并逐份核对选定 blob 与工作区字节。被忽略或未提交的候选不属于该修订的发布来源；
 清单漏掉受控文档、混入树外文件或来源 HEAD 漂移都会失败。站点自身的全部 Markdown 仍须纳入
 manifest 检查，不能通过同时删掉清单项和镜像文件掩盖遗漏。
 
-未传 `--application-revision` 时，仅同步框架，完整保留既有 Eclip 投影对象（包含原审查修订、
-状态、权威、`sourceFiles` 和投影文件摘要），不读取当前 Eclip 工作区来更新旧资格。可单独执行
+未传 `--application-revision` 时，仅同步框架，完整保留既有 Echo 投影对象（包含原审查修订、
+状态、权威、`sourceFiles` 和投影文件摘要），不读取当前 Echo 工作区来更新旧资格。可单独执行
 `node scripts/sync-docs.mjs --check --framework-root ../echo-agent` 检查框架来源；包含
-`--application-root` 的检查仍要求 Eclip 真实来源与既有审查修订一致，不代表重新审查过产品页。
+`--application-root` 的检查仍要求 Echo 真实来源与既有审查修订一致，不代表重新审查过产品页。
 
-当中文页面需纠正已批准且可核实的产品事实，而完整 Eclip 来源尚未复审时，显式执行：
+当中文页面需纠正已批准且可核实的产品事实，而完整 Echo 来源尚未复审时，显式执行：
 
 ```bash
 node scripts/sync-docs.mjs --framework-root ../echo-agent --refresh-application-projection
@@ -248,19 +252,19 @@ node scripts/sync-docs.mjs --framework-root ../echo-agent --refresh-application-
 
 该模式复用原生成器，仅刷新现有产品页面摘要并固定标记
 `source-correction-pending-source-review`；完整保留原 `reviewedRevision`、`sourceFiles`
-和来源权威，不读取活跃 Eclip 源树，也不能与产品修订、审阅状态或权威变更参数混用。
+和来源权威，不读取活跃 Echo 源树，也不能与产品修订、审阅状态或权威变更参数混用。
 默认同步行为不变。完整来源复审仍须沿原 `--application-revision`、clean-source 与 parity 门禁；
-内部 `docs:check` 通过不表示当前 Eclip source-aware 检查通过。
+内部 `docs:check` 通过不表示当前 Echo source-aware 检查通过。
 
-Eclip 精简页的当前审阅状态以 manifest 的 `applicationProjection.status` 为准。完整来源审阅、
+Echo 精简页的当前审阅状态以 manifest 的 `applicationProjection.status` 为准。完整来源审阅、
 后继政策纠正与尚待实现的能力分别记录；应用仓库继续拥有产品事实，源变化后须重新审阅。
 
 ## Routes
 
 - `/` - echo-agent
-- `/eko` - Eclip
+- `/eko` - Echo
 - `/docs/:slug?` - echo-agent documentation
-- `/eko/docs/:slug?` - Eclip documentation
+- `/eko/docs/:slug?` - Echo documentation
 - `/en/...` - English counterpart of every route; Chinese keeps the unprefixed path
 - `?lang=en` - legacy links redirect to the corresponding `/en/...` path
 

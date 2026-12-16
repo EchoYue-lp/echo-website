@@ -38,7 +38,7 @@ try {
     </style></head><body><main class="canvas">
       <span class="line one"></span><span class="line two"></span><span class="line three"></span>
       <div class="brand"><span class="mark">{ }</span><span>Rust agent framework and local personal AI assistant</span></div>
-      <div class="products"><h1>echo-agent</h1><span class="plus">+</span><img class="eko-icon" src="${iconUrl}" alt=""><h1>Eclip<span class="pronunciation">/ˈɛk.lɪp/</span></h1></div>
+      <div class="products"><h1>echo-agent</h1><span class="plus">+</span><img class="eko-icon" src="${iconUrl}" alt=""><h1>Echo<span class="pronunciation">/ˈɛk.oʊ/</span></h1></div>
       <div class="rule"></div>
       <div class="copy">
         <p><strong>Framework</strong>Easy to start. Powerful by composition. Typed, modular, and documented in English and Chinese.</p>

@@ -19,10 +19,10 @@ test('product navigation and language survive a direct route', async ({ page }, 
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'echo-agent' })).toBeVisible();
 
-  await page.getByRole('tab', { name: 'Eclip' }).click();
+  await page.getByRole('tab', { name: 'Echo', exact: true }).click();
   await expect(page).toHaveURL(/\/eko$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Eclip' })).toBeVisible();
-  await expect(page.getByLabel('Eclip pronunciation')).toHaveText('/ˈɛk.lɪp/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Echo' })).toBeVisible();
+  await expect(page.getByLabel('Echo pronunciation')).toHaveText('/ˈɛk.oʊ/');
   const structuredData = await page
     .locator('script[type="application/ld+json"]')
     .evaluate((script) => JSON.parse(script.textContent ?? '{}'));
@@ -36,9 +36,9 @@ test('product navigation and language survive a direct route', async ({ page }, 
   await expect(page).toHaveURL(/\/en\/eko$/);
   await expect(page.getByText('Hear your voice. Let ideas leap.')).toBeVisible();
   await expect(
-    page.getByRole('main').getByRole('link', { name: 'Read Eclip docs' }).first(),
+    page.getByRole('main').getByRole('link', { name: 'Read Echo docs' }).first(),
   ).toHaveAttribute('href', '/en/eko/docs');
-  await expect(page.getByRole('img', { name: 'Eclip application icon' })).toHaveAttribute(
+  await expect(page.getByRole('img', { name: 'Echo application icon' })).toHaveAttribute(
     'src',
     '/app-icon.svg',
   );
@@ -130,14 +130,15 @@ test('framework Markdown links resolve to site slugs and survive refresh', async
   ).toBeVisible();
 });
 
-test('Eclip documentation uses the product route without the home footer', async ({ page }) => {
+test('Echo documentation uses the product route without the home footer', async ({ page }) => {
   await page.goto('/en/eko/docs/getting-started');
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Eclip Getting Started' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Echo Getting Started' })).toBeVisible();
   await expect(page.getByText('cargo gui-dev', { exact: true })).toBeVisible();
   await expect(page.getByRole('contentinfo')).toHaveCount(0);
-  await expect(page.getByRole('tab', { name: 'Eclip' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tab', { name: 'Echo', exact: true })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
 });
 
 test('unknown routes and unknown documentation slugs have explicit not-found states', async ({
@@ -172,7 +173,5 @@ test('mobile documentation navigation opens, changes pages, and closes', async (
   await expect(page.getByRole('button', { name: 'Getting Started' })).toBeVisible();
   await page.getByRole('button', { name: 'Getting Started' }).click();
   await expect(page).toHaveURL(/\/en\/eko\/docs\/getting-started$/);
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Eclip Getting Started' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Echo Getting Started' })).toBeVisible();
 });

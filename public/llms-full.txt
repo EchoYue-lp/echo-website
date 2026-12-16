@@ -1,6 +1,6 @@
 # Echo Agent
 
-> Official discovery index for echo-agent and Eclip. Chinese routes are the default; English routes use `/en`.
+> Official discovery index for echo-agent and Echo. Chinese routes are the default; English routes use `/en`.
 
 # echo-agent
 Build agents from explicit, composable runtime parts.
@@ -19,22 +19,22 @@ Every item below corresponds to code and documentation in the echo-agent workspa
 - Tasks and Subagents: Model task graphs and delegate bounded work through one Subagent vocabulary.
 - Open integration boundaries: Connect MCP, channels, hooks, and tracing through optional adapters.
 
-# Eclip
+# Echo
 Hear your voice. Let ideas leap.
-Eclip is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.
+Echo is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.
 ## Purpose-built local workspaces
 In the GUI, a Workspace is a project. New task opens a conversation draft in the selected Workspace without creating a directory. Use the Workspace menu to select an existing local folder, create a folder, or open an SSH device and remote project directory.
-- Workspace: A Workspace is a project. User rules, memory, conversations and journals remain local.
+- Workspace: A Workspace is a project. Conversations and runtime state stay in the local SQLite database.
 - Research trail: Sources + artifacts. Research connectors and workspaces keep sources, entities, citations, and outputs visible.
 - Long horizon: Budget + checkpoint + resume. Task runtime state supports scheduled, pausable, and resumable work on the local machine.
-## Work Eclip is designed to carry
+## Work Echo is designed to carry
 Each capability below is grounded in a production binding in the current application code. Duration and results depend on configuration, models, tools, and source availability.
 - Coding: Work with files, shells, Git, isolated worktrees, and bounded Subagent runs.
 - Data processing and analysis: Use data workspaces and Polars-backed tools with reviewable Python or R scripts, manifests, and artifacts.
 - Academic research: Search arXiv and Semantic Scholar, work with Zotero, and retain sources in a research workspace.
 - Biomedical literature research: Search PubMed and Europe PMC and organize biomedical entities and sources for literature synthesis, not diagnosis.
 - Tens-of-hours long-horizon tasks: TaskRuntime, checkpoints, pause and resume, budgets, and scheduling support work designed to continue for hours or tens of hours.
-- Local personal AI assistant: Eclip is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.
+- Local personal AI assistant: Echo is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.
 
 ## Documentation
 - echo-agent 文档: https://echo-agent.dev/docs
@@ -199,17 +199,25 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0108：有版本运行事实与稳定缓存前缀 | echo-agent 文档: https://echo-agent.dev/docs/adr-0108-versioned-context-projections
 - ADR 0109：原模型调用的可选观测 | echo-agent 文档: https://echo-agent.dev/docs/adr-0109-model-call-observation
 - ADR 0110：在原 SearchProvider 中接入 Exa | echo-agent 文档: https://echo-agent.dev/docs/adr-0110-exa-search-provider
+- ADR 0111：共享 SQLite 持久化基础（内容去重与同库事务） | echo-agent 文档: https://echo-agent.dev/docs/adr-0111-shared-sqlite-persistence-foundation
+- ADR 0112：参数化数据库开发工具与任务测试库 | echo-agent 文档: https://echo-agent.dev/docs/adr-0112-database-development-tools
+- ADR 0113：业务存储契约、可注入后端与可选 journal 的边界 | echo-agent 文档: https://echo-agent.dev/docs/adr-0113-business-storage-contracts
+- ADR 0114：调用级委派归属与独立子会话 | echo-agent 文档: https://echo-agent.dev/docs/adr-0114-invocation-delegation-scope
+- 0115 按一次模型调用组装输出块 | echo-agent 文档: https://echo-agent.dev/docs/adr-0115-assistant-block-assembly
+- ADR 0116 企业微信智能机器人长连接 | echo-agent 文档: https://echo-agent.dev/docs/adr-0116-wecom-channel
+- 0117 按协议组织 Provider 适配器 | echo-agent 文档: https://echo-agent.dev/docs/adr-0117-protocol-native-provider-layout
+- ADR 0118 回归上游的 Excel 与 Polars 依赖 | echo-agent 文档: https://echo-agent.dev/docs/adr-0118-registry-media
 - 知识库概述 | echo-agent 文档: https://echo-agent.dev/docs/knowledge-overview
 - Agent 设计模式 | echo-agent 文档: https://echo-agent.dev/docs/agent-patterns
 - MCP 协议深入 | echo-agent 文档: https://echo-agent.dev/docs/mcp-protocol-deep-dive
 - 技能系统指南 | echo-agent 文档: https://echo-agent.dev/docs/skill-system-guide
 - LSP退役与历史恢复 | echo-agent 文档: https://echo-agent.dev/docs/lsp
 - A2A退役与历史恢复 | echo-agent 文档: https://echo-agent.dev/docs/a2a-protocol
-- Eclip 文档: https://echo-agent.dev/eko/docs
-- 产品概述 | Eclip 文档: https://echo-agent.dev/eko/docs/overview
-- 快速开始 | Eclip 文档: https://echo-agent.dev/eko/docs/getting-started
-- 能力边界 | Eclip 文档: https://echo-agent.dev/eko/docs/capabilities
-- 本地数据 | Eclip 文档: https://echo-agent.dev/eko/docs/storage
+- Echo 文档: https://echo-agent.dev/eko/docs
+- 产品概述 | Echo 文档: https://echo-agent.dev/eko/docs/overview
+- 快速开始 | Echo 文档: https://echo-agent.dev/eko/docs/getting-started
+- 能力边界 | Echo 文档: https://echo-agent.dev/eko/docs/capabilities
+- 本地数据 | Echo 文档: https://echo-agent.dev/eko/docs/storage
 - echo-agent Documentation: https://echo-agent.dev/en/docs
 - Overview | echo-agent Documentation: https://echo-agent.dev/en/docs/overview
 - Getting Started | echo-agent Documentation: https://echo-agent.dev/en/docs/getting-started
@@ -372,17 +380,25 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0108：有版本运行事实与稳定缓存前缀 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0108-versioned-context-projections
 - ADR 0109：原模型调用的可选观测 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0109-model-call-observation
 - ADR 0110：在原 SearchProvider 中接入 Exa | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0110-exa-search-provider
+- ADR 0111：共享 SQLite 持久化基础（内容去重与同库事务） | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0111-shared-sqlite-persistence-foundation
+- ADR 0112：参数化数据库开发工具与任务测试库 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0112-database-development-tools
+- ADR 0113：业务存储契约、可注入后端与可选 journal 的边界 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0113-business-storage-contracts
+- ADR 0114：调用级委派归属与独立子会话 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0114-invocation-delegation-scope
+- 0115 按一次模型调用组装输出块 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0115-assistant-block-assembly
+- ADR 0116 企业微信智能机器人长连接 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0116-wecom-channel
+- 0117 按协议组织 Provider 适配器 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0117-protocol-native-provider-layout
+- ADR 0118 回归上游的 Excel 与 Polars 依赖 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0118-registry-media
 - Knowledge Base Overview | echo-agent Documentation: https://echo-agent.dev/en/docs/knowledge-overview
 - Agent Design Patterns | echo-agent Documentation: https://echo-agent.dev/en/docs/agent-patterns
 - MCP Protocol Deep Dive | echo-agent Documentation: https://echo-agent.dev/en/docs/mcp-protocol-deep-dive
 - Skill System Guide | echo-agent Documentation: https://echo-agent.dev/en/docs/skill-system-guide
 - LSP退役与历史恢复 | echo-agent Documentation: https://echo-agent.dev/en/docs/lsp
 - A2A退役与历史恢复 | echo-agent Documentation: https://echo-agent.dev/en/docs/a2a-protocol
-- Eclip Documentation: https://echo-agent.dev/en/eko/docs
-- Overview | Eclip Documentation: https://echo-agent.dev/en/eko/docs/overview
-- Getting Started | Eclip Documentation: https://echo-agent.dev/en/eko/docs/getting-started
-- Capability Scope | Eclip Documentation: https://echo-agent.dev/en/eko/docs/capabilities
-- Local Data | Eclip Documentation: https://echo-agent.dev/en/eko/docs/storage
+- Echo Documentation: https://echo-agent.dev/en/eko/docs
+- Overview | Echo Documentation: https://echo-agent.dev/en/eko/docs/overview
+- Getting Started | Echo Documentation: https://echo-agent.dev/en/eko/docs/getting-started
+- Capability Scope | Echo Documentation: https://echo-agent.dev/en/eko/docs/capabilities
+- Local Data | Echo Documentation: https://echo-agent.dev/en/eko/docs/storage
 
 ---
 
@@ -2187,6 +2203,18 @@ let agent = ReactAgentBuilder::new()
 
 详见 [demo64_tool_pipeline.rs](../../echo-agent-learning/tests/example_contracts/demo64_tool_pipeline.rs)。
 
+### 宿主的物理尝试前准入
+
+`ToolExecutionScope.before_effect(context, invocation)` 提供可选异步宿主合同，默认透传。ToolManager 在最终输入/权限、执行 permit、重试等待与取消检查后，于每次实际工具尝试前等待该合同；流式与非流式路径均适用。原管线通过 `ToolContext.canonical_invocation` 传递 Hook/HITL 改写后的实际调用，Manager 核工具名与参数一致。宿主可以在此用已捕获的原 owner 验证必要准入，失败则该尝试不调用工具；Framework 不规定宿主表结构，也不从 `InvocationResourceGuard` 读取服务。
+
+`ToolExecutionScope.terminal_result(context, result)` 是同一原调用绑定上的可选默认空操作。Framework 在一次逻辑调用已得到规范 `ToolResult` 后调用它，位置晚于权限/HITL、物理重试、后置 hook、输出 guard 与预算截断，且早于结果进入 Agent 上下文和事件通知。缓存命中和已有 typed 失败也沿此边界保存；缓存不会调用 `before_effect`，只保留 `metadata.framework_result_source=read_cache`，不冒充新的物理尝试。拒绝发生在形成 typed 结果之前或执行仍为 `ExecutionNotSettled` 时不调用终态保存。宿主可用该回调把原 owner 的最终 typed 结果直接写入 SQLite；写失败会阻止结果交给模型或事件消费者，但不会重跑工具或声称外部效果已回滚。`before_effect` 仍只负责物理尝试前准入，`scope` 仍只安装宿主资源。`ToolResult.model_content` 仍为只用于当前模型对话的 live 投影，按其 `serde(skip)` 合同不承诺重启后恢复模型专用富媒体内容。
+
+`ToolExecutionScope.stream_output(context, channel, chunk)` 默认空操作，由 ToolManager 在原物理准入后消费真实 stdout/stderr/log 分块时等待。无输出 Guard 时，宿主可由原调用绑定批量保存分块；有 Guard 时，私有管线保留原准入/资源行为并屏蔽 raw 分块回调和提前展示，只交付经 Guard 的最终结果。流分块保存失败不会取消、停止排空或重试物理工具。Echo 将已提交分块保留、丢弃未提交失败尾部，并在持久化的最终 `ToolResult.metadata.stream_capture_complete=false` 明示详情不完整；真实工具 success/failure 与 runtime 事件保持原值。分页的 `complete` 只表示当前可读页已读尽，不能代替流捕获完整性。
+
+`ToolExecutionScope.resolve_artifact(context, original_path, expected_sha256)` 是只读的可选路径解析合同，默认返回 `None`，独立宿主沿原配置根读取。宿主可以对当前调用的确切 artifact 引用返回有界根、相对路径、完整字节数和 SHA-256；Framework 仍使用原 artifact reader 验证内容、长度及分页 cursor。宿主若有已验证恢复包但找不到该引用，必须返回错误而不能退回旧绝对路径；`None` 只表示未安装此恢复映射。
+
+此终态是 `ToolResult` 的可序列化权威字段；`ToolResult.model_content` 仍是只用于当前模型对话的 live 投影，遵守其既有 `serde(skip)` 合同，不承诺重启后恢复模型专用富媒体内容。
+
 ## 绑定实际位置的文件工具
 
 原标准 files 块的 `read_file`、`list_dir`、`grep`、`glob`、`apply_patch`、
@@ -2195,6 +2223,8 @@ let agent = ReactAgentBuilder::new()
 或 `ReactAgentBuilder::file_system` 注入；未注入时继续本机 I/O。
 每次调用仍使用真实 `ToolContext.working_dir`，包括隔离 checkout，
 不新增 remote 工具名或模型可见的目标参数。
+
+`read_file` 在解码和分页前对实际读取的完整 raw bytes 形成 `metadata.content_hash`，另保 `metadata.path` 与原分页/编码信息；返回的局部正文只表示选中范围。宿主采纳文件证据时仍须从原 FileSystem 复核完整 SHA/字节数和实际 canonical 路径、位置绑定，不能用片段正文、文件名或缓存命中替代一次新的完整观测。
 
 同步 provider 操作在调用方已有 blocking 边界执行，原工具将 invocation guards
 保留至实际 I/O 结算。本机错误保留实际种类，远端错误保留原类型化恢复事实。
@@ -2263,7 +2293,7 @@ echo-agent 的记忆系统包含三个正交层次，每层解决不同的"记�
 | 层次 | 接口 | 类比 | 解决的问题 |
 |------|------|------|-----------|
 | **运行时检查点** | `RuntimeStateStore` | 黑匣子 | 进程崩溃后恢复进行中的对话 |
-| **历史投影** | `ConversationStore` | 聊天记录 | 用户可见的消息历史投影（驱动 GUI/TUI 历史面板） |
+| **历史投影** | `ConversationStore` | 聊天记录 | 用户可见的消息历史投影（驱动历史面板） |
 | **长期知识** | `Store` | 笔记本 | 跨会话保留用户偏好、领域知识、任务结果 |
 
 运行时检查点和历史投影针对同一段对话从不同角度切入：检查点保存 ReAct 循环状态（消息 + 激活技能 + 阻塞原因），用于重启循环；历史投影是**用户可见**的消息流投影。版本化任务关系、计划 artifact 与生命周期只属于 canonical task runtime，不进入该检查点。Store 是正交的长期知识后端。
@@ -2292,7 +2322,7 @@ LLM 的上下文窗口在每次请求结束后就消失了，进程也可能在�
         ▼
 FileRuntimeStateStore/runtime_state/_runtime_owners/<编码身份>.json
   owner：版本2 + 显式 RuntimeStateVersion（Unmanaged/Managed/Retired）
-  checkpoint：schema3 消息payload + active_skills/blocked_reason/working_dir/timestamp
+  checkpoint：schema4 类型化payload + active_skills/blocked_reason/working_dir/timestamp
   managed：保原 epoch/revision/pending effect/ack 证明
   scope/index：仍为当前版本1
 ```
@@ -2329,7 +2359,7 @@ trait、文件实现和可选 SQLite 实现位于 `echo-agent/src/state/mod.rs`�
 
 ## 历史投影：ConversationStore
 
-`ConversationStore` 是消息流的用户可见投影，一行一条 `StoredMessage`。框架在压缩前、工具、guard、hook 和终态安全点结算；GUI/TUI 历史面板渲染已提交的结果。
+`ConversationStore` 是消息流的用户可见投影，一行一条 `StoredMessage`。框架在压缩前、工具、guard、hook 和终态安全点结算；历史面板渲染已提交的结果。
 
 - 以稳定产品 `conversation_id` 为键；`RuntimeStateStore` 为每个 runtime generation
   使用独立 key，并将它持久绑定回该稳定 scope
@@ -2378,14 +2408,40 @@ let agent = ReactAgentBuilder::new()
 使用进程级文件操作 owner。
 
 ownership 与并发设计见 [ADR 0004](../adr/0004-async-file-store-ownership.md)。
-SQLite 仍是框架可选后端，并与文件后端实现相同的原子投影、deadline 和 retirement 合同。
+SQLite 是框架可选后端，并与文件后端实现相同的原子投影、deadline 和 retirement 合同。
 
-投影不再使用 read-modify-replace，而是 prepare/apply/ack：runtime checkpoint 先保存
+文件后端及没有共同事务能力的组合使用 prepare/apply/ack：runtime checkpoint 先保存
 完整 pending batch；`ConversationStore` 原子返回 `Applied` 或 `AlreadyApplied`；随后
 checkpoint CAS 推进 cursor 并清除 pending。dispatch 后 timeout 会保留 durable
 `Deferred` debt，warm admission 与 cold recovery 都必须在模型执行前结算。
 `TranscriptProjectionSettlement` 总是在 invocation terminal 前出现。详见
 [ADR 0056](../adr/0056-durable-transcript-projection-settlement.md)。
+
+### SQLite 的共享事务与有界历史
+
+启用 `sqlite` feature 后，可通过 `echo_agent::sqlite::SqliteDatabase` 创建共同 owner，
+再分别用 `SqliteConversationStore::from_database` 与
+`SqliteRuntimeStateStore::from_database` 注入同一 owner。框架的原协调器只在两个实际
+adapter 共享同一 live owner 时使用联合保存：窗口 CAS、transcript 和 ACK proof 在一个
+事务内提交。路径相同、数据库身份字符串相同或两个独立连接均不能代替这项能力校验。
+
+`AgentCheckpoint.payload` 是版本 4 的 `ManagedAgentCheckpointPayload`，包含类型化
+消息、cursor 与 pending。SQLite 使用有序消息版本引用保存当前窗口，正常恢复直接组装
+类型化 payload，不经过嵌套 `messages_json`。File 后端保存同一公开类型，合理的
+runtime-only/raw 用法继续保留。
+
+界面浏览使用 `ConversationStore::get_history_page`，按 canonical 顺序取得有限页；
+`get_messages` 仍是显式全量读取接口，不能作为分页后切片的实现。快照绑定数据库、
+conversation epoch、transcript generation 与冻结读取点；新追加不进入旧快照，替换
+或删除使旧引用失效。大正文通过 `read_history_content` 在 UTF-8 边界分片读取，未加载
+内容保留引用。native parts、tool-call 头部与扩展 metadata 有独立的有界读取接口，
+不能因为页头已读完就认定正文、来源或产品批准也已完整。
+
+当前格式不迁移旧数据；不支持的数据库布局明确拒绝并保留原件。框架保留各领域原有
+File/InMemory 能力；ConversationStore 后端未实现有界历史接口时明确返回
+`Unsupported`。事务、内容引用和
+应用接入边界见 [持久化概念](./41-persistence-concepts.md) 与
+[ADR 0111](../adr/0111-shared-sqlite-persistence-foundation.md)。
 
 ---
 
@@ -2588,27 +2644,27 @@ Source: https://echo-agent.dev/docs/persistence-concepts
 
 # Store、Journal、Checkpoint 与 Trace
 
-这四个概念并不处于同一抽象层：`Store` 表示某类数据的读写边界；`Journal`、`Checkpoint` 和 `Trace` 表示数据承担的不同语义角色。
+这四个概念并不处于同一抽象层：`Store` 表示某类数据的读写边界；`Journal`、`Checkpoint` 和 `Trace` 表示数据承担的不同语义角色。业务存储可以直接保存当前状态，也可以显式选择事件溯源；框架不要求所有 Store 都继承 Journal 或通过历史重放恢复。
 
 ## 核心区别
 
 | 概念         | 回答的问题                         | 典型形态                 | 主要用途               |
 | ------------ | ---------------------------------- | ------------------------ | ---------------------- |
-| `Store`      | 数据存在哪里、如何读写？           | trait、文件或内存后端    | 持久化和查询某类数据   |
+| `Store`      | 数据存在哪里、如何读写？           | trait、文件、内存或 SQLite 后端 | 持久化和查询某类数据   |
 | `Journal`    | 按确定顺序发生了什么？             | append-only event stream | 重放、恢复、生成投影   |
 | `Checkpoint` | 执行到某个边界时状态是什么？       | Journal identity + state + sequence | 快速恢复、避免全量重放 |
 | `Trace`      | 一次执行如何运行、为何成功或失败？ | `Run` + `RunEvent`       | 调试、诊断、评估和统计 |
 
 ```text
-业务事件
+业务命令 + 当前状态
    │
-   ├─> Journal ─> reduce/fold ─> 当前状态
-   │                               │
-   │                               └─> Checkpoint
+   ├─> 业务 Store ─> 校验后的当前状态 + 必要历史/回执
    │
-   └─> Trace
+   ├─> 显式选择事件溯源时：Journal ─> reducer ─> Checkpoint
+   │
+   └─> Trace（执行观察）
 
-不同 Store 负责持久化上述数据或其它领域数据。
+不同 Store 负责持久化各自领域；事件溯源是可选路径。
 ```
 
 ## Store：领域存储接口
@@ -2622,8 +2678,51 @@ Source: https://echo-agent.dev/docs/persistence-concepts
 | `RuntimeStateStore`  | `AgentCheckpoint`                | ReAct 会话恢复 |
 | `CheckpointStore<S>` | Journal generation + reducer state + applied sequence | 事件投影恢复   |
 | `RunStore`           | Trace `Run`/`RunEvent`           | 执行观测       |
+| `DeliveryStore`      | 投递 envelope、当前 claim/attempt 与结算 | 投递生命周期 |
+| `ScheduleStore`      | 调度配置、occurrence 与原触发身份 | 定时触发 |
+| `MutationOperationStore` | 变更意图、当前 phase、指纹与结果 | 记忆/技能/候选操作 |
+| `CuratorStateStore`  | 技能、候选 authority 与 last-run 当前实体 | 技能演进 |
 
 长期记忆 `Store` 提供 namespace 隔离、KV 读写、搜索和删除。它只是框架中的一种 Store，不是 `ConversationStore`、`RuntimeStateStore` 或 `RunStore` 的父接口。
+
+## 业务当前状态与可注入后端
+
+业务 trait 只表达本领域的类型化方法、稳定操作身份、expected revision/attempt 和实际结果，不要求调用方提供文件路径、SQLite 句柄、journal identity、replay/floor 或任意 SQL。宿主可实现文件、内存、SQL 或远端适配；远端实现不被假设与本地数据库具有同样的事务能力。`SqliteDatabase` 只出现在具体 SQL 后端及宿主装配边界。
+
+长期记忆仍通过 `Store` 读写；`MemoryRuntimeIntegrationBuilder` 可以分别注入 `ChangeLog` 与 `mutation_operations`。显式注入操作存储时，不先建立默认文件 journal。`Curator::with_store` 接收 `CuratorStateStore`；文件构造与 `InMemoryCuratorStateStore` 保留给选择它们的调用方，`SqliteCuratorStateStore` 则复用注入的 SQL owner。技能/候选操作也通过 `MutationOperationStore` 注入，SQL feature 不是所有实现都必须启用的前提。
+
+当前状态表是选择 SQL 路线的消费者的恢复权威；历史用于显式追溯、回执幂等和 lineage。启动只查询活动状态或未完成操作，不能把已结算历史重放为当前 KV、Curator 或任务状态。未完成的外部文件操作按原 before/after 指纹核对并结算，不把“未收到返回值”推断成“效果没有发生”。清理历史前仍须遵守原保留者、幂等身份和回滚 lineage 的约束。
+
+同一 `SqliteDatabase` owner 的业务变更在短事务中写当前行、内容引用、必要历史及回执，只有真实 COMMIT 成功才返回成功。`owns_transaction` 核对的是实际物理 Connection，不能用相同 database_id/path 代替；一致备份保留逻辑身份，也不因此获得源 owner 的事务资格。数据库内跨域原子更新由具体适配器使用同一事务完成，业务 trait 不因此引入全局事务要求。外部发送、源文件写入和跨库复制继续由原回执观察，不能承诺全局 exactly-once。
+
+在 Unix 上，`SqliteDatabase::backup_to` 在仅所有者可访问的目录中生成快照，并以 `0600` 权限发布文件。macOS 在创建暂存目录时阻止继承父目录的 ACL。
+
+`CronTaskStore::from_store` 显式接收后端而不读取或采用旧文件；它与仍供显式消费者选择的文件/迁移构造分开。Echo 的 definition adapter 将集合式接口拆成逐条 schedule 当前行，退休行保留被 occurrence 引用的身份，不把整个集合存入单个 KV。
+
+`SqliteRunStore` 保存 Trace 头部与分条事件；`JsonlRunStore` 是框架保留的显式文件选项。Trace 的成功、失败或缺失均不替代任务、聊天或投递当前状态。`SchemaScope::Core` 只初始化共享内容/会话/runtime 基础；独立 journal 消费者另选 `Full` 或 `ensure_journal_schema`。选择 Core 的宿主不必创建通用 journal 表。
+
+契约与取舍见 [ADR 0113](../adr/0113-business-storage-contracts.md)。本节说明当前接口与边界；各产品的装配、完整门禁和运行资格由其自身验收，不由框架文档代签。
+
+
+### 格式8：当前记忆键权威与见证
+
+`echo_agent_memory_kv_head` 是shared Core正式必需权威，按 `(scope_id,key)` 保存 checked u64/BLOB8 的 `semantic_revision`、physical presence/tombstone与可空 `tip_operation_id`；不保存正文、不引用Root操作历史外键。KV/head/FTS在同一原事务变化，失败全回滚。普通put（包括同值put）、语义CAS、实际delete、TTL/dedup删除和删除后重建都推进语义代际并清旧tip；delete保留absent tombstone。present表示KV物理行存在，不等同TTL过滤后的可见性。未触碰缺失的 `(0,false,None)` 与删除后缺失不同；已存零/溢出代际、缺head或presence矛盾明确失败，不能以相同Value放过ABA。
+
+唯一遥测例外只沿真实recall CAS路径：前后均有效TypedMemoryValue，recall_count恰为原饱和+1，新last_recalled_at为Some(u64)、可随时钟回拨，其余原始Value（含unknown字段）完全相等。普通put/update_meta不能借此保留见证。快照在同一读取切点取值与见证；tip CAS核原revision/presence/tip，不改语义代际。实际hot文件效果后的见证推进只更新head，不声称文件与SQL原子。
+
+head每个touched key保一行，只有整个数据库generation退役才能清除；不因操作历史裁剪删除或回填。tip仅文本，不pin Root历史；Undo点查原目标不存在应HistoryUnavailable，但不能因此重造head或阻止新Save。正常open只校验required schema、不枚举keys/100k历史；cold/liveowner重开和backup缺head均先拒、不读旧payload、不自动创建遗失权威。Full可选journal仅在required Core校验成功后显式opt-in。
+
+格式8不读取、迁移或回填旧7/6。Framework Full30/Core24/UserFull10/UserCore4，应用workspace普通57=Core24+原投影/业务33；FTS虚表1/aux5不变，SQLite系统表另计。旧29/23/56或临时漏5投影的52统计保留原切点，不能当当前结构数量。
+
+Root prepared、Save/Merge、Undo与mixed Hot步骤的收尾目标是受影响key的snapshot/witness、pending存在性和目标/receipt点查，不在启动或准备时扫全operation历史。跨await的current witness/同值ABA最终复核、稳定receipt与原batch/tip保留；Root具体新API和混合步骤结算待其writer稳定后补，不先写未稳方法名。Hot源文件仍由原外部effect owner和指纹/phase观察，不伪file+SQLatomic。
+
+### Memory纯准备与同owner事务
+
+`prepare_write_memory`、`prepare_merge_proposal`、`prepare_rollback_memory`由原MemoryLayerManager领域规则生成opaque准备对象；其字段私有，宿主只有batch_id/affected_keys等只读观察。准备无持久副作用，稳定业务身份由宿主关联，不能先落一个会脱离宿主候选独自恢复的prepared行。
+
+同物理owner的SQL prepared commit在宿主原事务中核原Store Arc/scope/current/generation与请求身份，提交Memory/KV/FTS/audit/op与宿主业务回执；失败全回滚，回应丢失按原receipt查询。no-op仍复验已Active事实，不降级/制造修改；Undo沿原batch/tip与generation拒ABA，不按key删除后继。实际Hot源文件效果沿原owner，纯SQL方法明确拒绝；Framework不认识Echo候选表，不增加跨后端事务或平行规则。
+
+SqliteMemoryKv每次search先核shape和本scope key/ref，missing/partial局部重建，physicalindex坏才重建cache形状并只decode当前scope，其他livehandles惰性补齐。健康search有scope元信息成本，不宣称O(1)或全历史解码；坏权威摘要不进入缓存repair。
 
 ## Journal：有序事实历史
 
@@ -2638,7 +2737,7 @@ Source: https://echo-agent.dev/docs/persistence-concepts
 - 文件实现可修复撕裂的尾部记录，但历史中段损坏必须报错；
 - 不确定的 batch commit 结果必须先 reopen/reconcile，不能盲目重试副作用。
 
-Journal 通常适合承担“已经发生的领域事实”。当前状态、列表或 UI DTO 可以从 Journal 投影，但不应反过来覆盖事实历史。
+对显式选择事件溯源的消费者，Journal 承担其有序领域事实，当前状态、列表或 UI DTO 可以从它投影，但不应反过来覆盖事实历史。直接保存当前状态的业务 Store 使用自己的权威行与必要历史，不受本节 replay/checkpoint 合同约束。
 
 ## Checkpoint：稳定边界的状态快照
 
@@ -2672,7 +2771,7 @@ Checkpoint:   journal=A, state@7
 
 ### AgentCheckpoint
 
-`AgentCheckpoint` 保存 ReAct 继续运行所需的消息、激活技能、blocked reason、working directory 和时间戳，由 `RuntimeStateStore` 持久化。它不承载计划副本；版本化任务图与计划 artifact 由 `TaskRevisionService` 持有。当前payload统一显式schema3，合法无cursor的runtime-only/raw用途仍保留；旧裸数组、缺版本与旧迁移恢复义务退出，不能据此删除通用Store或当前CAS/恢复能力。
+`AgentCheckpoint` 保存 ReAct 继续运行所需的消息、激活技能、blocked reason、working directory 和时间戳，由 `RuntimeStateStore` 持久化。它不承载计划副本；版本化任务图与计划 artifact 由 `TaskRevisionService` 持有。当前 `payload` 直接持有版本 4 的 `ManagedAgentCheckpointPayload`，包含消息、cursor 与 pending，不保存嵌套 `messages_json`。合法无 cursor 的 runtime-only/raw 用途仍保留；旧裸数组、缺版本与旧迁移恢复义务退出，不能据此删除通用 Store 或当前 CAS/恢复能力。
 
 恢复前会校验 assistant tool call 与 tool result 是否成对，避免恢复出 provider 无法接受的上下文，或重复执行已经完成的副作用。
 
@@ -2692,11 +2791,11 @@ transcript 身份，`runtime_state_id` 只选择 `RuntimeStateStore` checkpoint 
 pre-compaction transcript 已落盘后重新对齐 cursor。
 
 压缩生成的摘要和改写后的工具内容属于模型上下文，不代表再次发生的 transcript 事件。
-内部 checkpoint payload version 3 保留严格递增的事实 ordinal/digest cursor，并用可选
+内部 checkpoint payload version 4 保留严格递增的事实 ordinal/digest cursor，并用可选
 `context_only` 位置/digest 绑定标明派生项；完整 messages 与绑定通过同一次 runtime CAS
 保存。存在 pending 时，当前消息视图校验针对 cursor-after，原 cursor-before 的形状和
 lineage 约束保留。后续同文新 turn 仍分配新 ordinal，清空活跃视图也不倒退 append frontier。
-当前 reader 只接纳显式 schema version 3；version 1/2、缺版本和旧裸数组明确拒绝，
+当前 reader 只接纳显式 schema version 4；此前版本、缺版本和旧裸数组明确拒绝，
 不自动迁移或推断缺失来源。该版本限定不取消合法的 runtime-only/raw 保存用途。
 
 Managed 压缩在 Store I/O 期间释放 Context 锁，让只读回调读取一致的 pre-view；候选 observer
@@ -2759,8 +2858,9 @@ JSON 扩展。`set_transcript_projection_meta` 先校验既有 projection marker
 
 `normalized_transcript_attachments` 是现有 **Framework canonical 摘要视图**，供
 `transcript_projection_message_digest` 与 runtime cursor 使用。它继续忽略应用扩展及
-append 坐标，不可作为重写存储行的方法。此次修复不改变该 v1 digest 的序列化、
-旧 checkpoint hash 或 cursor 比较语义；应用呈现扩展的变化不代表新的模型执行事实。
+append 坐标，不可作为重写存储行的方法。当前操作身份按规范化逻辑 JSON 计算，
+不维护旧 JSON 空白、键顺序或等价转义的字节身份；opaque 字符串与大整数保持原值。
+应用呈现扩展的变化不代表新的模型执行事实。
 
 Managed import／projection batch 的操作身份及 Store ordinal digest 仍覆盖完整
 `StoredMessage`，包括应用扩展。修改扩展后须按原 CAS 生成新的有效请求，不能复用
@@ -2789,6 +2889,108 @@ context view保原cursor lineage，不把未交付内容变成transcript事实�
 损坏拒绝、CAS幂等与stale hydrate、context lineage、deadline与资源保有继续由新
 正常managed记录测试覆盖。
 
+### Transcript ACK 的结算成本与投影降级
+
+ACK 是 transcript projection 的提交确认，不是新的授权或第二套事实。2026-11-10
+的实现调整只降低结算成本，不改变合同：
+
+- CAS/ACK 请求解析在原 keyed blocking 操作内执行；同次读取的 owner 返回已校验的
+  payload，供 transition/proof/writer 共用，不重复解析多兆字节正文。冷恢复可复用其实际
+  校验的目标。原 operation/digest、epoch/revision、cursor、messages、active_skills、
+  blocked_reason、working_dir 和退休校验保持。
+- prepare CAS 与 ACK 成功只等待 runtime owner、scope owner 的必要耐久提交。
+  `_scope_index` 仍为可重建投影，两个回执路径均不再物化索引；实际枚举按需重建，
+  其缺失、损坏或不可写不改变权威提交。
+- effect deadline（总预算减 2 秒的 `PERSISTENCE_FAILURE_RECORD_RESERVE`）到期
+  时，仅当总 deadline 仍有剩余预算，协调器才在剩余预算内至多再用同一
+  `RuntimeTranscriptAckRequest`（同一 operation）调用一次
+  `acknowledge_transcript_projection_with_context`，重放预算不超过剩余预算的
+  一半；只有 `Applied`／`AlreadyCurrent` 才按正常成功收敛（只推进一次 revision，
+  不重复 apply、不重放工具），其它结果或预算耗尽仍走原失败分类与
+  `Deferred`／`OutcomeUnknown`。
+
+ACK 仍返回真实 receipt；超时后的同请求核对只查询同一 operation 的提交结果，不
+重新 dispatch transcript batch、不重放工具、不重复 apply，也不因为“可能已落盘”
+把未知改判成功——它不是业务重试。该行为在本分支源码实现，完整门禁、A/B 性能
+矩阵与 App 验收未执行。详见 [ADR 0056](../adr/0056-durable-transcript-projection-settlement.md)。
+
+### 同一 authority 内的暖态目录
+
+File 后端在同一规范化 root 的共享 `FileRuntimeStateAuthority` 中维护内存目录：runtime →
+scope 定位及每个 scope 的 revision/epoch/lifecycle 聚合。目录不落盘、不保存 checkpoint
+正文、不从 `_scope_index` 初始化。scope owner 和实际 generation 才是权威。
+
+- 锁序固定为 recovery 准入 → scope 分片 → runtime 分片 → 目录短临界区。
+- 冷初始化/目录失效后的重建，在取得分片锁之前独占 recovery 准入；完整扫描不持目录锁，
+  扫描和原调用的首个冷操作共同受该准入保护，避免快照过期或锁升级。
+- 暖态 load/CAS/ACK 只读取目标；scope admission 只核对本 scope 的 generation，保留
+  损坏拒绝，不扫描无关会话。多目标退休/枚举继续真实核对所需记录。
+- writer/remove 在原物理操作结束前更新或失效目录；调用方超时不能释放后端责任。
+  缺失 generation 只失效定位，稳定 scope authority 保留，旧 Managed expected version 仍拒绝。
+- 冷扫描、准入等待都计入原绝对 deadline；队列/准入/分片等待后继续检查，不重置预算。
+
+暖态保存的成功仍来自真实回执。辅助索引和缓存不决定保存成功，不因“可能已落盘”发布确认。
+
+### SQLite：共同 owner、内容引用与历史页
+
+`echo_agent::sqlite` 提供 `SqliteDatabase` 和数据库 scope 类型；启用 `sqlite` 后，
+会话与 runtime adapter 可以通过 `from_database` 共享同一 owner。数据库以
+WAL、`synchronous=FULL` 和外键运行，内部表统一使用 `echo_agent_` 前缀。
+格式、scope 与代际不符时拒绝打开，不迁移或回读不支持的数据。 当前SQLite格式为8，旧7/6先拒不读旧payload；Framework Full30/Core24，User Full10/Core4（六张可选journal表不在Core）。应用业务组件与FTS/引擎辅助表另计。
+
+`echo_agent_content_blob`的body单份保存，每64KiB只增加`content_hash_window`长度/SHA元行。完整get读取核整体SHA/长度与窗口闭合；bounded range每次返回≤64KiB，只读校验覆盖的一至两个窗口（≤128KiB），UTF8/二进制拼接由typed消费者严格处理，未读区域不冒已验证。
+
+格式7引入且格式8延续的typed toolcall参数逐行原顺序保存content ref与可选canonical SHA，count区分None/显式空/非空；不另存完整调用数组。Parts使用小JsonReference manifest，共享Text/Image/File/ResourceLink标量与native/UI附件内容，metadata根绑定实际envelope的`/content`树。原None/空/custom投影不回退，完整恢复验原Message摘要。显式search按Text/ResourceLink原逻辑拼接，只加载相应标量，limit在匹配后应用，不读Image/File正文或另存搜索大正文。
+
+SqliteMemoryKv的FTS5为可重建缓存，current KV rowid与scope/namespace/key/content-ref闭合。正常open仅查引用元信息，缺失/孤儿/旧ref从当前KV重建；明确cache损坏才一次只读重试，权威内容摘要错误仍失败。
+
+原协调器通过实际 adapter 能力及 `SqliteDatabase::same_owner` 选择同库事务，
+一次提交窗口 CAS、transcript 与 ACK proof。普通独立 `save` 或分别提交两个 Store
+不构成联合事务。具备原 managed 能力的 File 或不同 owner 的 Store 组合继续走原
+prepare/apply/ACK 结算；没有相应能力时明确拒绝。各领域原有 InMemory 功能继续保留，
+不能把通用 InMemory KV 当作现成的 managed runtime/transcript 后端。
+
+SQLite 用不可变内容和有序引用保存原消息、raw/approved 视图及 checkpoint 窗口。
+raw 与 approved 分别保留：前者是原始观测，后者是接纳后的有序视图；`None`、
+显式空集和子集不能合并。相同正文可共享物理内容，来源、顺序、签名及批准含义仍
+分别保存。保存或读取这些字段本身不授予应用的终态或 publication 资格。
+
+历史浏览与模型恢复是两个接口边界：
+
+| 接口 | 读取范围 |
+| --- | --- |
+| `get_history_page` | 具有冻结 snapshot 的 canonical 有限消息页 |
+| `read_history_content` | 原物理内容引用的 UTF-8 分片，显式总字节和结束边界 |
+| `get_history_part_page` | 原 raw/approved 视图的有限 part 头部与正文引用 |
+| `get_history_tool_call_page` | 原 tool-call 顺序、身份、来源与坐标头部，不读取参数正文 |
+| `get_history_metadata_nodes` / `get_history_metadata_page` | 扩展 metadata 路径点查及父节点 keyset 页 |
+| `validate_history_snapshot` | 原数据库、会话 epoch、transcript generation 与冻结读取点的有效性 |
+
+跨页不持有长事务。正文未读、扩展节点缺失、损坏或来源未批准是不同状态；
+逻辑引用不能当作已经加载的物理正文。完整模型恢复仍显式读取并校验当前窗口，
+不能把有限历史页当成完整运行上下文。后端未实现这些可选接口时返回 `Unsupported`，
+不全量读取后冒充分页。
+
+SQLite journal/checkpoint 的新增类型仍处于当前 Goal 的审查修复与应用接入阶段。
+独立 `CheckpointStore::save` 与 journal append 是两个提交；joint 路径才由同一
+事实事务和派生 savepoint 结算。完整合同与当前未完成项见
+[ADR 0111](../adr/0111-shared-sqlite-persistence-foundation.md)。通用能力不代表
+Echo 的 ChatEventLog、TaskRuntime、前端或完整性能验收已经完成。
+
+### 数据完整性、外部资源与当前完成资格
+
+通用 SQLite backup 的数据库/内容校验只证明其合同内的数据一致，不自动运行宿主业务验证器或访问项目文件。宿主可在显式恢复预检中，于同一只读事务复用原 typed codec 核当前记录、owner/代际、内容引用和领域交叉来源；该检查不应构造会恢复 Running 的生产对象，不从历史回放修补当前值。合法旧修订、Stale/Unknown、已删/tombstone 与未完成状态是需要保留的事实，不能为“恢复成功”补成成功终态。
+
+数据库完整性、明确外部资源 availability 与当前业务 Ready 是三项不同结论。文件/权限/provider 不可用应作为资源状态报告，来源/SHA/路径/绑定损坏仍失败；即使文件可读，也须由原宿主完成入口核当前要求。产物 pin 不是文件正文备份，资源清单必须覆盖实际选中的来源，并以源路径不可用的独立恢复验证其完整性。Echo 的直接文件 pin 和选中子产物清单闭合仍按本轮各自源码、独立进程与坏备份原回执取证，本页不签完整应用恢复或性能资格。
+
+### 调用上下文与恢复所有权
+
+项目说明、Turn 契约与进度状态的调用级绑定是模型前投影来源，不是 checkpoint、数据库或可读服务容器。宿主在原接纳/有限 Turn 装配捕获，随原 `ExternalRunContext.delegation_scope` 和快照值跨异步任务传递；Framework 在实际模型 producer 内使用既有 `scope_execution` 恢复该绑定。caller task-local 或 committed 回调存在登记，不证明模型任务收到它。原 driver/producer、类型化结果、HITL、工具与物理 EOF/UNKNOWN 的 owner 不由该投影重新创建或结算。
+
+真正 child 使用自己的绑定，同一调用合法 retry 复用原绑定；最小无 scope embedding 保原显式合同，不为上下文补造数据库、业务节点或子调用。宿主的生产装配与集成测试应消费同一合同及真实生命周期，备份/恢复测试不能用拼接的不同 owner 或假注册代替。冷恢复需区分原中间事实、真实启动恢复和再次调用的幂等；已删除/tombstone 是保留事实，正常读取是否可见与物理行是否保留分别核验。
+
+跨模型任务接线仍须用实际模型请求和并发场景证明；原权限阶段恢复的 provider、请求唯一性与原栈预算另行验收。当前 Framework r123 定向 237 通过、0 失败、1 原有 ignored，只覆盖该 source/feature/profile；应用 r124 类型检查不代运行、独立备份或统一功能/性能资格，原 SIGABRT 与失败继续保留。
+
 ### 其它同名 checkpoint
 
 框架还有其它作用域不同的 checkpoint：
@@ -2812,6 +3014,8 @@ Trace 把一次 Agent invocation 保存为 `Run`。它可包含：
 - checkpoint 保存与恢复事件。
 
 Trace 通过 `RunStore` 持久化，供 analyzer、eval、replay 和诊断工具消费。
+
+RunStore的`load_trace_header/list_trace_headers_page/read_event_page/read_event_content`是可选有界合同，未实现默认Unsupported；原File/InMemory/custom显式完整load保持，不自动full load后分页。SQLite roster/header先SQL索引keyset/LIMIT，再读小immutable summary；event_count/history_epoch冻结前缀，替换轮换epoch，追加不影响捕获前缀。event正文单份canonical JSON，小descriptor验证scope/run/position/type/bodyref/bytes/SHA；页1..256条、inline≤64KiB，大event为Deferred verified ref并显式range续读。计数/位置/长度/next_offset为十进制字符串，canonical JSON原字符串保大整数。普通页诊断只代表event_page，不冒作全程总量；显式full仍可用于完整导出/分析。
 
 Trace 与 Journal 都可能包含按时间排列的事件，但职责不同：
 
@@ -2856,6 +3060,19 @@ Provider 只在原生支持的边界转换错误位，不能把它或服务同�
 ### 同次保存的工作复用与分段观测
 
 FileRuntimeStateStore 的 owner 扫描直接验证刚解码的记录，不再次读取同一文件；CAS 重用请求 payload 的已解析结果。Coordinator 复用 runtime snapshot 的 scope revision，Absent 仍查权威；投影与 checkpoint 共用一次冻结，Context 锁不跨 I/O。原十秒共享预算、文件格式、原件、fsync、CAS/epoch/退休围栏和未知结果恢复保持原合同。debug tracing 的 persistence stage 记录各段单调耗时和剩余预算，阶段离开不表示写入成功。详见 [ADR 0107](../adr/0107-command-cell-admission-and-save-work.md)。
+
+
+## 2026-11-15 r15源契约与资格切点
+
+Framework受测冻结输入r15无漂移：State格式7完整lib544通过/0失败，FTS live scopes原实际RED0P/3F→同命令GREEN3P/0F，Root sqlite,subagent完整lib1388通过/0失败/2原ignored，均按原receipt自然退出。Framework workspace libs no-default check-r02自然0但仍有一条dead_code警告（W1），不能签W0；fmt-r15自然0；这些只签各自原source/features，不是Framework全feature/应用新源最终门禁。原失败与旧数字保留原切点。
+
+应用消费者仍须各自同源验收；产品专属候选/action receipt、工具作用域与GUI/wire消费者由产品层独立验证，不能从Framework库测试推导完成。新根/备份/性能、正式精确依赖采用/原gate、最终Review、真实GUI/Provider/手机/mainCI/发布继续独立，计划不标完成。
+
+## 格式8本轮资格边界
+
+State owner五源清单匹配，新增10条回归定义。Main本轮 `state-format8-tests-r01` 已自然0、554通过/0失败/0ignored；只签该State source/features切点。Root全历史/Store ABA反例已有实际tests-only RED：raw三项和history一项均自然101，原程序/源/raw保全，Root后继实现尚无GREEN。原格式7 State544/Root1388/no-default零警告等结果只保原受测切点，不续签格式8或新App。
+
+r17 typecheck曾自然101/3错误，Main/Tool的源码修复尚未后继验证；r17 Task源审查PASS和其它修复只按原范围记录，不能合并成最终实现Review通过。新Tauri v2 exporter、TS真实新wire、App/GUI全量、新根/备份/性能、正式精确依赖与最终门禁/Review仍未取得。五计划保持ready，Outcome与ID不变；旧raw/失败/abandoned不追改，官网本轮不刷新。
 
 
 ---
@@ -4744,6 +4961,11 @@ Source: https://echo-agent.dev/docs/subagent
 
 ## 能力组合
 
+普通委派不要求正式 DAG。角色定义、稳定 Agent/子会话和一次 execution 分别有
+身份；Framework 独立消费者需要强依赖和逐节点验收时可以选择正式任务图；Echo 应用已确认退出该入口，改由主模型安排与目标验收。调用级宿主准入、同子会话继续
+工作及真实结果边界见 [工作安排与 Agent 调用](task-agent-relations.md)。该接口的
+当前实现与最终功能验收分别记录，文档不签运行资格。
+
 框架只有一种 `ReactAgent` 运行时。承担编排职责的 Agent 启用 Subagent
 调度并注册专用 `ReactAgent` 或 `MockAgent`。任务规划是独立的版本化工具能力，
 不是 Agent 角色，也不会创建第二套执行器。
@@ -5643,12 +5865,16 @@ Source: https://echo-agent.dev/docs/tasks
 
 # 版本化任务图
 
+Echo 产品于 2026-11-16 已确认退出应用通用 DAG；本章继续描述 Framework 独立可选公共能力，不授予应用隐藏图模式。原能力与测试保留，应用消费退役及新源码验收分别处理。
+
 ## 概览
 
-echo-agent 将单任务、Todo 风格列表和依赖 DAG 统一表示为一个版本化任务图，
-不存在另一套任务管理状态机。
+本章描述显式提交的正式任务图：单节点或依赖 DAG 都复用同一版本化任务内核，
+不存在第二套正式任务调度器。普通工作安排中的 Todo、独立 Agent/子会话与一次
+调用不强制创建该图，不因方案获批、Todo 更新或发起委派而自动生成节点/claim。
+三层关系与调用级宿主合同见 [工作安排与 Agent 调用](task-agent-relations.md)。
 
-- `TaskRevisionService` 是唯一的 CRUD、关系、校验和版本权威。
+- `TaskRevisionService` 是正式任务图唯一的 CRUD、关系、校验和版本权威。
 - `RuntimeTaskService` 是唯一公开的依赖执行入口。
 - `TaskSpawner` 只追踪进程内后台 Future，不拥有持久任务关系。
 - Plan 是任务图之上的可编辑、版本化 artifact，不进入审批状态机。
@@ -5758,7 +5984,7 @@ let agent = ReactAgentBuilder::new()
 1. 校验完整快照并检测环。
 2. 根据已提交依赖和状态计算 ready frontier。
 3. 使用版本、attempt、规格 hash 和唯一 claim id 原子领取任务。
-4. 分派有界、无冲突的 Subagent wave。
+4. 分派有界、无冲突的执行 wave；具体节点由原协调 Agent 或合法 Subagent 执行，由宿主策略决定。
 5. 每个 attempt join 后立即通过 compare-and-set 结算，不等待同 wave 的其它活跃 sibling。
 6. 在 wave 边界结算 typed 取消或可恢复暂停 receipt。
 7. 在下一 safe point 重新加载，使新版本生效。
@@ -5804,9 +6030,10 @@ run 暂停结算必须保留已接受的单任务取消终态，checkpoint 恢�
 
 ## 投影与进度
 
-`TaskEvent` 和 `TaskProgress` 是面向消费者的投影。应用可从已提交 extension
-派生 Todo、证据和 UI 数据；下一步运行时决策始终基于通过单一 service/controller
-边界加载的已提交版本。
+`TaskEvent` 和 `TaskProgress` 是面向正式编排消费者的投影。应用可从已提交
+extension 派生节点进度、证据和 UI 数据；下一步图执行决策始终基于通过单一
+service/controller 边界加载的已提交版本。独立的普通 Todo 仅表示主模型维护的
+工作安排；勾选不提交 TaskExecution，也不证明 Agent 调用、Goal 或投递完成。
 
 公开 service 构造见 `tests/facade_smoke.rs`，确定性 controller 行为见私有
 `runtime_executor` 测试。
@@ -11098,6 +11325,18 @@ Source: https://echo-agent.dev/docs/im-channels
 
 echo-agent 支持将 Agent 接入 QQ Bot、飞书等 IM 平台，通过插件化架构实现消息自动收发。个人微信原生 adapter 已加入当前源码候选；其编译、原生接入及真实平台验收仍待完成，限制见下文。
 
+渠道服务持有已准入消息的完整发送流。QQ／飞书的接收循环等待原内层 handler 初始化结果后继续读取，后续正文发送与 HITL 等待由原服务继续驱动；`handle_stream_with_admission` 只转交原初始化结果，不新增输入或任务状态。断线不会丢弃已准入的发送流。
+
+`OutboundSendObserver` 分别观察队列准入、实际网络准入与原发送结果。确定未开始 HTTP 的失败为 `NotSent`，在途请求缺少可确认回执为 `Unknown`；应用决定恢复策略。QQ／飞书原 sender 观察已入队请求的回执，调用者退出不取消该观察。停止时关闭新准入、结算未发送项并等待已开始 HTTP，自然 join 原任务；仅原关闭分支产生的未发送结果属于正常退出，存储或 token 错误仍单独保留。
+
+## 企业微信智能机器人
+
+如需扫码获取机器人凭据，调用 `wecom::bot_qr::BotQrApi::new()`，通过 `generate().await` 获取本次授权，再在本机将 `challenge.qr_content()` 编码为二维码。按 `POLL_INTERVAL` 调用 `query(&challenge).await`，整个流程以 `LIFETIME` 为限。仅在收到 `Progress::Authorized` 时保存 Bot ID 和密钥。取消、超时或替换二维码时丢弃旧请求及其结果。请勿记录或分享二维码、授权链接、查询码或密钥。
+
+在 `channels` feature 下使用 `echo_agent::channels::wecom::{WecomAccess, WecomChannel, WecomConfig}`。通过 `WecomChannel::new(config, store)` 注入支持原子条件写入的独立 Store，注册到 ChannelManager。宿主通过 `WecomConfig.access` 指定对话范围。`WecomAccess::All` 接受所有单聊和群内 @ 机器人的文字，`DirectOnly` 只接受单聊，`Allowlist` 要求成员在名单中，单聊还需开启 `direct`，群聊还需群 ID 匹配。名单模式下空成员名单拒绝所有人。每个机器人同一时间只连接一个实例，确认 `WecomSubscribed` 后才可使用。
+
+入口只处理普通文字。回复以已公开的完整片段更新，主动推送使用原实例的 `sender().push(...)`，要求目标已经与机器人交互。发送者需检查 SendResult，保留未发送、平台接纳、拒绝及未知的区别。可运行 `cargo test -p echo_integration --features channels --lib channels::channels::wecom` 验证本地协议。详见 [ADR 0116](../adr/0116-wecom-channel.md)。
+
 ## 架构概览
 
 ```
@@ -11835,94 +12074,75 @@ Source: https://echo-agent.dev/docs/database-tools
 
 # 数据库工具
 
-**Feature**: `database` | **支持的数据库**: SQLite, MySQL, PostgreSQL
+**Feature**：`database`；支持 SQLite、MySQL、PostgreSQL。`sql_query`、`list_tables`、
+`describe_table` 保持只读；`sql_execute` 执行参数化建表、造数及修改，`database_sandbox`
+创建和清理任务自有 SQLite 测试库。它们注册在同一个 StandardToolPack，readonly 投影排除后两个工具。
 
-所有数据库工具均强制只读模式，防止数据修改。
+## 驱动和连接
 
-## SqlQueryTool — SQL 查询
+SQLite 使用 `rusqlite`，与框架其它 SQLite 存储共用原生绑定版本；MySQL/PostgreSQL
+使用 SQLx 具体驱动。SQLx 关闭默认 features，不启用 `sqlite` 或 `any`，避免其
+SQLite 原生绑定约束阻塞修复版本。数据库工具与框架内部状态库各自持有连接和生命周期。
 
-**风险等级**: DatabaseRead (Level 2) | **权限**: Read
+连接参数名统一为 `connection_url`，支持：
 
-### 安全机制
-
-- **SQL 关键字过滤**: 拒绝 `INSERT`, `UPDATE`, `DELETE`, `DROP`, `ALTER`, `CREATE`, `TRUNCATE` 等写操作关键字
-- **PostgreSQL**: 自动执行 `SET TRANSACTION READ ONLY`
-- **MySQL**: 自动执行 `SET TRANSACTION READ ONLY`
-- **表名验证**: 使用正则表达式验证，防止 SQL 注入
-
-### 参数
-
-| 参数 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `connection` | string | ✅ | 数据库连接字符串 |
-| `query` | string | ✅ | SQL 查询语句（仅 SELECT） |
-| `limit` | integer | ❌ | 返回行数上限（默认 100） |
-
-### 连接字符串格式
-
-```
-sqlite:///path/to/database.db
+```text
+sqlite:///absolute/path/database.db
 mysql://user:password@host:port/database
 postgresql://user:password@host:port/database
 ```
 
-### 输出格式
+SQLite 查询只打开已有文件；即使 URL 带 `mode=rwc`，也不因只读查询创建一个缺失的
+用户数据库。支持 `mode=ro/rw/rwc/memory`、`cache=private/shared`、`immutable=true/false/1/0`
+和 `vfs`，连接参数按 URL 表单编码解析；未知选项和无效值返回错误。
+`sqlite://?mode=memory` 与 `:memory:` 的未命名库仅在一次调用内存在，不能跨调用保留数据。
+
+原 `ToolPermission::Network` 和只读能力声明保持。这里的只读约束用于兑现工具查询合同，
+不代表用户交办的数据库修改任务只能只读，也不增加 `require_full_auto` 门控。
+
+## sql_query
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `connection_url` | string | 是 | 数据库连接 URL |
+| `query` | string | 是 | SELECT/SHOW/DESCRIBE/DESC/EXPLAIN/WITH 查询 |
+| `parameters` | array | 否 | 按序绑定的显式类型参数，最多 256 项 |
+| `limit` | integer | 否 | 每页行数，默认 50，最多 100 |
+| `cursor` | string | 否 | 原页的不透明续页位置，只能用于相同连接、查询、参数值及页大小 |
+
+结果中的行按 columns 顺序排列，SQL NULL 保持 JSON null。例如：
 
 ```json
 {
-  "columns": ["id", "name", "email"],
-  "rows": [
-    {"id": 1, "name": "Alice", "email": "alice@example.com"},
-    {"id": 2, "name": "Bob", "email": "bob@example.com"}
-  ],
-  "total_rows": 2
+  "columns": ["id", "name"],
+  "rows": [[1, "Alice"], [2, "Bob"]],
+  "page": {
+    "next_cursor": null,
+    "truncated": false,
+    "total_known": false,
+    "total": null,
+    "returned": 2
+  }
 }
 ```
 
----
+结构化 JSON 位于 `ToolResult.data`。存在后续页时，模型可见 output 在 JSON 后追加已有
+`[page]` 提示，因此调用方不能把整段 output 当作唯一 JSON 文档解析。原分页 metadata、
+大结果产物和完整内容引用继续保留。用于判定 has_more 的预读行不进行可见单元格解码。
 
-## ListTablesTool — 列出数据库表
+SQLite 按单元格实际类型解码；SQLx 具体后端按其类型及 NULL 状态解码。整数、有限浮点、
+UTF-8 文字保持原值，二进制使用
+`{"type":"binary","encoding":"base64","data":"..."}`。不支持的显式类型、缺失单元格、
+非法文字或非有限浮点返回明确错误，不默认补 NULL 或转字符串。
 
-**权限**: Read
+## list_tables 与 describe_table
 
-### 参数
+`list_tables` 接受 `connection_url`，返回原 `columns`、数组形式的 `rows` 和
+`total_rows`；不改变后端表发现范围。`describe_table` 另需 `table_name`，沿用原表名
+校验和各后端的结构查询。
 
-| 参数 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `connection` | string | ✅ | 数据库连接字符串 |
-
-### 输出格式
-
-```json
-{
-  "columns": ["table_name"],
-  "rows": [
-    {"table_name": "users"},
-    {"table_name": "orders"},
-    {"table_name": "products"}
-  ],
-  "total_rows": 3
-}
-```
-
----
-
-## DescribeTableTool — 查看表结构
-
-**权限**: Read
-
-### 参数
-
-| 参数 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `connection_url` | string | ✅ | 数据库连接字符串 |
-| `table_name` | string | ✅ | 表名 |
-
-### 输出格式
-
-输出保留各数据库 schema 查询的原始列名，每一行是按列顺序排列的数组。例如 SQLite
-对 `records(id INTEGER PRIMARY KEY, label TEXT NOT NULL, quantity INTEGER DEFAULT 7, note TEXT)`
-执行 `PRAGMA table_info` 后返回：
+SQLite 对 `records(id INTEGER PRIMARY KEY, label TEXT NOT NULL,
+quantity INTEGER DEFAULT 7, note TEXT)` 的结构返回为：
 
 ```json
 {
@@ -11937,30 +12157,86 @@ postgresql://user:password@host:port/database
 }
 ```
 
-数据库工具按单元格实际的 SQLx 类型和空值状态解码，包括列声明类型未知的 SQLite
-表达式和 PRAGMA 结果。SQL NULL 转为 JSON `null`，整数、有限浮点数和 UTF-8 文本保留
-原值，BLOB 使用 `{"type":"binary","encoding":"base64","data":"..."}`。
-解码失败或非有限浮点数返回明确错误，不填充 `null`。表结构查询与 SQL 查询共用框架
-已有转换器，SDK 客户端调用该转换器，不另设解码权威。
+MySQL/PostgreSQL 继续返回原 information_schema 查询列名和对应结构值。
 
----
+## 只读与失败结算
 
-## 使用示例
+sql_query 在检查语句族时区分字符串、引号标识符与注释，避免把文字中的修改关键字误当操作；
+外部副作用函数仍受限制。SQLite 使用只读文件打开、连接 query_only
+和原生 statement readonly 判断。MySQL/PostgreSQL 直接建立 READ ONLY 事务，使用
+SQLx Transaction guard，在查询错误或调用方撤回时保留原生回滚路径。
 
-### 典型数据分析流程
+MySQL 的 DDL 可能隐式提交，不能仅依赖 READ ONLY 事务阻止它。远端查询适配复用原
+查询语句族判断，在连接执行前拒绝 DDL；只读事务继续约束允许的查询执行。
+本工具不承诺任意用户 SQL 的外部效果都能回滚，也不在连接失败时重放操作。
 
+SQLite 同步 I/O 进入框架已有 blocking owner，已准入操作由 owner 持有连接至实际结束。
+Query/结构工具不取得 Echo 内部状态库的句柄，不把工具查询结果当作 Agent/TaskRun 终态。
+
+## 参数化执行与事务
+
+`sql_execute` 接受 `connection_url`、1–32 项 `statements` 和可选 `transaction`。
+每项是 `{"sql":"...","parameters":[...]}`，使用后端原生占位符，SQLite/MySQL 为 `?`，
+PostgreSQL 为 `$1` 等。语句由驱动原生 prepare 判断边界，不按分号切割，不拼接参数。
+
+参数对象使用 `type` 和 `value`：`null` 省略 value；`bool`、`integer`（有符号64位）、
+`real`（有限浮点）、`text`、`binary`（标准 base64）保持显式类型。未知类型、超界整数和
+无效二进制报错。PostgreSQL 的 NULL 使用未知 OID 由原生语句推断，不假定为 text。
+
+```json
+{
+  "connection_url": "sqlite:///task/test.sqlite",
+  "statements": [
+    {"sql": "CREATE TABLE echo_agent_example(id INTEGER PRIMARY KEY, label TEXT)"},
+    {"sql": "INSERT INTO echo_agent_example VALUES(?, ?)", "parameters": [
+      {"type": "integer", "value": 1}, {"type": "text", "value": "中文🙂"}
+    ]}
+  ]
+}
 ```
-1. list_tables → 发现可用表
-2. describe_table("users") → 了解表结构
-3. sql_query("SELECT * FROM users WHERE age > 30 LIMIT 10") → 探索数据
-4. sql_query("SELECT region, COUNT(*) as cnt, AVG(revenue) as avg_rev FROM orders GROUP BY region") → 聚合分析
+
+`transaction` 是布尔值，默认 true，在同一连接使用驱动原生事务；false 不把整批包进事务。
+MySQL 的 DDL、非事务引擎等遵循数据库自身的隐式提交规则，工具不承诺任意 SQL 都能整体回滚，
+也不要求额外的引擎、触发器或账号元数据权限。受管理事务中拒绝 BEGIN/COMMIT/ROLLBACK/ABORT
+等显式事务控制，避免调用和 SQL 同时管理事务；需要手写事务命令时明确使用 false 并在同一批内完成。
+
+结果中的 statements 保存逐项执行结果，可得的 DML 行数放入 rows_affected，DDL 等使用 null。
+这些是语句结果，不是额外的提交证明。每项最多保留100行、256KiB 已编码行数据，超限明确
+truncated；原生执行继续完成。产物保存本次有界回执，执行工具不提供会重放写入的分页游标。
+
+失败返回原生错误和已有语句结果，说明此前操作可能已生效；按需要查询目标后修正任务。
+连接中断、取消或提交回应丢失沿原工具失败事实标记可能副作用，不自动重发写入。
+不建立五态提交状态机、用户库 operation-log 表、恰好一次或专用取消清算协议。
+连接/事务资源复用驱动与现有运行时生命周期；凭据从诊断中移除，完整 URL 不进入游标。
+
+## 任务自有测试库
+
+`database_sandbox({"action":"create"})` 需要宿主 ToolContext 的 conversation 和
+output_artifacts 归属，独占创建文件型 SQLite，返回 sandbox_id 和 connection_url。
+同一逻辑任务可跨调用复用；测试库不含应用内部状态表，不取得内部状态库句柄。
+
+`database_sandbox({"action":"cleanup","sandbox_id":"..."})` 只接受仍由本任务拥有的
+资源，等待活动读写及取消后仍在运行的物理操作结算；只删除身份已核实的数据库及侧文件。
+用户库、任意路径、跨任务资源、替换过的文件、未知侧文件或目录内容均不能被当作自有资源删除。
+活动资源持有原 artifact scope 租约，普通 TTL/作用域清理不能删掉活动库。
+任务结束前由 Agent 检查失败样本并显式清理；本实现不增加持久化测试库注册表或后台调度器。
+
+自建业务表沿项目约定使用 `echo_agent_` 前缀；工具仍原样执行明确提供的外部 SQL，不改写用户库表名。
+公开 `database_development` learning 示例演示建库、参数化写入、读取和清理，无需模型或数据库服务。
+
+## 验证边界
+
+SQLite 的 PRAGMA、动态类型、分页、缺失文件和只读回归可在临时文件中执行。
+MySQL/PostgreSQL 的专项测试使用明确提供的隔离目标：
+
+```text
+ECHO_DATABASE_TEST_MYSQL_URL
+ECHO_DATABASE_TEST_POSTGRES_URL
 ```
 
-### 安全注意事项
-
-- 所有查询在只读事务中执行
-- 连接字符串中的凭据不会被日志记录
-- 使用 `sqlx::AnyPool` 支持跨数据库兼容
+live-driver 用例在普通单元测试中显式 ignored；必须选择对应 exact 用例并带
+`--ignored` 实际执行，才能声明该后端的验证通过。SQLite 通过、框架编译、mock 或
+缺少目标的测试列表不能替代真实驱动结果。不要把用户数据库当作模拟数据夹具。
 
 
 ---
@@ -12383,9 +12659,7 @@ embedding application 以 coding 为主。内置数据工具负责查看、清�
 
 数据读写继续使用原 Polars 路径，`export_data` 与 `excel_load` 写出的 Parquet 默认采用 Zstd；`load_dataframe`、`read_data` 和描述性统计继续读取这些文件，不新增包装器或独立缓存。
 
-Framework 在 `vendor/` 唯一维护 `polars-arrow`、`polars-parquet` 0.55.2 的最小 zstd 依赖补丁，使用 zstd 0.14.3 链。独立 Cargo root 不会自动继承依赖仓库中的 `[patch.crates-io]`；通过 Git 使用 Framework 的数据能力时，消费 root 必须显式把这两个包选择到与 Framework 相同的 Git URL 和精确 revision。原三个媒体父包的相对 path 依赖方式不变。
-
-`polars_parquet::parquet::compression::DecompressionContext::Zstd` 的嵌套 `DCtx` 从 zstd-safe 7 改为 8，Rust crate 类型身份变化；不能把旧版本显式构造的 context 当作兼容证明。普通 `Unset`、`BasicDecompressor` 和已有 context 复用机制继续保留。来源归属、消费 root 配置及审计边界见 [vendor 维护说明](../../vendor/README.md) 和 [ADR 0100](../adr/0100-zstd-safe-chain-vendoring.md)；不据此扩大 SDK 接受合同或宣称完整依赖/发布验收已经通过。
+Polars 0.55.2、polars-arrow 和 polars-parquet 使用 crates.io 正式版本。当前压缩链为 zstd 0.13.6、zstd-safe 7.4.2 和 zstd-sys 2.2.0。使用这一版框架时，独立消费者无需添加 Polars 的 Git 补丁。直接依赖压缩上下文的调用方应重新编译和验证。详见 [ADR 0118](../adr/0118-registry-media.md)。
 
 ## 工具一览
 
@@ -16069,6 +16343,34 @@ must provide durable indexing rather than an in-memory approximation.
 
 Scope operations require runtime IDs to be globally unique. This matches UUID
 and stable-hash invocation IDs and avoids ambiguous cross-scope ownership.
+
+## 2026-11-10 补充：同一 authority 内的暖态目录与恢复准入
+
+`FileRuntimeStateAuthority` 在同一个规范化 root 的共享 lease 下持有一份可重建内存目录，
+只保存 runtime → scope 定位与每个 scope 的 revision/epoch/lifecycle 聚合，不保存正文、
+不序列化，也不从 `_scope_index` 初始化。进程重启后冷恢复仍核对真实 owner。
+
+锁序为 recovery 准入 → scope 分片 → runtime 分片 → 目录元数据短临界区：
+
+- 暖态操作取得共享 recovery 准入，scope 与目标 owner 仍来自真实文件；不同 scope 可并发。
+- 初始化/失效后的 managed 操作先独占 recovery 准入，再扫描并校验所有 owner。扫描期间不持
+  目录锁，所有正式 writer/remove 通过同一准入，因此不能发布与并发变更相冲突的目录。
+- 完整扫描成功且原绝对 deadline 尚有效才发布目录。首个冷操作保留独占准入至操作结束，
+  直接复用本次扫描已校验的目标与解析结果；非目标解析正文在逐项校验后立即释放，
+  不叠加全库 messages 的驻留，目标正文在操作结束后丢弃。
+- 后续正常 load/CAS/ACK 不扫描无关 scope；scope authority 准入读取只核对该 scope 的
+  generation，仍拒绝其损坏 payload，不把缓存命中当作验证成功。
+- owner-first crash cut 仍从真实记录恢复较新的 scope revision 和退休 manifest 逐项状态。
+  任何写入/删除结果不明确都会使目录失效；回调撤回不取消原 blocking owner 的更新/失效。
+- 只有 raw Unmanaged owner 而无 scope record 时，继续返回原 `Some(revision=0)` 观察，
+  保持 File/SQLite 一致；暖态从真实本 scope owner 派生，冷态复用刚完成的权威扫描。
+- generation 文件缺失不会删除已有稳定 scope authority，也不会许可旧 Managed CAS 复活它；
+  该定位被失效，下一次恢复从实际文件重建。
+- prepare 与 ACK 的成功回执不等待 `_scope_index`。枚举/其它原恢复入口按需物化该投影；
+  索引缺失、坏内容或不可写不改变已提交的权威事实。
+
+冷扫描可能等待在途 writer 结束，等待与扫描计入原调用预算；取得准入及分片锁后再次检查
+原 deadline，不给迟到操作续期。正常暖态确认不在提交后等待无关会话的目录扫描。
 
 ## Verification
 
@@ -21261,6 +21563,63 @@ recovery, pre-compaction blocking, terminal classes, consumer disconnect, and
 observation-before-terminal ordering. Issue #106 closes when these framework
 paths, evidence, documentation, examples, and framework merge gates are
 complete on framework `main`.
+
+## Amendment 2026-11-10: settle cost, not the contract
+
+本节只补记 ACK 结算路径的成本与投影降级，不改变上文已 Accepted 的合同：
+operation identity、payload digest、conversation epoch、scope revision、cursor、
+retirement fence、proof 与 receipt 形状均保持原样。该行为在本分支源码实现；定向、根库、合并门禁、A/B 性能矩阵与 App 验收按各自实际回执分别记录。
+
+### 背景：一次真实超时
+
+一次真实故障暴露了超时预算被非权威工作耗尽：transcript apply 本身耗时约
+1.9 秒；ACK 成功之后，实现又对同一 scope 做了一次全量 owner scan，并同步
+重写 `_scope_index`，最终把共享的 10 秒结算预算用尽。协调器因此按超时给出
+`Deferred`，但 runtime owner 与 transcript 在磁盘上已经提交——产品显示未
+确认，事实却已落盘。需要修正的是 ACK 的成本，而不是合同本身。
+
+### 决策
+
+1. **同操作解析结果复用。** CAS 和 ACK 的请求解析放入原 keyed blocking 执行器，
+   目标 owner 读取/校验返回其已解析 payload，transition、proof 与 writer 使用同一个
+   不可变结果。带 ACK proof 的 owner 不重复恢复 payload；冷恢复的原目标同样复用。
+   operation/digest、epoch/revision、cursor、原生正文、技能、阻塞原因和 cwd 的校验均保留，
+   不能跨 revision 复用旧结果。scope admission 仍校验本 scope 的实际 generation。
+2. **提交后不再同步物化 `_scope_index`。** prepare CAS 与 ACK 都只等待必要的 runtime
+   owner 和 scope owner 耐久提交；可重建索引由原枚举/恢复入口按需补全。索引缺失、损坏
+   或慢写不进入这两个正常回执路径。目录恢复准入与短临界区见 ADR 0006。
+3. **ACK 超时后用原请求再核对一次。** effect deadline（总预算减去 2 秒的
+   `PERSISTENCE_FAILURE_RECORD_RESERVE`）到期时，仅当总 deadline 仍有剩余预算，
+   协调器才在剩余预算内至多再用同一 `RuntimeTranscriptAckRequest`（同一
+   operation）调用一次 `acknowledge_transcript_projection_with_context`；重放
+   预算不超过剩余预算的一半，保证失败分类仍有时间。取得 `Applied`/
+   `AlreadyCurrent` 才按正常成功收敛，只按该 receipt 推进一次 revision，不重复
+   apply、不重放工具；其它结果或预算耗尽仍走原失败分类与
+   `Deferred`/`OutcomeUnknown`。这是对同一 operation 提交结果的核对，不是业务
+   重试：不重新 dispatch transcript batch，也不因为“可能已落盘”把未知改判成功。
+
+不新增公开 API，不改 wire 字段，不改 checkpoint 格式。这些成本优化落在
+File 后端与通用 coordinator；SQLite 路径的既有事务语义与 receipt 不变。
+
+### 被拒绝的替代方案
+
+- **提高默认 timeout。** 只是把相同的重复扫描与解析推迟到更长的预算里，产品
+  等待更久，apply 的真实成本仍然无界。
+- **在 GUI 侧另建保存队列。** 等于在应用层重建框架已拥有的 retry 与终态权威，
+  会出现两套确认语义和重复写入。
+- **用 `_scope_index` 判定保存成功。** 索引是投影，损坏、缺失或只读都不代表
+  权威提交结果；据此判定会撤销已提交事实或伪造未提交。
+
+### 影响
+
+ACK 返回的仍是真实 receipt（`Applied`/`AlreadyCurrent`/`RevisionConflict`/
+`GenerationRetired`/`ScopeFenced`），状态取自 owner/scope 权威而非投影。
+`_scope_index` 降级为纯投影，其可写性不再进入保存确认。超时后的一次同请求
+核对只查询同一 operation 的提交结果，不等于自动重试业务：不重新 dispatch
+transcript batch、不重放工具、不重复 apply、不产生第二个 revision。
+
+`examples/` 本次不适用：改动不新增或修改公开 API，既有示例（含
+`echo-agent-learning/examples`）无需同步，其编译链路保持原样。
 
 
 ---
@@ -27746,7 +28105,7 @@ Source: https://echo-agent.dev/docs/adr-0106-file-system-read-session
 
 远程文件提供者若为每次 stat/read/list 重新建立子通道，通用加载算法会放大连接开销。永久连接池会扩大退出、重连和写入语义；由产品按文件提供者类型向下转换则破坏已有抽象。
 
-采用 `FileSystem::begin_read_session`，默认返回 `None`；支持批次复用的提供者返回 `FileSystemReadSession`，暴露当前目标内的 `files()`，并通过可失败的 `finish` 结算。它表达有界只读传输借用，不承诺事务快照、不缓存跨调用内容、不含任何 SSH 或 Eclip 产品字段。
+采用 `FileSystem::begin_read_session`，默认返回 `None`；支持批次复用的提供者返回 `FileSystemReadSession`，暴露当前目标内的 `files()`，并通过可失败的 `finish` 结算。它表达有界只读传输借用，不承诺事务快照、不缓存跨调用内容、不含任何 SSH 或 Echo 产品字段。
 
 ## 契约与取舍
 
@@ -27756,7 +28115,7 @@ Source: https://echo-agent.dev/docs/adr-0106-file-system-read-session
 
 ## 影响与验收
 
-新增默认只读会话和有序 `first_existing_path` trait 方法及一个对象安全的会话 trait，没有依赖变更。编译文档展示使用方式；Eclip 消费者验证一次准备复用、多消息刷新、失败时关闭和真实本地 SFTP 协议。SDK Protocol 和 Host 合同未变化；没有删除现有公共能力。
+新增默认只读会话和有序 `first_existing_path` trait 方法及一个对象安全的会话 trait，没有依赖变更。编译文档展示使用方式；Echo 消费者验证一次准备复用、多消息刷新、失败时关闭和真实本地 SFTP 协议。SDK Protocol 和 Host 合同未变化；没有删除现有公共能力。
 
 
 ---
@@ -27769,7 +28128,7 @@ Source: https://echo-agent.dev/docs/adr-0106-provider-http-client-injection
 
 ## 背景
 
-应用经 LlmConfig 工厂创建客户端，但既有工厂无法传入宿主已经配置的 reqwest::Client。部分兼容网关拒绝没有 User-Agent 的请求。产品身份属于宿主，框架不能写入 Eclip 或其它具体产品品牌。Chat 与 Responses 已有 with_client 构造入口；Anthropic 缺少工厂内部注入接缝。
+应用经 LlmConfig 工厂创建客户端，但既有工厂无法传入宿主已经配置的 reqwest::Client。部分兼容网关拒绝没有 User-Agent 的请求。产品身份属于宿主，框架不能写入 Echo 或其它具体产品品牌。Chat 与 Responses 已有 with_client 构造入口；Anthropic 缺少工厂内部注入接缝。
 
 ## 参考与候选
 
@@ -27912,7 +28271,7 @@ exact marker 的查询、替换与删除通过同一中立 parser 支持 v1/v2�
 
 公开结构体字面构造需改用 `ContextProjection::replacing` 或 `versioned`；默认 placement 保留边界替换含义。示例 `context_projection_cache` 随 examples 构建。SDK 的精确 pin 独立，不自动更新；工具配对、原厂 ID、签名、权限、发布和 usage 口径均沿原权威。
 
-消费者盘点确认 SDK Host 的 `ExtensionAgentComponentProxy` 仍按其独立精确 revision `340993201cc937fc8e4783b66be399ef9f14e3d5` 构造旧二字段投影。本次不修改该 pin 或已接受的扩展 wire；将来升级 framework pin 时须同步适配构造入口，并单独决定是否向跨语言合同开放版本语义。本地框架与 Eclip 验证不构成该 SDK 新 revision 资格。官网当前没有依赖这份构造 API 的缓存说明，不新增命中率量化宣传。
+消费者盘点确认 SDK Host 的 `ExtensionAgentComponentProxy` 仍按其独立精确 revision `340993201cc937fc8e4783b66be399ef9f14e3d5` 构造旧二字段投影。本次不修改该 pin 或已接受的扩展 wire；将来升级 framework pin 时须同步适配构造入口，并单独决定是否向跨语言合同开放版本语义。本地框架与 Echo 验证不构成该 SDK 新 revision 资格。官网当前没有依赖这份构造 API 的缓存说明，不新增命中率量化宣传。
 
 固定规则仍可能使前缀冷启动。内部合同及真实 adapter 输出稳定只能证明没有内部前置重写；真实命中收益仍需相同 vendor/endpoint/protocol/model 下的连续增长 workload 对照，不能承诺固定 95%。
 
@@ -28010,6 +28369,571 @@ Source: https://echo-agent.dev/docs/adr-0110-exa-search-provider
 不发请求。中文正式说明、README 和示例 env 同步；旧 ADR0090 已用于 A2A/LSP 退役，
 本次使用0110，不改退役合同、不新建英文镜像。官网在干净框架提交后使用原同步机制处理，
 SDK Host 显式 DuckDuckGo 与独立 pin 保持原状。无具名授权不调用真实 Exa 服务。
+
+
+---
+
+Source: https://echo-agent.dev/docs/adr-0111-shared-sqlite-persistence-foundation
+
+# ADR 0111：共享 SQLite 持久化基础（内容去重与同库事务）
+
+- 状态：部分实施（当前新格式基础已接入；联合保存、应用接入与最终验收未完成）
+- 日期：2026-11-12
+- 设计来源：`docs/supreme/specs/2026-11-12T1749-SQLite会话存储与输出去重/design.md`
+
+## 背景
+
+当前 Echo 的会话与恢复链路用文件后端承载：`FileConversationStore` 维护 manifest 与按
+generation 追加的 JSONL，`FileRuntimeStateStore` 维护 epoch/revision CAS、pending intent 与
+ACK，TaskRuntime 绑定 `FileEventJournal`。框架内另有 `SqliteConversationStore` 与
+`SqliteRuntimeStateStore`，但两者各自持有独立连接，且：
+
+1. 一条 assistant 消息把 `assistant_blocks` 与 `approved_assistant_blocks` 两个完整数组
+   写进同一个 `messages_json` 字符串。实测样本中这两份数组合计约占内部 payload 的 92%，
+   且 32 条消息里两份数组逐值相等。
+2. checkpoint 以整串 JSON 保存，恢复时先拼字符串再解析；`get_messages` 无 LIMIT，首屏
+   读取会拉全量历史。
+3. 相同数据库路径不等于一次原子提交：两个独立连接无法构成联合事务。
+
+目标是把这些事实收敛到同一数据库内的不可变内容与有序引用，并让同一个 owner 的事务覆盖
+窗口、transcript、回执与投影位置。
+
+## 候选方案
+
+| 方案 | 取舍 |
+| --- | --- |
+| 继续优化文件后端（加索引、减小 checkpoint） | 仍需自行维护发布顺序、manifest、修复旁路；query 成本仍与历史总量相关 |
+| 仅把 checkpoint JSON 原样搬进一列 | 查询变快，但双数组与重复解析原样保留，未触及真正的放大点 |
+| 引入独立数据库服务 | 与本地个人应用定位冲突，运维成本不可接受 |
+| **SQLite + 不可变内容引用 + 同库事务**（采纳） | 消除同一消息的双份正文与嵌套 JSON；事务边界明确；无需外部服务 |
+
+参考实现：SQLite 官方 WAL/事务/Backup 文档（单写者、短事务、快照备份），以及 Codex 在本机
+同时使用 JSONL rollout 与 SQLite metadata 的分工方式——保留职责区分，不据此保留两套写权威。
+
+## 决策
+
+在 `echo_state::sqlite` 落地新的共享基础层：
+
+1. **单一 owner**：`SqliteDatabase` 每个规范化数据库根一个连接与写 owner，置于
+   `Arc<Mutex<Connection>>`，全部操作在 blocking任务 上执行，不跨 IPC/网络/模型调用持有事务。
+   打开时强制 `journal_mode=WAL`、`synchronous=FULL`、`foreign_keys=ON`。
+2. **deadline 语义**：调用方的绝对 deadline 只约束「准入前」的锁等待与本次操作
+   （`busy_timeout` 取剩余预算，上限 5000ms）；提交成功后不因 deadline 过期把已提交结果
+   改写成超时。未知结果必须靠原 operation/batch 回查结算。
+3. **格式身份绑定**：`database_metadata` 记录 `database_id`、scope kind、格式版本、
+   product-data generation 与 workspace id。根不匹配、kind 不符或 generation 过期一律拒绝，
+   不静默移动或混用数据。
+4. **显式拒绝旧格式**：新格式的 `message` 表用 `content_id` 等引用列，与旧
+   `SqliteConversationStore` 的同名列不兼容。若发现旧表而无 `database_metadata`，启动明确
+   失败并保留原件；本 Goal 不提供旧格式迁移或采用，不使用 `CREATE TABLE IF NOT EXISTS` 让旧列形状蒙混通过。
+5. **内容去重**：`content_blob` 以 `(codec, sha256, byte_length)` 作为去重候选，写入前比对
+   完整字节；摘要相同但字节不同视为碰撞并报错，绝不覆盖或混用同一行。
+6. **输出去重**：每条不同的 assistant block 存一份 `output_delta`；raw 与 approved 是
+   `message_block_ref` 的两组有序引用，指向同一批 delta。`None`／`Some([])`／`Some([..])`
+   由 `raw_blocks_present`／`approved_blocks_present` 区分，并用触发器拒绝向 absent 视图插入引用。
+7. **逻辑值校验**：`message_version` 存规范化摘要；读取时重建 `Message` 并按相同规范化规则
+   比对，不一致直接报错。当前新格式中 `MessageContent::Empty` 编码为 `null`，`Text("")`
+   编码为空字符串，数组保持数组语义；SQLite 的带标签内容 codec 同样保留这些区别。
+8. **保留原后端**：File/InMemory 实现继续服务合理复用方，不因本决策删除公开后端。
+
+## 影响
+
+- 框架新增公开模块 `echo_state::sqlite`（受 `sqlite` feature 约束），暴露 `SqliteDatabase`、
+  `ensure_schema` 与内容/消息版本 API；未改动既有 store 的公开签名。
+- 应用侧默认 store 尚未切换，`echo-agent-cli` 仍走文件后端；旧文件与 `.eko` 数据不被读取、
+  迁移或删除。
+- GUI/任务投影表（`history_entry`、`conversation_visibility`、`task_run_projection`）刻意
+  不放进框架，属于产品策略，由应用 crate 声明。
+
+## 2026-11-12 依赖阻断的原始切点
+
+`libsqlite3-sys` 0.6.0–0.38.2 捆绑的 SQLite < 3.54.0 受影响，修复版为 `>= 0.39.0`
+（rusqlite 0.41+）。但本 workspace 的 `database` 工具使用 `sqlx::AnyPool`，而：
+
+- `sqlx 0.9.0` 的最新 `features2.any` 实际会拉起 `sqlx-sqlite`（隔离探针三次复现）；
+- `sqlx-sqlite 0.9.0` 要求 `libsqlite3-sys >=0.30.1, <0.38.0`；
+- `libsqlite3-sys` 带 `links = "sqlite3"`，同一依赖图只允许一个版本。
+
+结论：只要 `database` 工具保留 sqlx `any`，rusqlite 就无法升到修复版；去掉 `any` 后解析立即
+通过。本轮不引入 ignore、不弱化 fresh/yanked 检查，也不假装依赖验收已通过。解除方向（按
+取舍排序）：去掉 sqlx `any` 并改为具体驱动（SQLite 分支改用 rusqlite）／等待上游把
+`sqlx-sqlite` 上限提到 `0.39+`／评估是否放弃该工具的 SQLite 能力。该决策属框架公开能力
+变更，需单独裁决。
+
+## 2026-11-12 未完成的原始切点
+
+- 既有 `SqliteConversationStore`／`SqliteRuntimeStateStore` 尚未改为从 `SqliteDatabase`
+  共享连接与事务。
+- `EventJournal` 的 SQLite 后端、checkpoint 类型化 hydrate、历史分页、应用接入与旧数据采用
+  均未实施。
+- 性能对照与 GUI 人工验收未开始。
+
+
+## 2026-11-13 当前新格式实施
+
+本节更新当前状态，上面的依赖失败和“未实施”保留各自历史切点。用户已明确取消既有用户数据迁移和后向兼容；不保留旧 JSON 字符拼写、字节配方或旧版本操作摘要的兼容层。File/InMemory/SQLite 仍是合理复用方可选的功能后端。
+
+驱动使用 rusqlite 0.42/libsqlite3-sys 0.40，SQLx 只使用 MySQL/PostgreSQL 具体驱动。Framework 本次精确锁已获批准并完成原正式控制；CLI 新来源及其锁仍需独立完成最终风险门禁，不能继承 Framework 授权。
+
+当前 SQLite 格式版本为 6，Framework 工作区 28 表、用户域 8 张共享表，内部表统一 `echo_agent_` 前缀。应用另有 6 张表，承接可见性头部、内部投递回执/消息归属、全局 Handoff 回执及 GUI/任务投影，合计 34 张工作区表。旧采用回执表已取消。格式和 scope 身份在开启 WAL 或修改头部前验证；已有不支持文件明确拒绝并保留字节。规范路径共享 live owner，显式 `from_database` 复用同一数据库上下文。排队、锁等待和运行中 SQL 继续受原绝对 deadline 约束；开始后的真实提交结果不会被改写为超时。
+
+canonical 与 pending 使用同一逻辑引用 codec。native 元数据中与规范化 Message 相同的子树以 JSON Pointer 引用原投影或原生字段；额外字段保存为不可变 JSON 内容引用。对象键顺序、空白和等价转义不再决定操作身份；有效 JSON 按既有递归键排序规范化，整数不经过浮点。opaque 字符串、signature 及无效 JSON 文本仍按原值保留。raw/approved 的 presence 和顺序分别保存，两视图可引用同一 delta；它们的来源和接纳含义没有合并。该 codec 不再保存 JSON token 范围、转义游程或原始排版配方。
+
+`AgentCheckpoint` 直接持有版本 4 的类型化 payload：消息、cursor、pending 共用既有 validator。SQLite checkpoint 保存当前窗口的有序 message_version 引用和小型头部，加载后直接组装类型化 payload；正常路径不再制造或解析 `messages_json`。File 后端序列化同一类型。CAS 摘要绑定规范化逻辑值，pending 重建后仍必须通过当前批次和操作身份校验。
+
+历史接口在原 ConversationStore 提供独立的有界页、正文分片和快照验证能力；不支持的后端明确返回 Unsupported，不先全量加载再切片。SQLite 使用 `(conversation_id, canonical_ordinal)` 唯一索引，首屏和深页各自准备带冻结上界的 SQL，只探测多一行而不物化该行。快照绑定数据库、会话 epoch、transcript generation 和冻结读取点；追加不进入旧快照，替换轮换 history_generation，使旧游标失效。IPC 再绑定 workspace generation。跨页不持有长事务。正文以不可变内容引用按 UTF-8 边界读取，不能把未加载正文当作空值。
+
+有序 native 块页复用同一快照和视图引用，按 `(version_id, view_kind, position)` 排他 seek，限制条数与序列化字节；位置与模型序号分别以精确字符串返回。delta、reasoning 与大来源字段保留物理引用，execution status、provider response 和 provider source 明确区分 Absent、Loaded 与 Deferred。小型已读取 JSON 同样核对内容摘要。来源摘要只观察有限有序前缀，不能当作整段来源或 publication 批准。
+
+格式 3 增加每个原输出块的 `canonical_publication_digest`，使用版本化的完整原 `AssistantMessageBlock` canonical JSON 摘要，保持原 `record_digest` 含义。该摘要用于核对原块，完整消息重建时验证；它本身不授予呈现资格。格式 2 原件被明确拒绝，不实现升级、迁移或旧字段兼容。通用块页不代表应用原 publication/source witness 桥已经接通；虚拟整数组导出的全量 hydrate、provenance 与工具来源摘要仍在当前 Goal 的未完成范围内。
+
+这些是当前部分实施。原协调器的同库联合保存和 Echo 默认 Conversation/Runtime SQLite 已接入；native publication 的有界展示桥接、journal 审查修复、TaskRuntime/ChatEventLog 默认装配以及新数据根完整功能和最终性能验收仍未闭合。单项测试、已定义接口或仅源级审查均不代表完整 Goal、真实 App/GUI/Provider 或 main CI 资格。
+
+
+## 2026-11-13 同库协调器与消费者接缝
+
+原协调器已接入同 owner 的联合保存路径。ConversationStore 的可选 transaction participant 仅用于识别实际 SQLite adapter，随后用 SqliteDatabase::same_owner 核对相同 live owner；路径或数据库字符串相等不授予该能力。不支持的 File/Memory/其它组合返回 None，继续原 prepare/apply/ACK。能力探测借用请求，不为未支持后端复制完整 checkpoint。
+
+SQLite 把原 CAS、transcript apply 和 ACK 单元借给同一 Transaction；语义拒绝回滚 savepoint，ACK/SQL 错误使外层整体回滚。最终 ACK proof 在原 JSON 列内附带完整原始 CAS 请求的规范化摘要。相同请求才能按原回执返回 AlreadyCurrent，不能把 Absent/Unmanaged、不同旧摘要或不同 pending 元数据折叠成同一请求。普通 ACK 保留原 op/digest、前驱版本与 checkpoint 核对，不把这项联合请求附加字段当成普通 ACK 输入。没有增加另一份回执表或执行状态机。
+
+实际验证先取得基础2项失败，再转绿；扩展边界13项通过。真实 AgentRunSnapshot 协调器在延迟外键见证下完成保存，原 prepare-only 负控在 COMMIT 被拒绝。该切点 Root 完整 lib1068通过、2原有ignored；State484通过；相关Clippy/safety自然0。独立复核的空Text+toolcalls丢变体、联合请求身份两项先后阻断均已修复并复审 scoped pass。后继两条真实子进程 SIGKILL/重开场景分别覆盖提交前回滚和生产联合提交后丢失回执的幂等重试，另有1条子进程入口守卫；这不是硬件断电证据。取消和最终完整资格仍须分别补证，以上不是 App/GUI/Provider/main CI 资格。
+
+面向应用消费者新增 feature-gated `echo_agent::sqlite` 统一入口，重导出共同 owner/content API 和同一 rusqlite 驱动类型；workspace_id getter 提供已绑定身份。App-core 已声明启用 sqlite，6张应用策略/投影表及索引由应用 `state/sqlite.rs` 创建，Framework26/User8不变。应用全局及工作区的默认 Conversation/Runtime 使用同一 live owner；创建失败向上传播，不回退 File。host generation 绑定工作区创建身份，项目执行目录 relink 不更换数据库代次。该切点 schema/身份3项、factory2项、运行恢复5项、workspace runtime17项通过；Task/Chat 的生产默认接线仍等待其 journal 接口和所属实现。
+
+TaskRuntime目录已交用户指定会话独占。Main提供数据库创建/装配与App schema，TaskRuntime消费注入的 owner；journal仍需要同 projection savepoint 的薄派生写回调以同时写checkpoint、任务头和历史条目，不能嵌套另开事务。此缺口和原journal审查修复保持未完成；不据通用接口或局部测试签整个存储Outcome。
+
+## 2026-11-13 数据库关闭与删除
+
+所有磁盘 `SqliteDatabase` 在创建连接前取得稳定 sidecar 的共享 lifetime lease。成功构造后，owner 保留该 lease，字段声明顺序保证 SQLite 连接先关闭、lease 后释放；初始化失败时 lease 仍由调用方保留到连接退出。多个进程可正常共享数据库，写入并发仍由 SQLite 自身管理。
+
+`remove_closed_workspace` 除进程内 owner 归零外，还必须取得同一 sidecar 的独占 lease，覆盖数据库身份与 generation 校验、WAL checkpoint、物理文件核对及 unlink。sidecar 始终保留，防止旧持有者与新打开者锁住不同文件。该协议只协调使用共同 owner 的进程；直接打开 SQLite 的外部程序不参与本协议。
+
+这一选择复用现有 fs2 依赖。SQLite 官方明确指出，在其它连接仍使用数据库时 unlink/重命名可能令同名数据库共享错误的 WAL；仅 checkpoint 成功不能证明连接已关闭。fs2 的共享/独占锁提供所需生命周期协调：[SQLite 文件移除说明](https://www.sqlite.org/howtocorrupt.html#_unlinking_or_renaming_a_database_file_while_in_use)、[fs2 FileExt](https://docs.rs/fs2/latest/fs2/trait.FileExt.html)。
+
+真实失败为外部空闲子进程持有时删除返回 `Ok(true)`、独占删除锁期间新连接仍可创建数据库，合计2失败/2通过。补齐 lease 后 owner 回归12项通过，State 完整 lib488项、Core 文件操作22项通过，独立审查 scoped pass。后继 App-core 的4项回归通过，包括完整 `delete_workspace_owned` 同根重建：旧会话清除、新库身份不同、用户 README 与规则文件保留。Core/State 及 App-core 的 all-target Clippy、生产 lib 严格安全检查均自然0，只读格式检查通过。App 测试首轮模块路径编译失败另行保留，没有计作行为失败或成功。未操作任何现有用户数据或 GUI。
+
+
+## 2026-11-14 产品可见性与 Handoff 回执
+
+原 ConversationArchiveStore 的 JSON authority 已替换为 SQLite adapter。归档与 transfer 小型头部、内部投递回执及其消息集合分别保存；空集合有独立 settled 行，同一消息可属于多个投递。页内分类读取当前 epoch/pending 标记和至多50个消息的成员索引，不扫描所有回执，也不在页读取中结算全量 transcript。内容引用读取核对 codec、长度与 SHA；SQL 读使用短 Deferred 快照，写使用原 owner 的单事务。
+
+原 scoped runtime 从实际 SqliteConversationStore 取得同一数据库 owner，并携带原 I/O receipt。全局 Handoff catalog 继续保存 Prepared/TargetImported/SourceRetired 及原 completion/follow-up 语义，source/destination 数据库身份随回执保存和恢复核对，不外键依赖已退休的源会话。没有新增执行状态机或跨数据库原子提交保证。
+
+SqliteDatabase::retaining(R) 仅给临时操作句柄附加资源，不写入共享 inner/Weak registry；same_owner 保持原 Arc 身份。异步派发的阻塞闭包持有原资源到实际提交或回滚结束。两条 caller-abort 用例在实际 commit/rollback hook 验证资源仍存活，随后才释放，当前自然2P/0F、无 warning，独立资源/准入边界 scoped pass。
+
+当前直接证据为：新格式打开先取得JSON解析失败；改造后归档8项、schema3项及Handoff应用调用链9项自然通过。Side/投递可见性、SQL主体独立审查、最终完整门禁仍在推进。最初测试String/&str编译失败及资源hook编译失败/warning原件保留；这些局部结果不签真实GUI/Provider、SDK或main CI。
+
+
+## 2026-11-14 原 ToolCall 来源的有界读取
+
+原 typed Message 的 ToolCall 数组继续保存完整原参数，新增同版本的小 header 索引与独立 count；None、显式空、重复调用身份及原始位置保持。来源页按(version_id,position) seek，受条数与序列化字节预算限制，读取 call id/type/function name 和 provider source 的存在/已读/未读引用，不读取 arguments。原数组、count、headers 沿原 store_message 同事务保存，完整恢复校验数组 count；该索引没有新的执行 owner 或审批状态。普通非native StoredMessage 保留原JSON/引用路径，不将未解析字段当typed原Message的空调用集合。
+
+必要表列进入新格式4（Framework27+应用6=33工作区表/User8）。旧格式2/3明确拒绝且保留原件，无迁移兼容。来源只提供原坐标；tool-only、publication、Settled及最终回答许可仍留应用原规则。大执行/请求对象的小坐标、bounded provenance和完整native桥仍未完成。
+
+局部验证已取得真实能力失败2项及缺失header错误接受1项，修复后直接3项通过；首次全集498P/1F是旧版本3断言，原件保留，精确更新为4后全集499P/0F。Core501项、Core/State全目标Clippy和生产安全检查、Root消费编译及局部格式检查自然0；独立scoped review通过。这些结果不代表App/GUI、Provider、最终性能或main CI资格。
+
+
+## 2026-11-14 大对象下的小坐标
+
+execution status、provider response与provider source保留完整原值引用，并分别在原事务中准备独立的小坐标JSON引用。历史页/part/来源hint/tool-call页不会为了取原execution/request/protocol/phase/status解析整个reason/model/item数据；sequence以精确字符串保存，身份过大保持Deferred和完整坐标引用。完整body与坐标presence通过同表CHECK成对保持；原对象与坐标用途、codec、scope和SHA分别校验，没有重建占位ExecutionStatus或给予呈现批准。必要列进入新格式5，工作区仍33表/User8，无迁移。
+
+真实两项缺失失败在接线后转绿，扩展3项回归覆盖长身份、None/空请求、分片、原body损坏后小坐标读取、成对presence回滚与小坐标SHA损坏。独立审查两处类型复杂度Minor经private Row alias关闭，SQL和展开代码不变，原Clippy失败保留。最终State502/Core501、相关Clippy/safety、Root与App-core消费编译及局部fmt自然0；资格仍限当前小坐标切片，不代表完整native/App/GUI、Provider、当前性能或main CI。
+
+
+## 2026-11-14 通用metadata差异与物理正文
+
+原envelope与canonical projection/native的引用继续保留。未知对象/数组递归为结构和叶值引用，opaque字符串为原UTF8内容；同一原事务另准备通用metadata_node差异索引，根明确区分已准备空差异和未准备。路径遵循JSON Pointer，固定node_key由路径SHA256导出且完整路径唯一；点查至多100项、父节点seek至多50项并限制字节。Core不识别应用import/local或批准字段，原import摘要、null/空容器/顺序/精确整数与完整恢复逐值保持。
+
+缺失路径核对最近已读父节点：数组范围内缺口、未读逻辑引用及小对象count不闭合都报错。小对象最多检查51个索引项，大对象无法在预算内证明缺失时要求父分页，不能把损坏当无import。metadata标量和原native正文均走有归属的物理blob分片；raw/approved view只供part页，旧虚拟整Message重建后切片分支已删除。完整模型恢复与显式full读取仍保留，不兼容旧wire/数据格式。新格式6，Framework28+应用6=34W/User8。
+
+当前定向已取得真实2F能力缺失和1F索引缺口误报，修复后3P；实际首/深子节点SQL命中UNIQUE索引。样本重复大文本仅存一份，无大聚合副本；完整metadata恢复一致，损坏大body后小源字段仍可读，完整恢复报错。独立scoped review为0C/0I/0M，Clippy与App-core消费编译自然0；最终全集与整体App/Chat/性能资格分别记录，不从此切片推断批准、恢复ready或整Goal完成。
+
+
+当前metadata切片最终独审后验证：State505/Core501、Core/State Clippy/safety、Root及App-core全目标消费检查与局部fmt自然0无warning；1804项来源冻结后无漂移。日志/源/程序回读与准确target清理另按任务资格记录保留；这不是来源批准或整Goal完成。
+
+
+---
+
+Source: https://echo-agent.dev/docs/adr-0112-database-development-tools
+
+# ADR 0112：参数化数据库开发工具与任务测试库
+
+状态：Framework 实施中；应用 Agent 接线与整体交付独立验收。
+
+## 背景与选择
+
+只读 SQL 无法支持用户要求的建表、造数与开发测试。统一 SQLite 原生绑定后，沿既有
+database 模块增加 sql_execute 和 database_sandbox，保持原三个只读工具、ToolPack 与
+ToolContext；不建立 ORM、独立数据库服务、持久化资源登记库或新的权限模式。
+
+只读查询使用原生只读连接/事务，字符串、引号和注释中的关键字与真实操作分别处理。
+新执行工具声明真实写能力，参数按显式类型原生绑定，语句边界由各驱动 prepare 判断。
+采用原生单批事务及逐项结算，避免把用户脚本按分号拆开或把翻页变成重复写入。
+
+## 原生机制与限制
+
+用户于2026-11-13明确说明 Agent 通常操作测试库或不敏感库，复杂的事务原子性、未知提交与
+取消资源处理可以简单实现。本工具据此采用 SQLx/rusqlite 原生连接和事务 API：transaction
+布尔值默认 true，false 不包整批；失败返回已有语句结果和原生错误，不自动重放写入。
+MySQL DDL/引擎遵循其自身规则，不建立额外元数据证明、提交状态机或专用取消清算协议。
+
+只读查询继续使用原生只读约束和最小语句检查。受管理事务中拒绝调用者的事务控制命令，
+包括 PostgreSQL ABORT 别名。歧义嵌套注释保守拒绝。同步 SQLite 操作沿已有 blocking owner，
+连接释放和取消采用现有运行时/驱动机制；避免误删自有资源的归属与文件检查保留。
+
+原强保证候选曾通过一般事务测试，但ABORT真实反例使其报告整体提交却仅保留后项；原件
+与失败保留。收敛后的实现须取得自己的验证，不能沿用旧候选通过声明。本简化仅针对Agent
+数据库工具，Echo内部会话/CAS/journal持久化合同保持。
+
+## 资源与表名
+
+测试库沿 ToolContext 的 conversation/run/output root 归属，复用 artifact 的 scope 租约
+及原物理文件 guard。活动连接持有读租约，cleanup 取得写租约后核验文件身份，未知文件
+保持原件。该内存资源映射只保留跨调用句柄，不成为第二个持久化权威。
+
+Framework/Echo 自建业务表统一 echo_agent_ 前缀。数据库工具仍原样执行调用者指定的 SQL，
+用户连接及其现有表名不被重写，也不注入内部会话状态表。
+
+## 验证与后续
+
+原缺少参数、关键字误拒绝、缺工具、PostgreSQL NULL 类型及 MySQL 控制协议的真实失败
+保留于主根本次 Goal 证据目录。SQLite 开发闭环、MySQL/PostgreSQL 真实读写/回滚，以及
+PostgreSQL COMMIT 回应截断分别取得专项结果；它们不代替 Echo 实际装配、原预算、
+最终源码严格门禁或完整 Goal。旧风险授权按精确仓库/锁/身份独立生效。
+
+
+---
+
+Source: https://echo-agent.dev/docs/adr-0113-business-storage-contracts
+
+# ADR 0113：业务存储契约、可注入后端与可选 journal 的边界
+
+- 状态：已接受，实施与最终验证中（2026-11-14，当前 SQLite Goal）
+- 相关：ADR 0111（共享 SQLite 持久化基础）、ADR 0112（数据库开发工具）
+
+## 背景
+
+框架已有 `ConversationStore`、`RuntimeStateStore`、`Store`、`ChangeLog`、`RunStore` 等业务契约，
+但多个生产构造器仍直接建立在文件 journal 之上（`FileEventJournal`、`SegmentedFileEventJournal`、
+`FileCheckpointStore`、`JsonlChangeLog`、`JsonlRunStore`、`OccurrenceJournal`、`DeliveryLedger`）。
+产品侧因此无法只选择一个后端：即使会话已使用 SQLite，任务、聊天、投递、调度、演进、Trace
+仍会间接创建 JSONL 文件。通用事件溯源（journal + reducer + checkpoint + replay + floor）也被
+误当作所有存储的共同父契约，迫使业务调用方实现它并不需要的机制。
+
+## 决策
+
+1. **业务存储是各自独立的 trait，可注入实现。** 允许文件、内存、关系型数据库或调用方通过
+   HTTP 访问的远端实现；契约只接收类型化读写请求、原 operation 身份与 expected revision，
+   返回真实业务结果，不要求本地路径、`SqliteDatabase`、`JournalIdentity`、replay/floor 或 SQL
+   事务句柄。
+2. **通用 journal 是独立的可选能力。** 它是真正选择事件溯源的消费者才使用的组件，不删除
+   现有公开实现，也不让业务接口继承 `EventJournal`。Echo 的业务表路线不以 journal 为前置。
+3. **schema 作用域显式化。** `SqliteDatabase` 增加 `SchemaScope::{Core, Full}` 与
+   `open_workspace_core`/`open_user_core`/`open_in_memory_core`；`ensure_core_schema` 只创建内容、
+   会话/transcript、runtime authority 与资产表。`ensure_journal_schema` 由 journal 适配器显式
+   调用。Echo 只使用 `Core`，因此启动不会创建 `echo_agent_journal_*`、
+   `read_projection*`、`retention_pin`。
+4. **应用策略留在应用。** Echo 的业务表 DDL、可见性/接纳、任务完成与恢复就绪在应用 crate
+   注册（`state/business_schema.rs`）；框架不硬编码 Echo 的表形状或产品状态机。
+5. **演进操作与 Curator 同样通过业务 trait 注入。** `MutationOperationStore` 保存操作身份、当前 phase、指纹和实际结果；`CuratorStateStore` 保存技能、候选 authority 与 last-run 等当前实体。`MemoryRuntimeIntegrationBuilder`、技能/候选 owner 与 `Curator::with_store` 不要求 SQL 类型。Framework 保留合理文件/内存实现，Echo 显式使用 SQL；只注入 `ChangeLog` 不能视为已消除隐式操作文件。
+6. **领域规则仍只有一个权威。** 现有 reducer 中无 I/O 的校验/状态转换可复用于“当前状态 +
+   命令 → 新状态”，但启动恢复直接读取当前表或未完成操作，不以已结算历史重建当前值；SQL adapter 用短事务保存校验后的
+   变化，不绕过领域规则直接 UPDATE。
+7. **具体 SQL 事务核对物理归属。** `SqliteDatabase::same_owner` 与 `owns_transaction` 校验同一 live owner/Connection。备份保留的逻辑 id 不是源连接身份；不允许以 id/path 相等把另一连接事务混入联合保存。该校验不进入后端无关 trait，也不创建跨库事务能力。
+
+## 仅接纳已有本机数据库
+
+`SqliteDatabase::open_existing_workspace_core` 只接纳符合当前格式、原工作区/代际和物理身份的已有库，复用普通共享owner与文件生命周期lease；不创建父目录、数据库或可选journal，不补建或修复schema。只有路径确实缺失且没有原live owner时返回None；原live owner的文件消失、身份替换、损坏或scope不符均报错。此能力不加载应用执行资源，调用方仍须验证已有业务表与索引，再按原代际捕获执行上下文；发现库存不授予执行权，也不回放历史修出空状态。
+
+## 取舍
+
+- 不把所有存储统一为 EventJournal：避免强迫 HTTP/内存后端提供本地原子能力，也避免把
+  “append + replay”当成唯一恢复方式。
+- 不新建通用数据库 trait：业务方法按域表达，HTTP 只是同一契约的另一种实现；否则所有后端都
+  被迫实现任意 SQL。
+- 保留 `JsonlChangeLog`、`JsonlRunStore`、`DeliveryLedger` 等公开文件实现：它们是框架能力菜单，
+  但 Echo 生产路径不再构造。
+
+## 影响
+
+- 框架 `echo-state/src/sqlite/{db,schema}.rs`、`echo-state/src/delivery.rs`、
+  `echo-orchestration/src/scheduler/schedule_store.rs`、`src/evolution/sqlite_audit.rs`、
+  `src/evolution/operation_store.rs`、`src/evolution/curator.rs`、`src/evolution/runtime_integration.rs`、
+  `src/trace/sqlite_store.rs`、`echo-state/src/memory/sqlite_store.rs`（`SqliteMemoryKv`）。
+- 应用 `state/business_schema.rs` 成为唯一注册点；`infra/factory.rs`、`state/app_state.rs`、
+  `workspace/runtime.rs` 使用注入构造器。
+- 未变更的边界：SDK 协议与 framework pin、旧用户数据、GUI 资格、精确依赖风险均不由此 ADR 扩大。
+
+## 当前格式8的内容与有界读取
+
+- 共享内容body单份保存；`echo_agent_content_hash_window` 每64KiB保存长度/SHA，不复制正文。完整读取验证byte_length/完整SHA与窗口闭合；range返回≤65536B、最多读取验证两个窗口≤128KiB。校验metadata不能代替所选正文校验，权威损坏不能当空结果。
+- Framework新格式8为Full30/Core24；User Full10、User Core4。正式必需shared Core memory_kv_head不是可丢弃索引；可选journal仍6张，不在Echo Core。旧7/6打开先拒、不读旧payload、不迁旧数据。
+- typed toolcall count保持None/空/非空，参数单份content ref+canonical SHA，不再存整tool_calls数组。Parts为`json/message-content-parts-references-v1` manifest，标量叶和native/UI附件复用；metadata根绑定真实envelope。显式search按Text/ResourceLink原有序空分隔拼接，不读Image/File、不另存整份search body。
+- KV FTS只作current key/namespace/content ref对应缓存；正常open不解码全部值，缺失/孤儿/旧ref从current KV重建。只明确缓存损坏触发一次修复/原只读重试，权威digest错误不修复为成功。
+- RunStore有界header/roster/event/content方法默认Unsupported，SQLite提供keyset/epoch/snapshot和小immutable witness；原File/InMemory/custom显式full仍保留，不用隐藏full load补分页。
+
+
+## 格式8：当前记忆键权威与见证
+
+`echo_agent_memory_kv_head` 是shared Core正式必需权威，按 `(scope_id,key)` 保存 checked u64/BLOB8 的 `semantic_revision`、physical presence/tombstone与可空 `tip_operation_id`；不保存正文、不引用Root操作历史外键。KV/head/FTS在同一原事务变化，失败全回滚。普通put（包括同值put）、语义CAS、实际delete、TTL/dedup删除和删除后重建都推进语义代际并清旧tip；delete保留absent tombstone。present表示KV物理行存在，不等同TTL过滤后的可见性。未触碰缺失的 `(0,false,None)` 与删除后缺失不同；已存零/溢出代际、缺head或presence矛盾明确失败，不能以相同Value放过ABA。
+
+唯一遥测例外只沿真实recall CAS路径：前后均有效TypedMemoryValue，recall_count恰为原饱和+1，新last_recalled_at为Some(u64)、可随时钟回拨，其余原始Value（含unknown字段）完全相等。普通put/update_meta不能借此保留见证。快照在同一读取切点取值与见证；tip CAS核原revision/presence/tip，不改语义代际。实际hot文件效果后的见证推进只更新head，不声称文件与SQL原子。
+
+head每个touched key保一行，只有整个数据库generation退役才能清除；不因操作历史裁剪删除或回填。tip仅文本，不pin Root历史；Undo点查原目标不存在应HistoryUnavailable，但不能因此重造head或阻止新Save。正常open只校验required schema、不枚举keys/100k历史；cold/liveowner重开和backup缺head均先拒、不读旧payload、不自动创建遗失权威。Full可选journal仅在required Core校验成功后显式opt-in。
+
+格式8不读取、迁移或回填旧7/6。Framework Full30/Core24/UserFull10/UserCore4，应用workspace普通57=Core24+原投影/业务33；FTS虚表1/aux5不变，SQLite系统表另计。旧29/23/56或临时漏5投影的52统计保留原切点，不能当当前结构数量。
+
+Root prepared、Save/Merge、Undo与mixed Hot步骤的收尾目标是受影响key的snapshot/witness、pending存在性和目标/receipt点查，不在启动或准备时扫全operation历史。跨await的current witness/同值ABA最终复核、稳定receipt与原batch/tip保留；Root具体新API和混合步骤结算待其writer稳定后补，不先写未稳方法名。Hot源文件仍由原外部effect owner和指纹/phase观察，不伪file+SQLatomic。
+
+## 纯准备与宿主同事务结算
+
+Framework原owner提供opaque `PreparedMemoryMutation`及write/merge/rollback准备接口，App不可构造或改写before/after/audit/lineage。prepare无KV、审计或operation持久副作用，不跨宿主等待持锁。SQL `commit_prepared_in_transaction`核物理owner/原Store Arc/scope/稳定operation及当前值/generation，和宿主业务回执在同一事务prepare/提交KV/FTS/audit/settle；不嵌套事务或建全局注册表。原普通API与准备API共用私有领域构造规则。
+
+同值已Active no-op仍保最终读断言和源文件指纹，不降Draft或制造修改；Undo只回原batch/tip/generation并拒同值ABA，不删后继事实。实际Hot before/after效果明确拒绝纯SQLprepared commit，File/InMemory等普通接口及原外部文件owner保留；没有库/任意文件全局原子承诺。
+
+FTS每次search核当前scope键/namespace/contentref及形状，missing/partial局部重建；physicalindex坏才重建cache形状且仅decode当前scope，其它livehandles惰性补齐。健康search有scope元信息成本，不宣称O(1)；权威摘要错误不修复为成功。
+
+## 收尾验证边界
+
+2026-11-14 收尾审查发现的硬绑定 SQL、隐式记忆操作文件、共享 audit 首次绑定、Review 终态 CAS 和历史重建当前值等问题正在按原目标修复。当前状态不能由旧局部测试或计划校验推导为已交付；最终源码须分别取得相关 feature、公共消费者、示例和仓库门禁。该记录保留实现方向，不宣称 Echo 全路径、备份、性能、GUI、真实 Provider 或 main CI 已通过。
+
+已取得的局部切点：Main 保存的 `state-tests-r02` 为 `echo_state --features sqlite --lib --locked` 527通过/0失败，含 WAL 一致备份、坏快照只读拒绝与内容摘要损坏拒绝3项；`orchestration-tests-r01` 的 scheduler 定向结果为76通过/0失败。后继调度 definition 接线仍须复跑，最终 Framework/应用消费者、新根、性能和 Review 尚未由本记录验收。
+
+本轮格式7、Parts、window hash、FTS与Trace页接口仅按SOURCE_STABLE来源同步契约，没有新增Cargo验证。2298P/1376P等原r11之前切点及TS scoped482P/类型lint0只证明各自旧来源，不续签本轮完整性或真实IPC/GUI资格。
+
+
+## 2026-11-15 r15源契约与资格切点
+
+Framework受测冻结输入r15无漂移：State格式7完整lib544通过/0失败，FTS live scopes原实际RED0P/3F→同命令GREEN3P/0F，Root sqlite,subagent完整lib1388通过/0失败/2原ignored，均按原receipt自然退出。Framework workspace libs no-default check-r02自然0但仍有一条dead_code警告（W1），不能签W0；fmt-r15自然0；这些只签各自原source/features，不是Framework全feature/应用新源最终门禁。原失败与旧数字保留原切点。
+
+应用消费者仍须各自同源验收；产品专属候选/action receipt、工具作用域与GUI/wire消费者由产品层独立验证，不能从Framework库测试推导完成。新根/备份/性能、正式精确依赖采用/原gate、最终Review、真实GUI/Provider/手机/mainCI/发布继续独立，计划不标完成。
+
+## 格式8本轮资格边界
+
+State owner五源清单匹配，新增10条回归定义。Main本轮 `state-format8-tests-r01` 已自然0、554通过/0失败/0ignored；只签该State source/features切点。Root全历史/Store ABA反例已有实际tests-only RED：raw三项和history一项均自然101，原程序/源/raw保全，Root后继实现尚无GREEN。原格式7 State544/Root1388/no-default零警告等结果只保原受测切点，不续签格式8或新App。
+
+r17 typecheck曾自然101/3错误，Main/Tool的源码修复尚未后继验证；r17 Task源审查PASS和其它修复只按原范围记录，不能合并成最终实现Review通过。新Tauri v2 exporter、TS真实新wire、App/GUI全量、新根/备份/性能、正式精确依赖与最终门禁/Review仍未取得。五计划保持ready，Outcome与ID不变；旧raw/失败/abandoned不追改，官网本轮不刷新。
+
+
+## 统一执行链下的存储与发布边界（2026-11-15）
+
+GUI、IM、cron是应用的触发适配器，继续复用同一Framework AgentTurnDriver、原typed TurnReceipt、工具/HITL、取消和runtime保存能力。应用一次捕获自己的scope、物理DB/代际、产品资料根、工具cwd、仓库与策略；这些产品字段不成为Framework新的任务owner、路径策略或状态schema。复杂任务才增加已有Plan/DAG/Subagent，普通回合不以空计划或虚构PlanTask适配通用driver。
+
+应用共享流式边界可以按条数/字节/时间微批持久化，原事件身份、顺序、完整正文、来源和摘要必须逐值保留。batch transfer、SQL commit和对外发布是不同确认；工具关键效果、HITL、暂停和terminal边界必须等待所需提交，失败沿原typed error/outcome传播，不以返回了TurnReceipt就推断成功。Task当前native identity点查去重与必要历史同时保存，不为每条观察从0扫描历史。
+
+同owner允许相关业务单元同事务，但不由“共用owner”推断所有callback共用一次COMMIT。当前应用Session按同一flush组先等待Task观察batch（原Note/native_fact），再执行Chat业务batch；这是两个原事务的顺序确认，不声称联合原子事务。Task已提交而Chat失败时保留真实错误和原身份，不靠重跑模型、工具或外部发送补齐。结果引用和Task终态由Task原业务单元同事务提交后，才可发布任务完成；渠道送达另外结算。纯SQL动作不另造永久Prepared或通用exactly-once协议，外部副作用UNKNOWN保持原恢复边界。
+
+Framework显式文件/内存后端、既有checkpoint与完整Trace接口仍供其它宿主选择，应用的SQLite收敛不反向删合理公共能力；也不扩通用journal来承载每种产品状态。本段为已确认设计的实现约束；当前新上下文、Session、直接结果和发布接线仍在Build中，未取得本轮统一编译/行为/性能资格。旧source/features通过只保原切点，不签当前改动。
+
+
+应用装配的command-cell默认能力须从已注入conversation SQL adapter取得原owner；同库要求实际SqliteDatabase.same_owner，不以路径或逻辑id替代。薄的工作区日志绑定继续共享原command kernel、cancel/watch/shutdown，装配失败沿正式compose rollback，不能先拼另一数据库再冒共享。
+
+长期Agent/ToolManager缓存不拥有单次turn的scope lease：应用安装turn-owned HumanLoopProvider弱代理，当前ChatResources及实际HITL请求强持原provider到匹配结果结算；idle Agent不能因此阻止旧scope退休。弱代理失去原turn owner时真实失败，不重选当前焦点或另一个provider。此为应用生命周期适配，不更改Framework HITL请求/回复或审批语义。
+
+store-backed完成观察必须晚于Task原结果/终态提交；应用可在读取原Completed确认后发可选Webhook。可选读取失败不发hook，也不回滚或改写已提交执行结果，更不能重跑效果。上述短后继仅按当前源码同步，尚未取得本轮类型/运行资格。
+
+### 按调用捕获的HITL transport与应用当前记录
+
+HumanLoopProvider继续是原通用请求/回复契约。invocation provider以值捕获，在实际permission/tool await和受监督Subagent/Team任务中恢复；显式无override保留原工具/permission provider选择，不借共享ToolManager单槽接走另一个已捕获调用。应用weak provider/cache与真实请求/后代的强持有守原生命周期，复用现有流和请求/回复合同，不新增控制协议。
+
+当前HITL等待、原请求来源FK、sealed generation receipt与可操作GUI资格由应用业务存储/transport共同确定，Framework不复制产品sender、SQL状态或UI重连状态机。None清理不代表用户决定，原owner已选Some回答不能被后续观察写失败撤销；观察错误保留实际错误与原选答边界，不伪造观察成功。
+
+当前State sqlite完整lib实际566项通过、0失败、0 ignored；其中包含已有库合同12项，类型检查及原raw均无warning。该结果只签原State受测源码，不替代应用冷开/离线SSH库存消费或三入口行为验收。原Memory/Undo15项、audit11项、Trace10项、focused Clippy与15个独立feature仍只签各自原切点；完整workspace、GUI/真实wire、新根/备份/性能和最终依赖门禁继续单独验收。
+
+## 调用级临时预览与宿主注入（2026-11-16 当前源码）
+
+Framework以`AssistantPreviewSink`提供默认关闭的typed调用级观察，Chat/Execute新入口默认转发原typed方法，Box与共享Agent显式透传。callback只随本次原producer持有，不改公开invocation字面量，不从仅保活的InvocationResourceGuard读取依赖，也不自动传给辅助模型、Subagent或SDK旧入口。预览不产生canonical sequence/hash/approved、SQLite当前状态、历史、Trace正文、checkpoint/恢复输入、HITL/HLPReady或TaskCompleted；原EOF、取消、typed receipt及提交顺序仍属原执行owner。
+
+仅稳定的typed assistant text/output_text或明确legacy content可进入预览；每request锁定单一native/legacy来源，不跨chunk切换。captured GuardManager非空、structured JSON、opaque/signed/redacted reasoning、工具参数/结果、隐藏或未知类别均不提前公开。独立观察代次在Reset/critic拒绝/canonical替换、取消或consumer关闭后退役对应request/block，同execution迟到片段不可重建；新attempt取得新观察代次。队列、字节及节奏有界并保持UTF-8，慢/关闭/超预算只停临时显示，不阻塞或取消canonical执行。
+
+应用Review manager在取cached manager前要求原EvolutionStore，缺失则明确失败，不能进入Framework文件默认；原global/workspace bootstrap此前已注入SQL。该应用组合边界不删除合理Framework File/InMemory选项。此修复已有Source与production type检查；r76显式AppCore opt1候选已实际通过SQL owner正控1项及缺owner/旧文件负控2项，只签候选profile，不泛称默认opt0运行通过。
+
+Framework preview10与echo_core默认/Box/U64 3项的实际通过保原切点；Main/Framework/Hub/TS及Review两方已列Source review均PASS0，不代真实链路。r76显式AppCore opt1候选非pressure31项通过，候选压力原20s父命令仍自然101，Cargo/profile未采用。r77默认Root GUI lib+tests类型检查自然0、无warning，实际依赖包含新真实Tauri preview测试，但只签typed；r78 Chat计时两文件已Source应用，尚未typed/run或取得性能收益，不能继承r77 type0。应用/GUI实际贯穿、真实9case wire/全文npm、34项最终门禁/默认压力/精确风险及人工GUI/Provider/SDK/mainCI仍待；r68 type0、r70/r73失败保留。r65新根、备份与性能仅旧f43aeb91…源通过，不续新源。
+
+
+---
+
+Source: https://echo-agent.dev/docs/adr-0114-invocation-delegation-scope
+
+# ADR 0114：调用级委派归属与独立子会话
+
+- 状态：已确认方向，当前实现与验证中（2026-11-16）
+- 相关：ADR 0097（实际 registration 的准入与消费）、ADR 0113（业务存储契约）；[工作安排与 Agent 调用](../zh/task-agent-relations.md)
+
+2026-11-16 后继产品裁决：Echo 应用退出通用 DAG；Framework 的独立可选 DAG 与合理公开能力保留。本 ADR 的委派、独立窗口、监督槽和生命周期是中立框架机制，不要求 Echo 或其它宿主消费图。下文正式任务/claim/CurrentAgent 指独立图消费者或原开发切点，不是 Echo 当前产品入口。应用退役仍在实现，文档不宣称已经完成。
+
+## 背景
+
+普通 Todo 是主模型维护的安排，一次 Agent 调用是实际执行，正式任务图是显式选择的依赖与验收合同。将三者固定为一对一关系，会迫使普通委派创建不存在的节点和 claim，或把 Todo 勾选误当完成证据。
+
+Framework 已有中立的 TaskSpec/TaskExecution/TaskClaim、SubagentRegistry/Executor、AgentTurnDriver、调用级工具上下文和原物理结算监督。宿主需要在实际选中的 registration 上验证本次原资源归属；通过全局投影注册表或缓存 Pool 弱引用重新寻找业务 owner，会丢失接纳时已选的作用域。InvocationResourceGuard 只负责保活和身份匹配，不能变成可读服务容器。
+
+## 候选方案
+
+1. 继续强制所有工作经正式图：不能表达普通 Todo、多委派或同子会话继续工作，拒绝。
+2. 在 guard 中增加服务读取，或按 run_id 全局回查 owner：混淆生命周期与装配、允许深层重选归属，拒绝。
+3. 由宿主在原接纳处捕获 owner，并通过默认关闭的调用级行为合同传递：保留原执行器与领域权威，采用。
+
+## 决策
+
+在 `echo_core::tools` 定义 `DelegationScope`。它是本次调用的行为接口，宿主实现捕获其自己的 owner；Framework 不读取 Echo 表、物理数据库或 GUI 焦点。
+
+- `admit` 接收实际 selected registration 的完整序列化 SubagentDefinition，以及已生成的真实子调用 ExternalRunContext，在 factory、隔离和模型副作用前决定准入，并返回孩子自己的绑定。
+- `started` 接收本次真实输入，宿主按需记录必要接纳和来源事实，不要求另存整份输入。它不证明 factory 或模型已经执行成功；接纳后的失败必须保留真实失败或未知结算。
+- `agent_ready` 在原 factory 得到实际 Agent 后、模型前提供中立的 `Arc<dyn Agent>`。宿主如需引用该能力应保留 Weak，避免 Agent、工具 scope 与 owner 形成循环。
+- `tool_execution_scope` 返回孩子自己的工具作用域，不复制父前台 task-local 或 responder。
+- `scope_execution` 在原 future 创建实际 factory、hooks、模型或工具工作前安装本次宿主作用域，例如子调用自己的 HITL transport 和 journal 配对。它接收 `BoxFuture<Result<()>>` 并默认透传；原执行的类型化值或错误由原调用栈保留，不经 JSON 改写或丢弃。
+- `settled` 在原物理执行结算后接收真实调用 outcome。观察者断开、后台 accepted、父 Turn Completed 和工具查询成功都不能替代该结果。
+
+除 `admit` 外的方法有保守默认实现。未注入本接口的独立 Framework 使用者保留原行为；要求业务归属的宿主须在缺失时于副作用前明确拒绝。registry 仍校验原 registration/target 身份，不按名称再次选择另一个定义或 factory。
+
+ExternalRunContext 和 ToolContext 值传递 `delegation_scope`、`agent_session_id`、`agent_session_resume` 以及原父 conversation/turn/message 身份。显式继续已有 session 时 `agent_session_resume=true`，宿主必须验证原持久会话存在；新建身份和普通 Delegate 路径为 false，不能把缓存命中或任意 session 字符串当作恢复证明。`ToolContext::external_run_context()` 只复制这些中立运行字段，不提供宿主服务读取。
+
+普通委派的稳定子会话与每次 execution 分开；子会话继续调用沿同角色、原 registration、工具和准入合同串行处理。独立图消费者的正式 task/attempt/plan revision 只有真实存在时才传递；Echo 普通调用不带这些图身份，不制造 claim 或 task FK。
+
+`agent_tool` 可以返回稳定 `session_id`，后续调用明确携带该身份继续工作；前台等待原结果，后台返回 accepted 与本次 execution_id。进程内 session 缓存和互斥只持有执行上下文，不成为持久化权威。冷恢复依赖宿主注入的原 ConversationStore/RuntimeStateStore、稳定窗口身份及其真实校验，不从父历史或文件重放伪造会话。独立子会话不要求新数据库、工作区或 worktree。
+
+## 原协调者的独立执行投影
+
+原 ReAct 在等待 `task_execute` 时仍持有其前台 execution mutex；直接重入同一可变窗口会死锁，也不能通过选取另一个 global primary 规避。`Agent::fork_task_execution(runtime_state_id)` 因此提供异步中立能力，返回 `Arc<dyn Agent>`；默认实现明确返回 Unsupported，不退回并发执行父窗口。ReactAgent 的同名异步方法返回 ReactAgent，AgentHandle 包装返回新的 handle，均使用原执行引擎。
+
+投影继承原配置、模型/client、工具实际 Arc 与权限、registry/executor、MCP、Trace、业务 Store、HITL 权限策略及自定义压缩算法和预算。它隔离消息窗口、execution mutex、steer mailbox、hydration/version、transcript cursor、快照历史、临时投影和 hook cache。工具视图继续共享原物理配额、原 native/UNKNOWN 准入及缓存失效代次；仅原内置 `agent_tool` 的 registration 身份与实际 Arc 一致时重绑其 parent context，调用方自定义替换保持原样。
+
+投影仍由原 AgentTurnDriver 驱动。宿主显式提供本次 owner、claim、工具范围、深度、HITL 和 runtime/transcript 身份；方法本身不接纳任务、不建图、不选角色。每个投影执行同时持有原父 close authority 的 lease：父关闭会取消并等待它的物理结算，UNKNOWN 保留原债务，不能按观察者退出释放。投影关闭只 drain 自己，`owns_shared_services=false` 防止它关闭父宿主的共享服务。
+
+`Tool::is_execution_supervisor()` 默认 false，仅接纳并监督已有执行器的控制工具显式 opt in。Framework `agent_tool` 与应用 `task_execute` 等控制路径等待子执行时不占自己的 physical read/write 工具槽；实际子工具继续通过原 ToolManager、共享容量及准入。该标志不改变风险分级、权限、工具次数、超时合同或 guard/claim/物理 EOF 责任，也不是新增执行器或扩张并发配额。
+
+## 保持的边界
+
+- 唯一 TaskRuntime DAG、claim/CAS、领域 requires_plan、角色/工具/深度、证据与原物理 EOF/UNKNOWN 合同不变。
+- 前台/后台、消息消费、取消、暂停及恢复沿原监督者；入队不等于已读或立即打断正在运行的工具。
+- Framework 不新增宿主业务表、全局服务注册表、调度器或 TypeScript 编排引擎，不把任务进度、调用、Turn、Goal 与投递合成一个状态。
+- 宿主独立决定持久化适配；Echo 复用原 SQLite owner。合理文件/内存存储选项仍可供其它宿主使用。
+
+## 验证与影响
+
+新增公共字段、宿主回调、同会话多调用及完整 definition 序列化需要当前源码的类型、feature、公开消费者、定向与完整功能验证。普通无图、多委派、同子会话继续、前后台/消息、失败/取消与物理结算、缺 owner 副作用前拒绝、显式图证据及冷恢复分别取证。
+
+Framework r98 在其冻结切点取得 lib/tests all-features 类型检查和定向 no-run 自然 0，原同程序的 selected-registration 18 项、执行投影 2 项、close 生命周期 4 项均实际通过。原 manifest 的 test opt1 只用于这些开发正确性结果，不是新 profile 采用或性能证明；原失败保留。该切点不是完整 Framework/workspace、应用或当前最终源码统一资格。
+
+本文同步开发中的公共合同；文档校验不证明应用生产接线或完整行为通过。应用 r100 类型检查仍自然 101，修复后须另取结果。SDK protocol/pin、人工 GUI、真实 Provider、手机、SDKHost、精确 main CI 和 Git 交付仍按各自边界处理，旧结果仅保原源码切点。
+
+
+---
+
+Source: https://echo-agent.dev/docs/adr-0115-assistant-block-assembly
+
+# 0115 按一次模型调用组装输出块
+
+2026-12-14
+
+## 背景
+
+同一段输出经过不同网络切分后，原生片段曾逐条进入模型上下文、批准结果和宿主历史。只在 SQLite 层批量提交仍会把这些片段带入窗口和重开流程。
+
+## 决策
+
+会话存储可以通过 `ConversationStore::merge_assistant_deltas` 选择接收组装后的模型块。默认关闭，保留独立消费者的增量语义。选择开启后，`run_think` 使用该次模型调用新建的向量，按序向尚未结束的同一块追加文本。请求和块 ID、提供方、原生坐标、阶段必须一致。结束、工具、不同块和独立协议载荷保留边界。保留首个 sequence 和实际完成标记，签名和加密内容原样保留。直播预览仍观察原始流。
+
+一次用户输入可以触发多次模型调用。模型先说明要查资料并请求工具，读取工具结果后再回答时，保存两条助手消息和中间的工具结果。即使提供方复用了请求和块标识，后一轮也从空向量开始。
+
+## 取舍
+
+组装发生在原批准和发布路径之前，模型窗口、消息和观察事件看到一致的块。原始传输边界不用于恢复。没有完整身份或协议元数据不一致时保守分开，不推断来源。单个块的完成标志不授予最终答案展示资格。
+
+
+---
+
+Source: https://echo-agent.dev/docs/adr-0116-wecom-channel
+
+# ADR 0116 企业微信智能机器人长连接
+
+## 背景和候选
+
+桌面宿主无法假定有公网回调地址。群消息推送 Webhook 只提供发送入口，智能机器人 HTTP 回调需要可达的服务地址。[企微长连接协议](https://developer.work.weixin.qq.com/document/path/101463) 支持从本机发起 WSS 连接。[官方 SDK](https://github.com/WecomTeam/aibot-node-sdk/blob/main/src/ws.ts) 对同一请求串行等待回执，被新实例替换后停止重连。[企微 OpenClaw 插件](https://github.com/WecomTeam/wecom-openclaw-plugin) 将机器人连接、群和成员授权分开配置。
+
+## 决策与影响
+
+智能机器人可手动配置，也可由宿主调用 `wecom::bot_qr::BotQrApi` 扫码配对。扫码协议参考[企微接入工具 1.1.1](https://unpkg.com/@wecom/wecom-openclaw-cli@1.1.1/dist/utils/qrcode.js)，该工具的接口可能随版本变化。客户端仅向企微固定 HTTPS 地址请求，拒绝重定向，核对授权链接的域名、路径与本次查询码。宿主负责二维码展示、取消、超时、保存和连接。扫码得到的是机器人凭据，成员授权由宿主单独管理。
+
+复用 channels feature 的 WebSocket 客户端、ChannelPlugin、SessionHandler 和 Store。由宿主提供授权范围、独立的协议存储和凭据代际。插件向服务端订阅成功才发布 WecomSubscribed。普通断线退避重连，认证拒绝和连接被替换时需要手动处理。
+
+宿主显式选择所有成员、仅单聊或指定名单。协议层先验证机器人与回调身份，再按当前范围接收。名单模式下空名单拒绝所有人。推送单独验证目标身份与原凭据代际的交互记录，开放成员范围不会自动授权陌生目标接收主动推送。
+
+按机器人和 msgid 条件写入，普通聊天、重置和审批命令共用排重入口。加入排重记录后若进程在执行前退出，原回调不会自动重做，使用者需要检查原会话后发新请求。只缓存最近的联系身份供宿主配置授权。群聊与单聊使用独立的会话标识，群内保留原发送者身份。流式回复保留原 req_id 和 stream.id，推送独立分配 req_id。进程内按目标会话共享分钟和小时额度，平台依旧可能拒绝超额消息。
+
+消息写入连接后缺少可核实响应时保留 Unknown。平台接纳、使用者收到、执行结果及连接是否就绪分别观察。插件不会启动第二个 Agent 或独立调度器。
+
+
+---
+
+Source: https://echo-agent.dev/docs/adr-0117-protocol-native-provider-layout
+
+# 0117 按协议组织 Provider 适配器
+
+2026-12-15
+
+## 决策
+
+在 `echo-integration/src/providers` 下按 Chat Completions、Responses 和 Anthropic Messages
+划分三个协议目录。每个目录用 `mod.rs` 组装客户端，`request.rs` 构造请求，
+`response.rs` 解析完整响应，`stream.rs` 处理流事件。Responses 的历史回放和未完成响应
+分别放在 `replay.rs`、`partial.rs`。Anthropic 的内容块类型和缓存计划由本协议管理。
+共享层负责传输、配置、能力检查和消息来源。测试使用 `#[cfg(test)]` 加载，放在相应的
+`tests/` 目录中。共享传输的测试覆盖三个客户端。
+
+原来按厂商名称分支处理阶段、推理摘要、签名和文件格式，导致同一协议产生多套请求。
+现在由配置选择协议，模型目录与调用者提供的能力决定可用控制项。协议层读取
+`ModelProfile`、`ThinkingProtocol` 和解析后的控制项。自动选工具、强制选工具、
+函数参数严格模式、最终 JSON Schema 分别判断。已明确禁用的功能在发起请求前报错。
+不根据输出内容推断服务商，也不为某个供应商改写工具结果和签名要求。
+
+## 数据边界
+
+完成的模型响应在 `ProviderResponseMetadata.replay` 记录端点指纹和回放所需的字段。
+私有推理仅在协议、配置的提供商身份和端点指纹一致，且原生请求 ID 有效时回传。
+缺失来源或切换服务时只转发可移植的正文和工具交互。构造请求不会修改原会话。
+来源冲突仍然拒绝，失败观察不授予回放资格。端点指纹覆盖完整配置地址，地址中的查询
+参数变化也会阻止私有推理回放。它不包含请求头或 API 密钥字段，也不用于授权。
+
+Chat 拒答通过原正文通道呈现，历史保留拒答类型。Responses 使用原条目 ID 和内容段索引
+保存状态与引用，缺失必要 ID 时拒绝生成虚假坐标。空的进行中消息可以在完成时确认阶段，
+已经确认的阶段仍不可更改。Anthropic 对签名和脱敏推理保持原生格式。
+
+## 接口与验收
+
+直接使用 `providers::chat::OpenAiClient`、`providers::responses::ResponsesClient`
+和 `providers::anthropic::AnthropicClient`，根模块保留三个客户端的公开导出。
+缓存计划位于 `anthropic::AnthropicCachePlan`。Chat 思考字段由
+`thinking::translate_chat_thinking` 生成，Responses 直接编码自身的 effort。
+移除旧路径与重复的宽松转换入口。新增回放字段需要同步更新直接构造元数据的调用方。
+本次未调整 SDK Host 的框架版本。
+
+协议测试以请求体、真实本地 HTTP/SSE、工具调用与会话恢复为依据。原先要求跨服务转发
+私有推理的测试改为检查隔离，同源用例单独验证完整回放。用于旧转换器的测试改为验证
+实际请求路径，包括明确拒绝无效等级和保留关闭思考的语义。没有将供应商专用行为设为
+原生协议验收条件。外部端点支持范围和实际应用体验仍需各自验证。
+
+
+---
+
+Source: https://echo-agent.dev/docs/adr-0118-registry-media
+
+# ADR 0118 回归上游的 Excel 与 Polars 依赖
+
+2026-12-15
+
+## 背景与决策
+
+旧补丁固定了 ZIP 和 Zstd 的依赖版本。上游更新后，框架移除四份源码副本和 Polars 的路径覆盖。直接使用 calamine 0.40.0、rust_xlsxwriter 0.104.0、polars-arrow 和 polars-parquet 0.55.2。Zstd 0.13.6 可解析到 zstd-safe 7.4.2 和 zstd-sys 2.2.0，消费此框架的独立工作区也应移除旧 Polars 补丁。
+
+docx-rs 0.4.22 仍依赖 ZIP 8。保留其清单补丁并采用 ZIP 9.9.0，以避开 RUSTSEC-2026-0548。实际锁与来源投影视图仍须分别审计。
+
+## 影响和验证
+
+calamine 0.38.0 受 RUSTSEC-2026-0628 影响。0.39 和 0.40 对截断的旧 XLS 均返回错误。采用 0.40 的严格拒绝行为，原始短目录和循环 DIFAT 样本分别检查 UnexpectedEof 与 InvalidData。完整工作簿单独验证 Sheet1 和单元格可读。Excel、Word 和 Parquet 继续使用原工具验证 Unicode、数值、压缩格式及异常文件处理。
+
+SQLx 升至 0.9.1，原数据库工具在检查语句后分别绑定各参数。升级后的 MySQL 依赖图不再包含原 RSA 0.9.10。现有权限和事务边界保持不变。
 
 
 ---
@@ -29430,11 +30354,11 @@ SDK 原 Plan04 撤销269项身份／23条路由／39个操作的证明保持，�
 
 Source: https://echo-agent.dev/eko/docs/overview
 
-# Eclip
+# Echo
 
-**/ˈɛk.lɪp/** · **EK-lip**
+**/ˈɛk.oʊ/** · **EK-oh**
 
-Eclip 是基于 echo-agent 构建的本地个人 AI 助理，以 GUI 为主入口，保留 IM 消息和 cron 定时任务作为后台触发方式。它们复用同一套会话、TaskRuntime、Subagent、工具、HITL 和记忆服务。
+Echo 是基于 echo-agent 构建的本地个人 AI 助理，以 GUI 为主入口，保留 IM 消息和 cron 定时任务作为后台触发方式。它们复用同一套会话、TaskRuntime、Subagent、工具、HITL 和记忆服务。
 
 当前源码已退出独立 TUI、REPL、CLI/JSONL 产品入口。GUI 内置终端、Agent shell 和独立 SDK Host stdio 继续保留；源码退出与新版安装包的实际运行验收分别核对。
 
@@ -29442,15 +30366,15 @@ Eclip 是基于 echo-agent 构建的本地个人 AI 助理，以 GUI 为主入�
 
 - 读取项目指令、文件和代码上下文
 - 调用工具、技能、hooks、插件和用户配置的 MCP server
-- 在一个 revisioned TaskRun graph 中组织有依赖的 `PlanTask` 与 Subagent 执行；framework `TaskStatus` 是执行权威，Todo 只是只读投影
-- 通过六个有界 `agent_*` 工具发现、检查、发送消息、follow up、等待与中断 Conversation Agent 或精确的 Task Subagent attempt
+- 由主智能体维护会话级 Todo、自行执行或按需委派独立 Subagent，并根据真实结果判断工作完成；同会话新 Run 可继续更新原 Todo，不建立应用 DAG
+- 通过六个有界 `agent_*` 工具发现、检查、发送消息、follow up、等待与中断 Conversation Agent 或精确的子调用 session/execution
 - 在已有本地文件夹、新建文件夹或 SSH 远程项目中工作；工作空间就是项目，任务与会话归属该工作空间
-- 从 GUI 管理已有 IM 渠道和定时任务；个人微信按源码提供扫码、必要数字确认与受限的本人私聊文字入口，实际登录和手机收件须分别验证
-- 跨重启恢复基于 cursor 的 Agent wait 与 TaskRun，保持 workspace 与原 TaskRun 身份；已结算执行以真实且已持久确认的结算回执为准
+- 从 GUI 管理 QQ、飞书、个人微信、企业微信和定时任务。企业微信支持扫码、单聊和群内 @，可限制成员及群；个人微信按源码提供扫码、必要数字确认与受限的本人私聊文字入口，实际登录和手机收件须分别验证
+- 跨重启读取已保存消息、Todo 与结果；失去执行 owner 的旧运行标为中断，使用新 Run 接续，不自动重发效果未知的写入
 - 执行结果尚不确定时保持非终态并保留原 owner；未知结果不授权重放或重复执行
-- 通过 scoped 应用权威控制 Skills、prepared Plugin generation、MCP、Hooks、Browser 与用户直接设置的工具可见性；Eclip 的 LSP 消费入口已退出
+- 通过 scoped 应用权威控制 Skills、prepared Plugin generation、MCP、Hooks、Browser 与用户直接设置的工具可见性；Echo 的 LSP 消费入口已退出
 - 在下一个 model safe point 向 primary、已有 pool Agent 和 future Agent 发布同一个 generation-bound hot memory
-- 用本地文件或内存保存对话、memory、task journal、checkpoint 与产品投影，不要求 SQLite
+- 用 SQLite 保存内部结构化会话、运行、Todo、工具结果和必要历史；配置、源文件、附件与大型输出保留各自文件职责
 
 任务可以继续思考或等待后台结果，这些等待本身不占实际命令的执行名额。前台 Shell、后台命令和代码执行共享本助理的同一执行上限；打开或切换工作空间不会另增名额，命令仍在原先选定的本地或远端目标执行。
 
@@ -29470,16 +30394,16 @@ Eclip 是基于 echo-agent 构建的本地个人 AI 助理，以 GUI 为主入�
 
 累计用量来自模型实际报告和原有日志；缓存率按已报告的输入加权，缺少可靠速度或费用证据时保留未知。分叉继承的历史不会再次计入目标会话的新消耗。这些观测不承诺固定缓存率、速度或节省费用。
 
-官网是经过审阅的产品事实投影，不定义 Eclip 行为或公共 API。实现与配置以 [Eclip 源码仓库](https://github.com/EchoYue-lp/echo-agent-cli)、其中长期维护的文档和 ADR 为准。
+官网是经过审阅的产品事实投影，不定义 Echo 行为或公共 API。实现与配置以 [Echo 源码仓库](https://github.com/EchoYue-lp/echo-agent-cli)、其中长期维护的文档和 ADR 为准。
 
 
 ---
 
 Source: https://echo-agent.dev/eko/docs/getting-started
 
-# Eclip 快速开始
+# Echo 快速开始
 
-本页是经过审阅的快速开始投影；精确配置、构建与打包行为以 Eclip 仓库长期维护的文档为准。
+本页是经过审阅的快速开始投影；精确配置、构建与打包行为以 Echo 仓库长期维护的文档为准。
 
 ## 前置条件
 
@@ -29500,9 +30424,21 @@ cd echo-agent-cli
 
 选定配套源码后，在应用根目录运行 `cargo fetch --locked`。源码可获取、依赖可解析和实际构建是不同检查。
 
-构建前请阅读[当前依赖风险说明](https://github.com/EchoYue-lp/echo-agent-cli/blob/main/docs/zh/adr/0062-current-five-risk-binding.md)。本次接受仅绑定其中列出的精确源码与锁文件，五项既有风险仍未修复；后续源码或依赖变化需要重新评估。风险门禁通过也不代表安装包已经完成原生验收或发布。
+构建前请查看[应用依赖风险与复核记录](https://github.com/EchoYue-lp/echo-agent-cli/blob/main/docs/supreme/specs/cancellation-observation-consumer/dependency-risk-decision.md)。应用当前保留六项已确认告警。每次合并都会在线检查实际锁和上游来源。仅源码变更且已核实风险暴露没有扩大时，沿用原授权。
 
-在 GUI 设置中配置 provider 与 model，也可以使用 `./eko.yaml` 或 `~/.eko/config.yaml`。API key 应放在配置引用的环境变量中，不要把 secret 写进配置文件。
+## 设置模型和思考等级
+
+打开 **设置 → 模型 → 添加 Provider**，选择 Kimi、GLM、DeepSeek 或自定义。内置选项会填入官方地址，GLM 还可以选择 Coding Plan。设置密钥并保存，选择模型后，在聊天输入框下方切换默认模型和思考等级。自定义网关可以单独配置地址、协议和模型 ID。
+
+| 模型 | 可选思考模式 |
+| --- | --- |
+| Kimi K3 系列 | 低、高、最高，默认最高 |
+| Kimi K2.7 Code / K2.6 | K2.7 Code 始终思考，K2.6 可开启或关闭 |
+| GLM 5.4、5.3 系列 | 低、高、最高，默认最高 |
+| GLM 5.2 | 关闭、高、最高，默认最高 |
+| DeepSeek Flash、V4 Pro | 关闭、低、高、最高，默认高 |
+
+切换到不同模型后，思考等级回到自动。也可在配置中引用环境变量 `MOONSHOT_API_KEY`、`ZHIPU_API_KEY` 或 `DEEPSEEK_API_KEY`。请勿将密钥提交到代码仓库。
 
 ## 启动 GUI
 
@@ -29528,7 +30464,7 @@ cargo gui-bundle
 例如在 macOS 本机构建后，从生成的完整应用包启动：
 
 ```bash
-open target/release/bundle/macos/Eclip.app
+open target/release/bundle/macos/Echo.app
 ```
 
 包格式和声明版本不代表已经发布。当前本机 arm64 App 的验收不覆盖 Intel、Windows 或正式分发签名／公证；
@@ -29573,7 +30509,9 @@ SSH 登录、远端目录验证与真实文件/命令执行各有独立结果；
 
 ## IM 与定时任务
 
-从侧栏“IM 渠道”独立管理 QQ、飞书与个人微信，定时任务继续使用原管理入口。个人微信使用扫码和必要数字确认，当前范围是单个活动账号、扫码本人私聊文字；渠道 Ready、发送 Accepted 与手机实际收件是不同事实。原生 GUI、真实微信和 SSH 验收不由本页构建命令替代。
+从侧栏“IM 渠道”管理 QQ、飞书、个人微信和企业微信，定时任务继续使用原管理入口。个人微信使用扫码和必要数字确认，当前范围是单个活动账号、扫码本人私聊文字；渠道 Ready、发送 Accepted 与手机实际收件是不同事实。原生 GUI、真实微信和 SSH 验收不由本页构建命令替代。
+
+在企业微信卡片选择 **扫码连接企业微信**。手机确认创建机器人后，等待 Echo 显示长连接已认证。默认允许能单聊或在群内 @ 机器人的成员使用助手。成员可以请求调用本机工具，原有工具审批规则继续生效。若要缩小范围，可改为“仅单聊”或“指定成员和群”。名单模式下，群和发言成员都需要获准。详见[企业微信接入说明](https://github.com/EchoYue-lp/echo-agent-cli/blob/main/docs/zh/adr/0073-wecom.md)。
 
 排查微信连接时可使用既有应用日志中的脱敏传输观察，区分阶段与固定错误类别；这些日志不包含账号、凭据或聊天正文，也不把 Ready 或没有错误当作实际收件。配置与诊断边界见 [个人微信 ADR 0056](https://github.com/EchoYue-lp/echo-agent-cli/blob/main/docs/zh/adr/0056-personal-weixin-channel.md)。
 
@@ -29583,22 +30521,22 @@ SSH 登录、远端目录验证与真实文件/命令执行各有独立结果；
 
 ## 本地数据
 
-Eclip 默认使用 `~/.eko/`，可通过 `EKO_DATA_DIR` 覆盖。每个工作空间的 conversation、TaskRuntime journal、memory、artifact 和 trace 属于本机产品数据，与本地或远端的项目代码位置分开。Eclip 不启用 SQLite。
+Echo 默认使用 `~/.echo/`，可通过 `EKO_DATA_DIR` 覆盖。会话、运行状态和记忆保存在所属作用域的本机 SQLite 数据库。附件与大型工具产物保留在应用托管目录，项目代码可以位于本地或远端。详见[本地数据](/eko/docs/storage)。
 
-更完整的构建、配置与平台打包命令以 [Eclip README](https://github.com/EchoYue-lp/echo-agent-cli#readme) 为准。
+更完整的构建、配置与平台打包命令以 [Echo README](https://github.com/EchoYue-lp/echo-agent-cli#readme) 为准。
 
 
 ---
 
 Source: https://echo-agent.dev/eko/docs/capabilities
 
-# Eclip 能力边界
+# Echo 能力边界
 
-Eclip 是基于 `echo-agent` 构建的本地个人 AI 助理。以下内容说明当前源码的能力与边界，不构成性能或验收承诺：结果与持续时长取决于模型配置、工具、来源可用性和本机环境。
+Echo 是基于 `echo-agent` 构建的本地个人 AI 助理。以下内容说明当前源码的能力与边界，不构成性能或验收承诺：结果与持续时长取决于模型配置、工具、来源可用性和本机环境。
 
 ## Coding
 
-编码工作使用文件操作、交互式 Shell、Git、隔离 Worktree 和边界明确的 Subagent。工作空间支持已有本地目录、新建目录与 SSH 项目；项目文件和 Agent 命令使用绑定的同一真实目标。Eclip 的 LSP 消费入口及框架的 A2A/LSP 实现已从当前源码退役；MCP、IM、cron、GUI 内置终端、Agent shell 和独立 SDK Host stdio 继续保留。源码退出与各消费者、原生宿主和发布验收分别核对，历史说明见 [LSP 退役与恢复](/docs/lsp)和 [A2A 退役与恢复](/docs/a2a-protocol)。
+编码工作使用文件操作、交互式 Shell、Git、隔离 Worktree 和边界明确的 Subagent。工作空间支持已有本地目录、新建目录与 SSH 项目；项目文件和 Agent 命令使用绑定的同一真实目标。Echo 的 LSP 消费入口及框架的 A2A/LSP 实现已从当前源码退役；MCP、IM、cron、GUI 内置终端、Agent shell 和独立 SDK Host stdio 继续保留。源码退出与各消费者、原生宿主和发布验收分别核对，历史说明见 [LSP 退役与恢复](/docs/lsp)和 [A2A 退役与恢复](/docs/a2a-protocol)。
 
 SSH 命令保留原输入、正常输出与退出状态。取消或超时后会在观察期限内结束等待；远端脚本派生的子进程仍可能运行并持有输出管道，此时保留未知状态与原执行记录，继续跟踪实际结束和回收。重新执行前先核对远端状态，避免重复副作用。精确边界见[项目工作空间 ADR 0055](https://github.com/EchoYue-lp/echo-agent-cli/blob/main/docs/zh/adr/0055-project-workspaces.md)；源码和本地验证不代替真实 SSH 或新版 App 验收。
 
@@ -29636,7 +30574,7 @@ SSH 命令保留原输入、正常输出与退出状态。取消或超时后会�
 
 启用续接的长任务还会在原 Goal 上下文中收到轮次收尾提示：简短说明本轮推进、实际证据及验证层级、剩余义务、障碍与下一步；没有新增验收证据时明确说明。总 Goal 对模型只读，每轮执行重点可变，用户明确指定的输出格式继续适用。该能力是模型行为提示策略，实际遵循情况须单独验收；总结文字不代替运行时完成回执，也不新增独立反思模型调用。
 
-任务关系只有一个权威：revisioned `TaskRun -> PlanTask -> SubagentRun` graph。framework `TaskStatus` 管执行状态，Plan 是可编辑 artifact，Todo 是只读展示投影。同一 run 内的依赖使用 `PlanRevision.tasks[].depends_on`；Eclip 不维护第二套跨 run 依赖图。
+Echo 已确认采用个人桌面轻量设计：由主智能体理解目标、维护同会话跨 Run 共享的 Todo、自行工作或按需委派，并依据真实结果判断完成；同一子会话可以继续相关工作，一项 Todo 可以对应多个调用。运行时保留原资源、权限、消息/HITL、取消、恢复和真实物理结算；测试或 review 作为普通工作按需实际执行，失败和未执行情况如实显示；不设通用 Goal/Review/产物证明门禁。Todo 完成、调用 outcome、TaskRun 结算和投递状态分别表达事实，不另建依赖图、Workflow 引擎或人工协作组控制台。Framework 的独立可选 DAG 继续保留。当前源码的应用执行沿普通会话和委派入口运行。安装包与人工 GUI 的验收单独进行。
 
 默认仅主智能体可派发首层 Subagent，首层不能继续派发，即额外嵌套深度为 0。GUI 以“最大 Subagent 总层数”配置同一规则：默认 1、可选 1—3，主智能体为第 0 层，绝不准入第 4 层。修改只影响新 run/turn；已有 TaskRun、新增任务、重试与恢复继续原绑定。
 
@@ -29644,7 +30582,7 @@ SSH 命令保留原输入、正常输出与退出状态。取消或超时后会�
 
 ## Context 压缩
 
-Eclip 默认通过 `compress_window: 0` 使用模型窗口 25%、至多 20K token 的近期原文预算。压缩保留 canonical 指令与最新用户请求，工具调用与结果成组处理。活跃任务的 goal 和恢复约束从 TaskRuntime 重建，完整历史仍保存在 ConversationStore。显式正数窗口选择旧消息条数上限；adaptive 策略继续使用自己的 L1-L5 配置。
+Echo 默认通过 `compress_window: 0` 使用模型窗口 25%、至多 20K token 的近期原文预算。压缩保留 canonical 指令与最新用户请求，工具调用与结果成组处理。活跃任务的 goal 和恢复约束从 TaskRuntime 重建，完整历史仍保存在 ConversationStore。显式正数窗口选择旧消息条数上限；adaptive 策略继续使用自己的 L1-L5 配置。
 
 普通 Steer 由主模型结合历史理解，并在执行中按需调整计划；不先调用独立模型解释意图，也不强制串联“有效要求更新 → 计划调整 → 验收调整”。新输入不会自动改写 Goal。同一 TaskRun 只有一个 Goal：没有 Goal 时智能体可初始化；已有 Goal 的更新、结束和删除由用户显式操作，沿原 revision/CAS 与安全点处理。普通取消执行保留历史 Goal，不等于删除目标原文。
 
@@ -29654,7 +30592,7 @@ Eclip 默认通过 `compress_window: 0` 使用模型窗口 25%、至多 20K toke
 
 当前源码分别保留 reasoning、助手正文、工具调用及结果和运行时执行状态；进度或一段文字结束不等于整个执行完成。最终候选仍须经过已配置校验、Stop Hook、持久化与真实结算，才可发布成功；Agent 执行结束与整个 TaskRun 目标完成分别判断。
 
-框架当前源码不再注册内置 `think` / `final_answer` 控制工具，也不再要求工具调用前输出强制分析。Eclip 的 GUI、IM 与 cron 消费原生消息，删除旧 Token／Think 事件的专用分支；模型的原生 reasoning、普通助手正文和运行时最终通知继续保留。60 秒进度提醒只统计原 sink 已接受的公开正文与确认回答，Reasoning、候选和工具日志不重置计时。
+框架当前源码不再注册内置 `think` / `final_answer` 控制工具，也不再要求工具调用前输出强制分析。Echo 的 GUI、IM 与 cron 消费原生消息，删除旧 Token／Think 事件的专用分支；模型的原生 reasoning、普通助手正文和运行时最终通知继续保留。60 秒进度提醒只统计原 sink 已接受的公开正文与确认回答，Reasoning、候选和工具日志不重置计时。
 
 IM 保持原消息顺序：已确认正文之后发生清理失败或执行未结算，正文仍可见，执行结果继续保留失败或未知。错误不能越过原队列中已经接受的有限正文前缀；这不等待未知 owner 的 EOF，也不制造完成。普通 turn 取消保留 IM service，真正停止 service 后停止发送并排空原投影；发送 Accepted 仍不等于手机收到。新版原生窗口、真实平台、SDK 正式依赖修订和发布继续分别验收。
 
@@ -29670,15 +30608,17 @@ builtin、plugin、direct、planned、fork、teammate、team member 与 primary 
 
 ## 确定性 CommandCell watch
 
-`watch_cell` 使用 framework `CommandCellWatcher` retained 一个后台 command、drain byte cursor，并在不派发 model 或 Subagent 的前提下发布 typed terminal truth。Eclip 只增加 exact workspace/conversation/root identity、generation 幂等、durable Ready/delivery/ack fact、恢复与共享 surface projection。interrupt watch 不会停止底层 command。
+`watch_cell` 使用 framework `CommandCellWatcher` retained 一个后台 command、drain byte cursor，并在不派发 model 或 Subagent 的前提下发布 typed terminal truth。Echo 只增加 exact workspace/conversation/root identity、generation 幂等、durable Ready/delivery/ack fact、恢复与共享 surface projection。interrupt watch 不会停止底层 command。
 
 ## Local application core
 
-GUI、IM 与 cron 使用共享应用核心，不各自装配另一份 task、recovery、pool 或 maintenance runtime。当前源码已退出独立 TUI、REPL、CLI/JSONL 产品入口，保留 GUI 内置终端、Agent shell、MCP 和独立 SDK Host stdio。会话与运行时状态使用本机文件或内存，Eclip 不需要 SQLite。
+GUI、IM 与 cron 使用共享应用核心，不各自装配另一份 task、recovery、pool 或 maintenance runtime。当前源码已退出独立 TUI、REPL、CLI/JSONL 产品入口，保留 GUI 内置终端、Agent shell、MCP 和独立 SDK Host stdio。会话、运行状态和必要历史保存在本机 SQLite，由各自所属作用域管理。
 
 ## GUI 渠道与定时任务
 
-侧栏“IM 渠道”提供独立的渠道管理，QQ、飞书等现有渠道继续保留；定时任务继续使用原管理入口。个人微信按源码提供扫码、必要数字确认，当前限制为单个活动账号、扫码本人私聊文字，不承诺群聊或混合媒体自动执行。已配置、Ready、发送 Accepted 与手机收到分别验证；cron 通知保留原冻结目标，Unknown 不自动重发。源码或本地 focused 测试不能代替原生 GUI、真实平台与手机验收。
+侧栏“IM 渠道”提供独立的渠道管理，支持 QQ、飞书、个人微信和企业微信；定时任务继续使用原管理入口。个人微信按源码提供扫码、必要数字确认，当前限制为单个活动账号、扫码本人私聊文字，不承诺群聊或混合媒体自动执行。已配置、Ready、发送 Accepted 与手机收到分别验证；cron 通知保留原冻结目标，Unknown 不自动重发。源码或本地 focused 测试不能代替原生 GUI、真实平台与手机验收。
+
+企业微信智能机器人可扫码接入，或手动填写 Bot ID 和长连接密钥。支持单聊和群内 @ 的文字消息，可限制成员和群，并在授权的会话中接收任务通知。群内回复对群成员可见。
 
 渠道停止或重连会等待原会话的发送和清理结束，旧会话后续片段不会转投新会话。停止前已在途的原发送可能取得 Accepted，仍归原会话记录。待恢复消息可由用户明确放弃，按原工作空间、消息身份及队列版本校验；普通停止当前 turn 继续保留 IM service，和停止渠道服务分别处理。
 
@@ -29686,9 +30626,11 @@ GUI、IM 与 cron 使用共享应用核心，不各自装配另一份 task、rec
 
 ## Extension 控制
 
-Skills、Plugins、MCP servers、Hooks 与 Browser 控制使用同一个应用核心权威。Eclip 只消费用户安装到 `~/.eko/skills/` 的独立 Skill、当前项目 `.eko/skills/` 的项目 Skill 与 Plugin generation 提供的 Skill，不再捆绑 catalog、默认启用集、baseline 或 Tauri Skill resource。`enabled-skills.json` version 3 只保存用户 Skill 的 `{enabled}` 选择；项目根到当前工作目录的 `AGENTS.md` 链进入同一 instruction projection。相同名称按项目 Skill、Plugin Skill、用户 Skill 优先。typed receipt 返回 settled 或 degraded，下一次操作、重启或 workspace load 会重新收敛。
+Skills、Plugins、MCP servers 与 Hooks 使用同一个应用核心权威。Echo 只消费用户安装到 `~/.echo/skills/` 的独立 Skill、当前项目 `.echo/skills/` 的项目 Skill 与 Plugin generation 提供的 Skill，不再捆绑 catalog、默认启用集、baseline 或 Tauri Skill resource。`enabled-skills.json` version 3 只保存用户 Skill 的 `{enabled}` 选择；项目根到当前工作目录的 `AGENTS.md` 链进入同一 instruction projection。相同名称按项目 Skill、Plugin Skill、用户 Skill 优先。typed receipt 返回 settled 或 degraded，下一次操作、重启或 workspace load 会重新收敛。
 
-portable Plugin component 只解析一次，形成不可变 framework `PreparedPluginSet`。Eclip 捕获精确 workspace target，增加 executable Subagent、scoped monitor、theme 与 output style 产品策略。rollback 使用 prepared generation，不重新读取可能已变化的文件。
+浏览器自动化通过用户自行配置的 MCP 服务提供；应用不再内置或自动启动 Playwright MCP。
+
+portable Plugin component 只解析一次，形成不可变 framework `PreparedPluginSet`。Echo 捕获精确 workspace target，增加 executable Subagent、scoped monitor、theme 与 output style 产品策略。rollback 使用 prepared generation，不重新读取可能已变化的文件。
 
 插件变更已提交但部分组件未启用时，插件页会刷新实际列表与配置，并提示相关诊断。真正失败、回滚或仅验证不会显示为已提交；切换页面或工作空间后，迟到结果不会覆盖当前内容。
 
@@ -29702,50 +30644,51 @@ portable Plugin component 只解析一次，形成不可变 framework `PreparedP
 
 类别开关只操作当前目录中的可选工具；系统必需工具显示锁定原因，直接调用关闭接口也会被后端拒绝。分类和必需标记不扩大只读或允许工具范围。选择只影响后续运行，当前运行保持已捕获的工具快照；批量操作逐项反馈，部分失败会保留，不承诺原子完成或跨重启保存。用户主动打开终端或连接 MCP 继续沿原交互入口处理。
 
-以上内容是经过审阅的源码行为摘要；精确配置、命令与合同仍以 Eclip 仓库为准。
+以上内容是经过审阅的源码行为摘要；精确配置、命令与合同仍以 Echo 仓库为准。
 
 
 ---
 
 Source: https://echo-agent.dev/eko/docs/storage
 
-# Eclip 本地数据
+# Echo 本地数据
 
-Eclip 面向用户自己的机器，产品层使用普通文件或内存保存状态，不启用 SQLite。framework 为其它消费者提供的 Store 实现是独立问题。
+Echo 运行在用户自己的机器上。当前源码的存储改造采用 SQLite 业务当前状态表，保存会话、恢复状态、任务、聊天控制、投递、定时触发、记忆演进、工具输出和 Trace；原先“不启用 SQLite”及“由 events.jsonl 恢复当前状态”的说明已过时。改造仍在最终集成与验收，不表示已发布或所有运行场景均已通过。
 
-## 数据职责
+## 状态与历史的职责
 
-- `FileConversationStore` 保存用户可见 conversation history；`FileRuntimeStateStore` 保存 framework Agent checkpoint。两者都不拥有 Task graph。
-- TaskRuntime `events.jsonl` 是 turn-run Goal、用户中途约束与正式任务执行状态的事实权威；`checkpoint.json`、`plan.json`、`run-state.json` 以及有界 artifact/review history segment 都是可重建投影或索引。
-- Task journal 保留 canonical 执行事实，包括中断请求以及结果缺省与显式 null 的区别。原 owner 的未结算 intent 跨重启保留，阻止该 run 重复执行，同时允许恢复其它无关 run。
-- 已确认物理执行完成但结算保存失败时，由同一 owner 仅重试结算持久化与确认，不重新运行 Agent 或工具；资源保留到匹配的完成事实获得持久确认。
-- 每个 store-backed turn 都急切绑定 TaskRun。typed execution provenance 区分内部 conversation turn 与 orchestrated run；普通 GUI 的无 plan 轻量回合保留 journal，但不进入任务 UI。IM／cron 的原 Run 即使没有 plan，也进入最近任务与历史，状态仍以原 Run 为准。
-- 普通 chat 同时使用独立 `ChatEventLog` 保存输入输出交付与 surface 重放。它和 TaskRuntime journal 可以关联同一 turn，但互不替代。
-- 当前格式的消息呈现、已保存公开图表和累计用量按原日志及来源坐标读取，不新增执行状态权威。保存确认后和冷恢复继续读取原事实；来源缺失或冲突时保留正文并提示详情未恢复，不从普通文本推测工具成功或图表。
-- 累计用量按实际调用和尝试去重，重复回放不重计，重试或失败中已经报告的消耗仍保留，主链与 Subagent 分列。导入或分叉的历史保留来源，源会话已有用量不作为目标会话的新消耗；缺失报告、价格或速度证据保留未知，统计不冒充金额账单。
-- 输入的持久接收、目标 TaskRun 绑定、进入上下文和执行/完成是不同事实。两份原 journal 不被描述为一个事务；durability 未确认时不冒已准入或重新投向另一个目标。
-- journal 保存完整 user steer 及来源与投递事实；近期四条短文或 400 字符预览不是完整历史。主模型结合历史理解输入，不另建要求解释器、GoalStore 或强制要求/计划/验收流水线。必要早期原文沿原引用与 `read_artifact` 恢复，canonical Goal 保持自己的 revision/hash；后继完整来源投影与冷重开读取资格仍须独立验证。
-- 每个 workspace 拥有本地 memory Store、一个 generation-bound `MemoryLayerManager` 和一个在 model safe point 消费的 immutable hot-memory projection。
-- AgentPool 在构建父 Agent、默认继承实例和 Fork 工厂前绑定同一 generation 的 Store；共享 Store 不等于共享可变对话上下文或执行实例，工作区与 Fork 隔离继续保留。
-- `enabled-skills.json` 是用户 Skill 启用状态的唯一持久事实，version 3 只保存 `{enabled}` flat map 并原子写入；当前项目 `.eko/skills/` 的项目 Skill 不写入该文件。Eclip 不再捆绑 Skill、生成默认启用集或注入 baseline，运行时 reconcile 只返回即时 target receipt，不保留 generation 或 repair debt。
-- artifact 与 trace 保持 workspace scope；trace 只用于诊断，不能判定 TaskRun 或 PlanTask 是否已提交。
-- GUI、IM 与 cron 通过同一应用核心访问这些权威。独立 TUI、REPL、CLI/JSONL 产品入口已退出；GUI 内置终端、Agent shell、MCP 与共享恢复继续保留，未新增另一套状态权威。
+- 会话和消息历史由 `SqliteConversationStore` 保存；ReAct 当前窗口和类型化 Agent checkpoint 由 `SqliteRuntimeStateStore` 保存。两者共享所属作用域的数据库 owner，但都不拥有任务图。
+- TaskRuntime 保留轻量 Run、目标说明、会话级 Todo、Agent session/invocation 和真实工具结果。结果由原执行路径保存，界面/Trace/通知只观察；不要求通用 Goal/Review/产物证明链。主 Agent 根据已保存的真实结果判断目标完成。进程重启后，失去执行者的旧运行标记为中断，新 Run 读取原会话和 Todo 接续。Framework 保留供独立消费者选用的 DAG。
+- 聊天输入、HITL、接纳、使用量和后台观察保存在聊天业务表。`ChatEventLog` 名称保留，变化记录用于有限订阅补读，不再要求文件 journal 才能恢复当前控制。
+- Agent/渠道投递保存稳定身份、当前状态和逐次尝试；cron 定义与触发实例分开保存。已开始但效果未知的外部发送保留 unknown，不因重启自动重发；同库相关状态通过同一事务提交。
+- 记忆 KV、技能候选、Curator、Review 和变更操作使用注入的 SQL 存储。恢复只处理未完成操作并核对原指纹，不把已结算历史重新覆盖到当前值。
+- 工具详情和输出片段按需读取；Trace 保存执行观察，仅用于诊断。后台回执、进入上下文、物理执行完成和最终持久确认仍是不同事实。保存或观察失败不会自动重跑已经接纳的命令。
 
-后台回执、输出与最终结算继续保存在原有记录中。拿到回执不等于命令已启动或完成，保存成功也不能替未知执行补造成功；结束或回收尚未确认时，系统保留原执行与恢复线索，不因保存或观察失败重跑已经接纳的命令。
+同一个 owner 只有在真实提交成功后才确认保存。输入、IM、cron 与 HITL 回复通过稳定身份处理必要入口重复；未确认、失败和缺失结果保持可见，不能补造成功。历史分页使用稳定消息身份与冻结快照；历史正文可读不等于模型恢复已就绪，来源或详情未加载也不等于不存在。
 
-较大对话的保存保留原始消息、已确认消息和恢复校验。保存异常仍如实记录为未完成或未知，不通过删减历史原件或放宽成功判定掩盖失败。
+## 数据根与保留的文件
 
-读取对话历史时，应用沿原始日志补齐所需的派生视图；无需裁剪的追加不预付这项维护。真正裁剪前仍须确认原始记录与耐久覆盖，投影失败时保留原段。此调度调整不减少历史内容，也不把保存失败改成成功。
+默认用户数据根是 `~/.echo/`，绝对 `EKO_DATA_DIR` 可以覆盖它。工作区业务状态位于按原工作区布局解析的本机 `state.sqlite`，SQLite 自身管理存在时的 WAL/SHM 文件。全局服务和工作区状态保持各自归属，切换界面不会把已接纳操作改投另一个数据根。
 
-默认产品数据根目录是 `~/.eko/`，可以用 `EKO_DATA_DIR` 覆盖。每个工作空间的 conversation、task、memory、artifact 与 trace 留在本机产品数据目录。
+SQLite 接管的是内部结构化业务持久化。用户规则、`MEMORY.md`、`learned-rules.md`、AGENTS/Skill/Hook 源文件、凭据与普通配置继续保留各自文件职责；附件、大型工具产物和普通文本诊断日志也可保留文件。用户自有 `.jsonl` 输入及外部网络/stdio 协议不因本次改造被删除。
 
-工作空间的项目代码位置可以是已有本地目录、新建目录或 SSH 远程目录。原 Workspace manifest 记录项目位置和验证后的执行身份；本机 `Workspace.root` 产品数据不是远端命令的工作目录。文件、Git/worktree 与 Agent 执行使用同一已捕获项目目标，不能因界面切换自动改投；未知写入也不能当作从未发生后重放。
+`enabled-skills.json` 只保存用户 Skill 的 `{enabled}` 选择；当前项目 `.echo/skills/` 的项目 Skill 不写入该文件。Echo 不生成内置 Skill baseline。Framework 为其它宿主保留合理文件/内存后端，不代表 Echo 可以通过默认构造或错误回退继续内部 JSONL 双写。
 
-本页是官网投影，不是 storage schema。Eclip persistence 文档与源码仓库仍是权威。
+工作空间的项目代码可以位于已有本地目录、新建目录或 SSH 远程目录；代码位置与本机产品数据根是两个职责。文件、Git 和 Agent 执行保持已捕获的项目身份，不因界面切换自动改投，也不把未知写入视作未发生。
 
-当前格式的只读 completion 查询使用同一已校验 journal projection 及其项目绑定；可选派生修复失败保留 degraded 诊断。损坏 journal、异项目绑定和真实耐久性欠账仍沿原边界拒绝，不能把缺失 checkpoint 或缓存当作执行事实。
+## 删除、备份与旧数据
 
-性能基线继续覆盖会话列表/搜索、任务列表/筛选、journal 冷恢复、完整记忆写入、GUI 列表及工具 schema/结果开销。测量必须绑定同源数据、源码/锁、规模和冷暖条件；准备就绪或被依赖阻塞的分类不算实测。当前没有据此发布性能保证或存储优化收益。
+删除协调记录、epoch 和清理步骤保存在业务库，原会话删除后仍保留未完成清理债务；迟到写入不能复活已退休代次。内容回收须核对当前窗口、Fork/Side、快照及未结算操作的引用，不能只凭界面不再显示就删除原件。
+
+一致备份需要包含 WAL 中已提交的内容，并核对数据库身份、完整性、外键和内容摘要；单独复制主库文件不能替代这一保证。默认应用包还包含托管附件、user-input 和工具输出清单；外部项目、用户数据库及远程环境列为依赖。恢复到新目标前完整验证包，安装后就是普通可写数据根，不在启动时对照旧快照 SHA 或全量扫描；旧托管文件按清单定位并在读取时校验。恢复不运行模型、工具或投递，单库快照不承诺与任意外部文件同时原子备份。
+
+本次只处理隔离新根与当前新格式。改名前的用户数据、旧 SQLite schema 和旧 checkpoint 原样保留，不自动读取、迁移、合并或清空；不以旧文件回读掩盖新库初始化失败。
+
+## 当前验收边界
+
+内部 JSONL 的创建、追加和恢复路径必须在真实生产装配的新数据根中核对，静态零引用或局部 Store 测试不能替代全应用验收。目前没有据此发布完整备份恢复、代表性性能矩阵、人工 GUI≤1秒或存储收益保证；最终源码门禁、新根能力、故障恢复、真实 Provider/手机、精确 main CI 与发布分别记录。
+
+本页是产品说明纠正，尚待源版本复审，不是存储 schema 或发布凭证。正式权威仍为 Echo 源仓的中文持久化说明、ADR 与实现；页面纠正不会重新签署旧来源版本或 Framework 文档同步资格。
 
 
 ---
@@ -40688,6 +41631,10 @@ Source: https://echo-agent.dev/en/docs/im-channels
 
 echo-agent connects Agents to QQ Bot, Feishu and other IM platforms through a pluggable architecture. A native personal Weixin adapter is present in the current source candidate; compilation, native integration and live platform acceptance remain pending, with limitations below.
 
+The channel service owns the complete output stream for admitted messages. QQ and Feishu resume reading after the original inner handler finishes setup, while that service continues sending output and waiting for human replies. `handle_stream_with_admission` forwards the original setup result without adding input or task state. A transport disconnect does not drop an admitted stream.
+
+`OutboundSendObserver` separates queue admission, network admission, and the original send result. A proven failure before HTTP is `NotSent`; an attempted request without a confirmed result is `Unknown`. Applications own recovery policy. The original QQ/Feishu sender observes receipts even after its caller leaves. Stop closes admission, settles unsent requests, and joins active HTTP without aborting it. Only unsent results produced by the service-close branch count as normal shutdown; storage and token failures remain errors.
+
 ## Architecture Overview
 
 ```
@@ -41484,130 +42431,11 @@ underlying command implicitly.
 
 Source: https://echo-agent.dev/en/docs/database-tools
 
-# Database Tools
+# 数据库工具（正式说明入口）
 
-**Feature**: `database` | **Supported Databases**: SQLite, MySQL, PostgreSQL
-
-All database tools enforce read-only mode to prevent data modification.
-
-## SqlQueryTool — SQL Query
-
-**Risk Level**: DatabaseRead (Level 2) | **Permission**: Read
-
-### Security Mechanisms
-
-- **SQL keyword filtering**: Rejects `INSERT`, `UPDATE`, `DELETE`, `DROP`, `ALTER`, `CREATE`, `TRUNCATE` and other write operation keywords
-- **PostgreSQL**: Automatically executes `SET TRANSACTION READ ONLY`
-- **MySQL**: Automatically executes `SET TRANSACTION READ ONLY`
-- **Table name validation**: Regex-based validation to prevent SQL injection
-
-### Parameters
-
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `connection` | string | ✅ | Database connection string |
-| `query` | string | ✅ | SQL query (SELECT only) |
-| `limit` | integer | ❌ | Max rows to return (default 100) |
-
-### Connection String Formats
-
-```
-sqlite:///path/to/database.db
-mysql://user:password@host:port/database
-postgresql://user:password@host:port/database
-```
-
-### Output Format
-
-```json
-{
-  "columns": ["id", "name", "email"],
-  "rows": [
-    {"id": 1, "name": "Alice", "email": "alice@example.com"},
-    {"id": 2, "name": "Bob", "email": "bob@example.com"}
-  ],
-  "total_rows": 2
-}
-```
-
----
-
-## ListTablesTool — List Database Tables
-
-**Permission**: Read
-
-### Parameters
-
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `connection` | string | ✅ | Database connection string |
-
-### Output Format
-
-```json
-{
-  "columns": ["table_name"],
-  "rows": [
-    {"table_name": "users"},
-    {"table_name": "orders"},
-    {"table_name": "products"}
-  ],
-  "total_rows": 3
-}
-```
-
----
-
-## DescribeTableTool — View Table Structure
-
-**Permission**: Read
-
-### Parameters
-
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `connection_url` | string | ✅ | Database connection string |
-| `table_name` | string | ✅ | Table name |
-
-### Output Format
-
-The output preserves each backend's schema query column names and returns rows
-as arrays in that column order. For SQLite, `PRAGMA table_info` on
-`records(id INTEGER PRIMARY KEY, label TEXT NOT NULL, quantity INTEGER DEFAULT 7, note TEXT)` returns:
-
-```json
-{
-  "columns": ["cid", "name", "type", "notnull", "dflt_value", "pk"],
-  "rows": [
-    [0, "id", "INTEGER", 0, null, 1],
-    [1, "label", "TEXT", 1, null, 0],
-    [2, "quantity", "INTEGER", 0, "7", 0],
-    [3, "note", "TEXT", 0, null, 0]
-  ],
-  "total_rows": 4
-}
-```
-
-Database Tools use each cell's runtime SQLx type and nullability, including
-SQLite expressions and PRAGMA results whose column declarations may be unknown.
-SQL NULL becomes JSON `null`; integers, finite numbers and UTF-8 strings retain
-their values. BLOBs use `{"type":"binary","encoding":"base64","data":"..."}`.
-A failed cell decode or non-finite number is an explicit error, never a
-replacement `null`. The existing framework converter is shared by schema
-inspection and SQL query results; SDK clients delegate to it.
-
----
-
-## Usage Example
-
-### Typical Data Analysis Flow
-
-```
-1. list_tables → discover available tables
-2. describe_table("users") → understand table schema
-3. sql_query("SELECT * FROM users WHERE age > 30 LIMIT 10") → explore data
-4. sql_query("SELECT region, COUNT(*) as cnt, AVG(revenue) as avg_rev FROM orders GROUP BY region") → aggregate analysis
-```
+当前数据库工具合同统一维护在[中文正式说明](https://echo-agent.dev/docs/database-tools)。
+该说明包含 SQLite 的 rusqlite 适配、MySQL/PostgreSQL 具体 SQLx 驱动、连接参数、
+只读事务、分页结构及真实驱动验证边界。本页保留原文档地址，避免维护已过时的重复合同。
 
 
 ---
@@ -45658,6 +46486,34 @@ must provide durable indexing rather than an in-memory approximation.
 
 Scope operations require runtime IDs to be globally unique. This matches UUID
 and stable-hash invocation IDs and avoids ambiguous cross-scope ownership.
+
+## 2026-11-10 补充：同一 authority 内的暖态目录与恢复准入
+
+`FileRuntimeStateAuthority` 在同一个规范化 root 的共享 lease 下持有一份可重建内存目录，
+只保存 runtime → scope 定位与每个 scope 的 revision/epoch/lifecycle 聚合，不保存正文、
+不序列化，也不从 `_scope_index` 初始化。进程重启后冷恢复仍核对真实 owner。
+
+锁序为 recovery 准入 → scope 分片 → runtime 分片 → 目录元数据短临界区：
+
+- 暖态操作取得共享 recovery 准入，scope 与目标 owner 仍来自真实文件；不同 scope 可并发。
+- 初始化/失效后的 managed 操作先独占 recovery 准入，再扫描并校验所有 owner。扫描期间不持
+  目录锁，所有正式 writer/remove 通过同一准入，因此不能发布与并发变更相冲突的目录。
+- 完整扫描成功且原绝对 deadline 尚有效才发布目录。首个冷操作保留独占准入至操作结束，
+  直接复用本次扫描已校验的目标与解析结果；非目标解析正文在逐项校验后立即释放，
+  不叠加全库 messages 的驻留，目标正文在操作结束后丢弃。
+- 后续正常 load/CAS/ACK 不扫描无关 scope；scope authority 准入读取只核对该 scope 的
+  generation，仍拒绝其损坏 payload，不把缓存命中当作验证成功。
+- owner-first crash cut 仍从真实记录恢复较新的 scope revision 和退休 manifest 逐项状态。
+  任何写入/删除结果不明确都会使目录失效；回调撤回不取消原 blocking owner 的更新/失效。
+- 只有 raw Unmanaged owner 而无 scope record 时，继续返回原 `Some(revision=0)` 观察，
+  保持 File/SQLite 一致；暖态从真实本 scope owner 派生，冷态复用刚完成的权威扫描。
+- generation 文件缺失不会删除已有稳定 scope authority，也不会许可旧 Managed CAS 复活它；
+  该定位被失效，下一次恢复从实际文件重建。
+- prepare 与 ACK 的成功回执不等待 `_scope_index`。枚举/其它原恢复入口按需物化该投影；
+  索引缺失、坏内容或不可写不改变已提交的权威事实。
+
+冷扫描可能等待在途 writer 结束，等待与扫描计入原调用预算；取得准入及分片锁后再次检查
+原 deadline，不给迟到操作续期。正常暖态确认不在提交后等待无关会话的目录扫描。
 
 ## Verification
 
@@ -50850,6 +51706,63 @@ recovery, pre-compaction blocking, terminal classes, consumer disconnect, and
 observation-before-terminal ordering. Issue #106 closes when these framework
 paths, evidence, documentation, examples, and framework merge gates are
 complete on framework `main`.
+
+## Amendment 2026-11-10: settle cost, not the contract
+
+本节只补记 ACK 结算路径的成本与投影降级，不改变上文已 Accepted 的合同：
+operation identity、payload digest、conversation epoch、scope revision、cursor、
+retirement fence、proof 与 receipt 形状均保持原样。该行为在本分支源码实现；定向、根库、合并门禁、A/B 性能矩阵与 App 验收按各自实际回执分别记录。
+
+### 背景：一次真实超时
+
+一次真实故障暴露了超时预算被非权威工作耗尽：transcript apply 本身耗时约
+1.9 秒；ACK 成功之后，实现又对同一 scope 做了一次全量 owner scan，并同步
+重写 `_scope_index`，最终把共享的 10 秒结算预算用尽。协调器因此按超时给出
+`Deferred`，但 runtime owner 与 transcript 在磁盘上已经提交——产品显示未
+确认，事实却已落盘。需要修正的是 ACK 的成本，而不是合同本身。
+
+### 决策
+
+1. **同操作解析结果复用。** CAS 和 ACK 的请求解析放入原 keyed blocking 执行器，
+   目标 owner 读取/校验返回其已解析 payload，transition、proof 与 writer 使用同一个
+   不可变结果。带 ACK proof 的 owner 不重复恢复 payload；冷恢复的原目标同样复用。
+   operation/digest、epoch/revision、cursor、原生正文、技能、阻塞原因和 cwd 的校验均保留，
+   不能跨 revision 复用旧结果。scope admission 仍校验本 scope 的实际 generation。
+2. **提交后不再同步物化 `_scope_index`。** prepare CAS 与 ACK 都只等待必要的 runtime
+   owner 和 scope owner 耐久提交；可重建索引由原枚举/恢复入口按需补全。索引缺失、损坏
+   或慢写不进入这两个正常回执路径。目录恢复准入与短临界区见 ADR 0006。
+3. **ACK 超时后用原请求再核对一次。** effect deadline（总预算减去 2 秒的
+   `PERSISTENCE_FAILURE_RECORD_RESERVE`）到期时，仅当总 deadline 仍有剩余预算，
+   协调器才在剩余预算内至多再用同一 `RuntimeTranscriptAckRequest`（同一
+   operation）调用一次 `acknowledge_transcript_projection_with_context`；重放
+   预算不超过剩余预算的一半，保证失败分类仍有时间。取得 `Applied`/
+   `AlreadyCurrent` 才按正常成功收敛，只按该 receipt 推进一次 revision，不重复
+   apply、不重放工具；其它结果或预算耗尽仍走原失败分类与
+   `Deferred`/`OutcomeUnknown`。这是对同一 operation 提交结果的核对，不是业务
+   重试：不重新 dispatch transcript batch，也不因为“可能已落盘”把未知改判成功。
+
+不新增公开 API，不改 wire 字段，不改 checkpoint 格式。这些成本优化落在
+File 后端与通用 coordinator；SQLite 路径的既有事务语义与 receipt 不变。
+
+### 被拒绝的替代方案
+
+- **提高默认 timeout。** 只是把相同的重复扫描与解析推迟到更长的预算里，产品
+  等待更久，apply 的真实成本仍然无界。
+- **在 GUI 侧另建保存队列。** 等于在应用层重建框架已拥有的 retry 与终态权威，
+  会出现两套确认语义和重复写入。
+- **用 `_scope_index` 判定保存成功。** 索引是投影，损坏、缺失或只读都不代表
+  权威提交结果；据此判定会撤销已提交事实或伪造未提交。
+
+### 影响
+
+ACK 返回的仍是真实 receipt（`Applied`/`AlreadyCurrent`/`RevisionConflict`/
+`GenerationRetired`/`ScopeFenced`），状态取自 owner/scope 权威而非投影。
+`_scope_index` 降级为纯投影，其可写性不再进入保存确认。超时后的一次同请求
+核对只查询同一 operation 的提交结果，不等于自动重试业务：不重新 dispatch
+transcript batch、不重放工具、不重复 apply、不产生第二个 revision。
+
+`examples/` 本次不适用：改动不新增或修改公开 API，既有示例（含
+`echo-agent-learning/examples`）无需同步，其编译链路保持原样。
 
 
 ---
@@ -57335,7 +58248,7 @@ Source: https://echo-agent.dev/en/docs/adr-0106-file-system-read-session
 
 远程文件提供者若为每次 stat/read/list 重新建立子通道，通用加载算法会放大连接开销。永久连接池会扩大退出、重连和写入语义；由产品按文件提供者类型向下转换则破坏已有抽象。
 
-采用 `FileSystem::begin_read_session`，默认返回 `None`；支持批次复用的提供者返回 `FileSystemReadSession`，暴露当前目标内的 `files()`，并通过可失败的 `finish` 结算。它表达有界只读传输借用，不承诺事务快照、不缓存跨调用内容、不含任何 SSH 或 Eclip 产品字段。
+采用 `FileSystem::begin_read_session`，默认返回 `None`；支持批次复用的提供者返回 `FileSystemReadSession`，暴露当前目标内的 `files()`，并通过可失败的 `finish` 结算。它表达有界只读传输借用，不承诺事务快照、不缓存跨调用内容、不含任何 SSH 或 Echo 产品字段。
 
 ## 契约与取舍
 
@@ -57345,7 +58258,7 @@ Source: https://echo-agent.dev/en/docs/adr-0106-file-system-read-session
 
 ## 影响与验收
 
-新增默认只读会话和有序 `first_existing_path` trait 方法及一个对象安全的会话 trait，没有依赖变更。编译文档展示使用方式；Eclip 消费者验证一次准备复用、多消息刷新、失败时关闭和真实本地 SFTP 协议。SDK Protocol 和 Host 合同未变化；没有删除现有公共能力。
+新增默认只读会话和有序 `first_existing_path` trait 方法及一个对象安全的会话 trait，没有依赖变更。编译文档展示使用方式；Echo 消费者验证一次准备复用、多消息刷新、失败时关闭和真实本地 SFTP 协议。SDK Protocol 和 Host 合同未变化；没有删除现有公共能力。
 
 
 ---
@@ -57358,7 +58271,7 @@ Source: https://echo-agent.dev/en/docs/adr-0106-provider-http-client-injection
 
 ## 背景
 
-应用经 LlmConfig 工厂创建客户端，但既有工厂无法传入宿主已经配置的 reqwest::Client。部分兼容网关拒绝没有 User-Agent 的请求。产品身份属于宿主，框架不能写入 Eclip 或其它具体产品品牌。Chat 与 Responses 已有 with_client 构造入口；Anthropic 缺少工厂内部注入接缝。
+应用经 LlmConfig 工厂创建客户端，但既有工厂无法传入宿主已经配置的 reqwest::Client。部分兼容网关拒绝没有 User-Agent 的请求。产品身份属于宿主，框架不能写入 Echo 或其它具体产品品牌。Chat 与 Responses 已有 with_client 构造入口；Anthropic 缺少工厂内部注入接缝。
 
 ## 参考与候选
 
@@ -57501,7 +58414,7 @@ exact marker 的查询、替换与删除通过同一中立 parser 支持 v1/v2�
 
 公开结构体字面构造需改用 `ContextProjection::replacing` 或 `versioned`；默认 placement 保留边界替换含义。示例 `context_projection_cache` 随 examples 构建。SDK 的精确 pin 独立，不自动更新；工具配对、原厂 ID、签名、权限、发布和 usage 口径均沿原权威。
 
-消费者盘点确认 SDK Host 的 `ExtensionAgentComponentProxy` 仍按其独立精确 revision `340993201cc937fc8e4783b66be399ef9f14e3d5` 构造旧二字段投影。本次不修改该 pin 或已接受的扩展 wire；将来升级 framework pin 时须同步适配构造入口，并单独决定是否向跨语言合同开放版本语义。本地框架与 Eclip 验证不构成该 SDK 新 revision 资格。官网当前没有依赖这份构造 API 的缓存说明，不新增命中率量化宣传。
+消费者盘点确认 SDK Host 的 `ExtensionAgentComponentProxy` 仍按其独立精确 revision `340993201cc937fc8e4783b66be399ef9f14e3d5` 构造旧二字段投影。本次不修改该 pin 或已接受的扩展 wire；将来升级 framework pin 时须同步适配构造入口，并单独决定是否向跨语言合同开放版本语义。本地框架与 Echo 验证不构成该 SDK 新 revision 资格。官网当前没有依赖这份构造 API 的缓存说明，不新增命中率量化宣传。
 
 固定规则仍可能使前缀冷启动。内部合同及真实 adapter 输出稳定只能证明没有内部前置重写；真实命中收益仍需相同 vendor/endpoint/protocol/model 下的连续增长 workload 对照，不能承诺固定 95%。
 
@@ -57599,6 +58512,571 @@ Source: https://echo-agent.dev/en/docs/adr-0110-exa-search-provider
 不发请求。中文正式说明、README 和示例 env 同步；旧 ADR0090 已用于 A2A/LSP 退役，
 本次使用0110，不改退役合同、不新建英文镜像。官网在干净框架提交后使用原同步机制处理，
 SDK Host 显式 DuckDuckGo 与独立 pin 保持原状。无具名授权不调用真实 Exa 服务。
+
+
+---
+
+Source: https://echo-agent.dev/en/docs/adr-0111-shared-sqlite-persistence-foundation
+
+# ADR 0111：共享 SQLite 持久化基础（内容去重与同库事务）
+
+- 状态：部分实施（当前新格式基础已接入；联合保存、应用接入与最终验收未完成）
+- 日期：2026-11-12
+- 设计来源：`docs/supreme/specs/2026-11-12T1749-SQLite会话存储与输出去重/design.md`
+
+## 背景
+
+当前 Echo 的会话与恢复链路用文件后端承载：`FileConversationStore` 维护 manifest 与按
+generation 追加的 JSONL，`FileRuntimeStateStore` 维护 epoch/revision CAS、pending intent 与
+ACK，TaskRuntime 绑定 `FileEventJournal`。框架内另有 `SqliteConversationStore` 与
+`SqliteRuntimeStateStore`，但两者各自持有独立连接，且：
+
+1. 一条 assistant 消息把 `assistant_blocks` 与 `approved_assistant_blocks` 两个完整数组
+   写进同一个 `messages_json` 字符串。实测样本中这两份数组合计约占内部 payload 的 92%，
+   且 32 条消息里两份数组逐值相等。
+2. checkpoint 以整串 JSON 保存，恢复时先拼字符串再解析；`get_messages` 无 LIMIT，首屏
+   读取会拉全量历史。
+3. 相同数据库路径不等于一次原子提交：两个独立连接无法构成联合事务。
+
+目标是把这些事实收敛到同一数据库内的不可变内容与有序引用，并让同一个 owner 的事务覆盖
+窗口、transcript、回执与投影位置。
+
+## 候选方案
+
+| 方案 | 取舍 |
+| --- | --- |
+| 继续优化文件后端（加索引、减小 checkpoint） | 仍需自行维护发布顺序、manifest、修复旁路；query 成本仍与历史总量相关 |
+| 仅把 checkpoint JSON 原样搬进一列 | 查询变快，但双数组与重复解析原样保留，未触及真正的放大点 |
+| 引入独立数据库服务 | 与本地个人应用定位冲突，运维成本不可接受 |
+| **SQLite + 不可变内容引用 + 同库事务**（采纳） | 消除同一消息的双份正文与嵌套 JSON；事务边界明确；无需外部服务 |
+
+参考实现：SQLite 官方 WAL/事务/Backup 文档（单写者、短事务、快照备份），以及 Codex 在本机
+同时使用 JSONL rollout 与 SQLite metadata 的分工方式——保留职责区分，不据此保留两套写权威。
+
+## 决策
+
+在 `echo_state::sqlite` 落地新的共享基础层：
+
+1. **单一 owner**：`SqliteDatabase` 每个规范化数据库根一个连接与写 owner，置于
+   `Arc<Mutex<Connection>>`，全部操作在 blocking任务 上执行，不跨 IPC/网络/模型调用持有事务。
+   打开时强制 `journal_mode=WAL`、`synchronous=FULL`、`foreign_keys=ON`。
+2. **deadline 语义**：调用方的绝对 deadline 只约束「准入前」的锁等待与本次操作
+   （`busy_timeout` 取剩余预算，上限 5000ms）；提交成功后不因 deadline 过期把已提交结果
+   改写成超时。未知结果必须靠原 operation/batch 回查结算。
+3. **格式身份绑定**：`database_metadata` 记录 `database_id`、scope kind、格式版本、
+   product-data generation 与 workspace id。根不匹配、kind 不符或 generation 过期一律拒绝，
+   不静默移动或混用数据。
+4. **显式拒绝旧格式**：新格式的 `message` 表用 `content_id` 等引用列，与旧
+   `SqliteConversationStore` 的同名列不兼容。若发现旧表而无 `database_metadata`，启动明确
+   失败并保留原件；本 Goal 不提供旧格式迁移或采用，不使用 `CREATE TABLE IF NOT EXISTS` 让旧列形状蒙混通过。
+5. **内容去重**：`content_blob` 以 `(codec, sha256, byte_length)` 作为去重候选，写入前比对
+   完整字节；摘要相同但字节不同视为碰撞并报错，绝不覆盖或混用同一行。
+6. **输出去重**：每条不同的 assistant block 存一份 `output_delta`；raw 与 approved 是
+   `message_block_ref` 的两组有序引用，指向同一批 delta。`None`／`Some([])`／`Some([..])`
+   由 `raw_blocks_present`／`approved_blocks_present` 区分，并用触发器拒绝向 absent 视图插入引用。
+7. **逻辑值校验**：`message_version` 存规范化摘要；读取时重建 `Message` 并按相同规范化规则
+   比对，不一致直接报错。当前新格式中 `MessageContent::Empty` 编码为 `null`，`Text("")`
+   编码为空字符串，数组保持数组语义；SQLite 的带标签内容 codec 同样保留这些区别。
+8. **保留原后端**：File/InMemory 实现继续服务合理复用方，不因本决策删除公开后端。
+
+## 影响
+
+- 框架新增公开模块 `echo_state::sqlite`（受 `sqlite` feature 约束），暴露 `SqliteDatabase`、
+  `ensure_schema` 与内容/消息版本 API；未改动既有 store 的公开签名。
+- 应用侧默认 store 尚未切换，`echo-agent-cli` 仍走文件后端；旧文件与 `.eko` 数据不被读取、
+  迁移或删除。
+- GUI/任务投影表（`history_entry`、`conversation_visibility`、`task_run_projection`）刻意
+  不放进框架，属于产品策略，由应用 crate 声明。
+
+## 2026-11-12 依赖阻断的原始切点
+
+`libsqlite3-sys` 0.6.0–0.38.2 捆绑的 SQLite < 3.54.0 受影响，修复版为 `>= 0.39.0`
+（rusqlite 0.41+）。但本 workspace 的 `database` 工具使用 `sqlx::AnyPool`，而：
+
+- `sqlx 0.9.0` 的最新 `features2.any` 实际会拉起 `sqlx-sqlite`（隔离探针三次复现）；
+- `sqlx-sqlite 0.9.0` 要求 `libsqlite3-sys >=0.30.1, <0.38.0`；
+- `libsqlite3-sys` 带 `links = "sqlite3"`，同一依赖图只允许一个版本。
+
+结论：只要 `database` 工具保留 sqlx `any`，rusqlite 就无法升到修复版；去掉 `any` 后解析立即
+通过。本轮不引入 ignore、不弱化 fresh/yanked 检查，也不假装依赖验收已通过。解除方向（按
+取舍排序）：去掉 sqlx `any` 并改为具体驱动（SQLite 分支改用 rusqlite）／等待上游把
+`sqlx-sqlite` 上限提到 `0.39+`／评估是否放弃该工具的 SQLite 能力。该决策属框架公开能力
+变更，需单独裁决。
+
+## 2026-11-12 未完成的原始切点
+
+- 既有 `SqliteConversationStore`／`SqliteRuntimeStateStore` 尚未改为从 `SqliteDatabase`
+  共享连接与事务。
+- `EventJournal` 的 SQLite 后端、checkpoint 类型化 hydrate、历史分页、应用接入与旧数据采用
+  均未实施。
+- 性能对照与 GUI 人工验收未开始。
+
+
+## 2026-11-13 当前新格式实施
+
+本节更新当前状态，上面的依赖失败和“未实施”保留各自历史切点。用户已明确取消既有用户数据迁移和后向兼容；不保留旧 JSON 字符拼写、字节配方或旧版本操作摘要的兼容层。File/InMemory/SQLite 仍是合理复用方可选的功能后端。
+
+驱动使用 rusqlite 0.42/libsqlite3-sys 0.40，SQLx 只使用 MySQL/PostgreSQL 具体驱动。Framework 本次精确锁已获批准并完成原正式控制；CLI 新来源及其锁仍需独立完成最终风险门禁，不能继承 Framework 授权。
+
+当前 SQLite 格式版本为 6，Framework 工作区 28 表、用户域 8 张共享表，内部表统一 `echo_agent_` 前缀。应用另有 6 张表，承接可见性头部、内部投递回执/消息归属、全局 Handoff 回执及 GUI/任务投影，合计 34 张工作区表。旧采用回执表已取消。格式和 scope 身份在开启 WAL 或修改头部前验证；已有不支持文件明确拒绝并保留字节。规范路径共享 live owner，显式 `from_database` 复用同一数据库上下文。排队、锁等待和运行中 SQL 继续受原绝对 deadline 约束；开始后的真实提交结果不会被改写为超时。
+
+canonical 与 pending 使用同一逻辑引用 codec。native 元数据中与规范化 Message 相同的子树以 JSON Pointer 引用原投影或原生字段；额外字段保存为不可变 JSON 内容引用。对象键顺序、空白和等价转义不再决定操作身份；有效 JSON 按既有递归键排序规范化，整数不经过浮点。opaque 字符串、signature 及无效 JSON 文本仍按原值保留。raw/approved 的 presence 和顺序分别保存，两视图可引用同一 delta；它们的来源和接纳含义没有合并。该 codec 不再保存 JSON token 范围、转义游程或原始排版配方。
+
+`AgentCheckpoint` 直接持有版本 4 的类型化 payload：消息、cursor、pending 共用既有 validator。SQLite checkpoint 保存当前窗口的有序 message_version 引用和小型头部，加载后直接组装类型化 payload；正常路径不再制造或解析 `messages_json`。File 后端序列化同一类型。CAS 摘要绑定规范化逻辑值，pending 重建后仍必须通过当前批次和操作身份校验。
+
+历史接口在原 ConversationStore 提供独立的有界页、正文分片和快照验证能力；不支持的后端明确返回 Unsupported，不先全量加载再切片。SQLite 使用 `(conversation_id, canonical_ordinal)` 唯一索引，首屏和深页各自准备带冻结上界的 SQL，只探测多一行而不物化该行。快照绑定数据库、会话 epoch、transcript generation 和冻结读取点；追加不进入旧快照，替换轮换 history_generation，使旧游标失效。IPC 再绑定 workspace generation。跨页不持有长事务。正文以不可变内容引用按 UTF-8 边界读取，不能把未加载正文当作空值。
+
+有序 native 块页复用同一快照和视图引用，按 `(version_id, view_kind, position)` 排他 seek，限制条数与序列化字节；位置与模型序号分别以精确字符串返回。delta、reasoning 与大来源字段保留物理引用，execution status、provider response 和 provider source 明确区分 Absent、Loaded 与 Deferred。小型已读取 JSON 同样核对内容摘要。来源摘要只观察有限有序前缀，不能当作整段来源或 publication 批准。
+
+格式 3 增加每个原输出块的 `canonical_publication_digest`，使用版本化的完整原 `AssistantMessageBlock` canonical JSON 摘要，保持原 `record_digest` 含义。该摘要用于核对原块，完整消息重建时验证；它本身不授予呈现资格。格式 2 原件被明确拒绝，不实现升级、迁移或旧字段兼容。通用块页不代表应用原 publication/source witness 桥已经接通；虚拟整数组导出的全量 hydrate、provenance 与工具来源摘要仍在当前 Goal 的未完成范围内。
+
+这些是当前部分实施。原协调器的同库联合保存和 Echo 默认 Conversation/Runtime SQLite 已接入；native publication 的有界展示桥接、journal 审查修复、TaskRuntime/ChatEventLog 默认装配以及新数据根完整功能和最终性能验收仍未闭合。单项测试、已定义接口或仅源级审查均不代表完整 Goal、真实 App/GUI/Provider 或 main CI 资格。
+
+
+## 2026-11-13 同库协调器与消费者接缝
+
+原协调器已接入同 owner 的联合保存路径。ConversationStore 的可选 transaction participant 仅用于识别实际 SQLite adapter，随后用 SqliteDatabase::same_owner 核对相同 live owner；路径或数据库字符串相等不授予该能力。不支持的 File/Memory/其它组合返回 None，继续原 prepare/apply/ACK。能力探测借用请求，不为未支持后端复制完整 checkpoint。
+
+SQLite 把原 CAS、transcript apply 和 ACK 单元借给同一 Transaction；语义拒绝回滚 savepoint，ACK/SQL 错误使外层整体回滚。最终 ACK proof 在原 JSON 列内附带完整原始 CAS 请求的规范化摘要。相同请求才能按原回执返回 AlreadyCurrent，不能把 Absent/Unmanaged、不同旧摘要或不同 pending 元数据折叠成同一请求。普通 ACK 保留原 op/digest、前驱版本与 checkpoint 核对，不把这项联合请求附加字段当成普通 ACK 输入。没有增加另一份回执表或执行状态机。
+
+实际验证先取得基础2项失败，再转绿；扩展边界13项通过。真实 AgentRunSnapshot 协调器在延迟外键见证下完成保存，原 prepare-only 负控在 COMMIT 被拒绝。该切点 Root 完整 lib1068通过、2原有ignored；State484通过；相关Clippy/safety自然0。独立复核的空Text+toolcalls丢变体、联合请求身份两项先后阻断均已修复并复审 scoped pass。后继两条真实子进程 SIGKILL/重开场景分别覆盖提交前回滚和生产联合提交后丢失回执的幂等重试，另有1条子进程入口守卫；这不是硬件断电证据。取消和最终完整资格仍须分别补证，以上不是 App/GUI/Provider/main CI 资格。
+
+面向应用消费者新增 feature-gated `echo_agent::sqlite` 统一入口，重导出共同 owner/content API 和同一 rusqlite 驱动类型；workspace_id getter 提供已绑定身份。App-core 已声明启用 sqlite，6张应用策略/投影表及索引由应用 `state/sqlite.rs` 创建，Framework26/User8不变。应用全局及工作区的默认 Conversation/Runtime 使用同一 live owner；创建失败向上传播，不回退 File。host generation 绑定工作区创建身份，项目执行目录 relink 不更换数据库代次。该切点 schema/身份3项、factory2项、运行恢复5项、workspace runtime17项通过；Task/Chat 的生产默认接线仍等待其 journal 接口和所属实现。
+
+TaskRuntime目录已交用户指定会话独占。Main提供数据库创建/装配与App schema，TaskRuntime消费注入的 owner；journal仍需要同 projection savepoint 的薄派生写回调以同时写checkpoint、任务头和历史条目，不能嵌套另开事务。此缺口和原journal审查修复保持未完成；不据通用接口或局部测试签整个存储Outcome。
+
+## 2026-11-13 数据库关闭与删除
+
+所有磁盘 `SqliteDatabase` 在创建连接前取得稳定 sidecar 的共享 lifetime lease。成功构造后，owner 保留该 lease，字段声明顺序保证 SQLite 连接先关闭、lease 后释放；初始化失败时 lease 仍由调用方保留到连接退出。多个进程可正常共享数据库，写入并发仍由 SQLite 自身管理。
+
+`remove_closed_workspace` 除进程内 owner 归零外，还必须取得同一 sidecar 的独占 lease，覆盖数据库身份与 generation 校验、WAL checkpoint、物理文件核对及 unlink。sidecar 始终保留，防止旧持有者与新打开者锁住不同文件。该协议只协调使用共同 owner 的进程；直接打开 SQLite 的外部程序不参与本协议。
+
+这一选择复用现有 fs2 依赖。SQLite 官方明确指出，在其它连接仍使用数据库时 unlink/重命名可能令同名数据库共享错误的 WAL；仅 checkpoint 成功不能证明连接已关闭。fs2 的共享/独占锁提供所需生命周期协调：[SQLite 文件移除说明](https://www.sqlite.org/howtocorrupt.html#_unlinking_or_renaming_a_database_file_while_in_use)、[fs2 FileExt](https://docs.rs/fs2/latest/fs2/trait.FileExt.html)。
+
+真实失败为外部空闲子进程持有时删除返回 `Ok(true)`、独占删除锁期间新连接仍可创建数据库，合计2失败/2通过。补齐 lease 后 owner 回归12项通过，State 完整 lib488项、Core 文件操作22项通过，独立审查 scoped pass。后继 App-core 的4项回归通过，包括完整 `delete_workspace_owned` 同根重建：旧会话清除、新库身份不同、用户 README 与规则文件保留。Core/State 及 App-core 的 all-target Clippy、生产 lib 严格安全检查均自然0，只读格式检查通过。App 测试首轮模块路径编译失败另行保留，没有计作行为失败或成功。未操作任何现有用户数据或 GUI。
+
+
+## 2026-11-14 产品可见性与 Handoff 回执
+
+原 ConversationArchiveStore 的 JSON authority 已替换为 SQLite adapter。归档与 transfer 小型头部、内部投递回执及其消息集合分别保存；空集合有独立 settled 行，同一消息可属于多个投递。页内分类读取当前 epoch/pending 标记和至多50个消息的成员索引，不扫描所有回执，也不在页读取中结算全量 transcript。内容引用读取核对 codec、长度与 SHA；SQL 读使用短 Deferred 快照，写使用原 owner 的单事务。
+
+原 scoped runtime 从实际 SqliteConversationStore 取得同一数据库 owner，并携带原 I/O receipt。全局 Handoff catalog 继续保存 Prepared/TargetImported/SourceRetired 及原 completion/follow-up 语义，source/destination 数据库身份随回执保存和恢复核对，不外键依赖已退休的源会话。没有新增执行状态机或跨数据库原子提交保证。
+
+SqliteDatabase::retaining(R) 仅给临时操作句柄附加资源，不写入共享 inner/Weak registry；same_owner 保持原 Arc 身份。异步派发的阻塞闭包持有原资源到实际提交或回滚结束。两条 caller-abort 用例在实际 commit/rollback hook 验证资源仍存活，随后才释放，当前自然2P/0F、无 warning，独立资源/准入边界 scoped pass。
+
+当前直接证据为：新格式打开先取得JSON解析失败；改造后归档8项、schema3项及Handoff应用调用链9项自然通过。Side/投递可见性、SQL主体独立审查、最终完整门禁仍在推进。最初测试String/&str编译失败及资源hook编译失败/warning原件保留；这些局部结果不签真实GUI/Provider、SDK或main CI。
+
+
+## 2026-11-14 原 ToolCall 来源的有界读取
+
+原 typed Message 的 ToolCall 数组继续保存完整原参数，新增同版本的小 header 索引与独立 count；None、显式空、重复调用身份及原始位置保持。来源页按(version_id,position) seek，受条数与序列化字节预算限制，读取 call id/type/function name 和 provider source 的存在/已读/未读引用，不读取 arguments。原数组、count、headers 沿原 store_message 同事务保存，完整恢复校验数组 count；该索引没有新的执行 owner 或审批状态。普通非native StoredMessage 保留原JSON/引用路径，不将未解析字段当typed原Message的空调用集合。
+
+必要表列进入新格式4（Framework27+应用6=33工作区表/User8）。旧格式2/3明确拒绝且保留原件，无迁移兼容。来源只提供原坐标；tool-only、publication、Settled及最终回答许可仍留应用原规则。大执行/请求对象的小坐标、bounded provenance和完整native桥仍未完成。
+
+局部验证已取得真实能力失败2项及缺失header错误接受1项，修复后直接3项通过；首次全集498P/1F是旧版本3断言，原件保留，精确更新为4后全集499P/0F。Core501项、Core/State全目标Clippy和生产安全检查、Root消费编译及局部格式检查自然0；独立scoped review通过。这些结果不代表App/GUI、Provider、最终性能或main CI资格。
+
+
+## 2026-11-14 大对象下的小坐标
+
+execution status、provider response与provider source保留完整原值引用，并分别在原事务中准备独立的小坐标JSON引用。历史页/part/来源hint/tool-call页不会为了取原execution/request/protocol/phase/status解析整个reason/model/item数据；sequence以精确字符串保存，身份过大保持Deferred和完整坐标引用。完整body与坐标presence通过同表CHECK成对保持；原对象与坐标用途、codec、scope和SHA分别校验，没有重建占位ExecutionStatus或给予呈现批准。必要列进入新格式5，工作区仍33表/User8，无迁移。
+
+真实两项缺失失败在接线后转绿，扩展3项回归覆盖长身份、None/空请求、分片、原body损坏后小坐标读取、成对presence回滚与小坐标SHA损坏。独立审查两处类型复杂度Minor经private Row alias关闭，SQL和展开代码不变，原Clippy失败保留。最终State502/Core501、相关Clippy/safety、Root与App-core消费编译及局部fmt自然0；资格仍限当前小坐标切片，不代表完整native/App/GUI、Provider、当前性能或main CI。
+
+
+## 2026-11-14 通用metadata差异与物理正文
+
+原envelope与canonical projection/native的引用继续保留。未知对象/数组递归为结构和叶值引用，opaque字符串为原UTF8内容；同一原事务另准备通用metadata_node差异索引，根明确区分已准备空差异和未准备。路径遵循JSON Pointer，固定node_key由路径SHA256导出且完整路径唯一；点查至多100项、父节点seek至多50项并限制字节。Core不识别应用import/local或批准字段，原import摘要、null/空容器/顺序/精确整数与完整恢复逐值保持。
+
+缺失路径核对最近已读父节点：数组范围内缺口、未读逻辑引用及小对象count不闭合都报错。小对象最多检查51个索引项，大对象无法在预算内证明缺失时要求父分页，不能把损坏当无import。metadata标量和原native正文均走有归属的物理blob分片；raw/approved view只供part页，旧虚拟整Message重建后切片分支已删除。完整模型恢复与显式full读取仍保留，不兼容旧wire/数据格式。新格式6，Framework28+应用6=34W/User8。
+
+当前定向已取得真实2F能力缺失和1F索引缺口误报，修复后3P；实际首/深子节点SQL命中UNIQUE索引。样本重复大文本仅存一份，无大聚合副本；完整metadata恢复一致，损坏大body后小源字段仍可读，完整恢复报错。独立scoped review为0C/0I/0M，Clippy与App-core消费编译自然0；最终全集与整体App/Chat/性能资格分别记录，不从此切片推断批准、恢复ready或整Goal完成。
+
+
+当前metadata切片最终独审后验证：State505/Core501、Core/State Clippy/safety、Root及App-core全目标消费检查与局部fmt自然0无warning；1804项来源冻结后无漂移。日志/源/程序回读与准确target清理另按任务资格记录保留；这不是来源批准或整Goal完成。
+
+
+---
+
+Source: https://echo-agent.dev/en/docs/adr-0112-database-development-tools
+
+# ADR 0112：参数化数据库开发工具与任务测试库
+
+状态：Framework 实施中；应用 Agent 接线与整体交付独立验收。
+
+## 背景与选择
+
+只读 SQL 无法支持用户要求的建表、造数与开发测试。统一 SQLite 原生绑定后，沿既有
+database 模块增加 sql_execute 和 database_sandbox，保持原三个只读工具、ToolPack 与
+ToolContext；不建立 ORM、独立数据库服务、持久化资源登记库或新的权限模式。
+
+只读查询使用原生只读连接/事务，字符串、引号和注释中的关键字与真实操作分别处理。
+新执行工具声明真实写能力，参数按显式类型原生绑定，语句边界由各驱动 prepare 判断。
+采用原生单批事务及逐项结算，避免把用户脚本按分号拆开或把翻页变成重复写入。
+
+## 原生机制与限制
+
+用户于2026-11-13明确说明 Agent 通常操作测试库或不敏感库，复杂的事务原子性、未知提交与
+取消资源处理可以简单实现。本工具据此采用 SQLx/rusqlite 原生连接和事务 API：transaction
+布尔值默认 true，false 不包整批；失败返回已有语句结果和原生错误，不自动重放写入。
+MySQL DDL/引擎遵循其自身规则，不建立额外元数据证明、提交状态机或专用取消清算协议。
+
+只读查询继续使用原生只读约束和最小语句检查。受管理事务中拒绝调用者的事务控制命令，
+包括 PostgreSQL ABORT 别名。歧义嵌套注释保守拒绝。同步 SQLite 操作沿已有 blocking owner，
+连接释放和取消采用现有运行时/驱动机制；避免误删自有资源的归属与文件检查保留。
+
+原强保证候选曾通过一般事务测试，但ABORT真实反例使其报告整体提交却仅保留后项；原件
+与失败保留。收敛后的实现须取得自己的验证，不能沿用旧候选通过声明。本简化仅针对Agent
+数据库工具，Echo内部会话/CAS/journal持久化合同保持。
+
+## 资源与表名
+
+测试库沿 ToolContext 的 conversation/run/output root 归属，复用 artifact 的 scope 租约
+及原物理文件 guard。活动连接持有读租约，cleanup 取得写租约后核验文件身份，未知文件
+保持原件。该内存资源映射只保留跨调用句柄，不成为第二个持久化权威。
+
+Framework/Echo 自建业务表统一 echo_agent_ 前缀。数据库工具仍原样执行调用者指定的 SQL，
+用户连接及其现有表名不被重写，也不注入内部会话状态表。
+
+## 验证与后续
+
+原缺少参数、关键字误拒绝、缺工具、PostgreSQL NULL 类型及 MySQL 控制协议的真实失败
+保留于主根本次 Goal 证据目录。SQLite 开发闭环、MySQL/PostgreSQL 真实读写/回滚，以及
+PostgreSQL COMMIT 回应截断分别取得专项结果；它们不代替 Echo 实际装配、原预算、
+最终源码严格门禁或完整 Goal。旧风险授权按精确仓库/锁/身份独立生效。
+
+
+---
+
+Source: https://echo-agent.dev/en/docs/adr-0113-business-storage-contracts
+
+# ADR 0113：业务存储契约、可注入后端与可选 journal 的边界
+
+- 状态：已接受，实施与最终验证中（2026-11-14，当前 SQLite Goal）
+- 相关：ADR 0111（共享 SQLite 持久化基础）、ADR 0112（数据库开发工具）
+
+## 背景
+
+框架已有 `ConversationStore`、`RuntimeStateStore`、`Store`、`ChangeLog`、`RunStore` 等业务契约，
+但多个生产构造器仍直接建立在文件 journal 之上（`FileEventJournal`、`SegmentedFileEventJournal`、
+`FileCheckpointStore`、`JsonlChangeLog`、`JsonlRunStore`、`OccurrenceJournal`、`DeliveryLedger`）。
+产品侧因此无法只选择一个后端：即使会话已使用 SQLite，任务、聊天、投递、调度、演进、Trace
+仍会间接创建 JSONL 文件。通用事件溯源（journal + reducer + checkpoint + replay + floor）也被
+误当作所有存储的共同父契约，迫使业务调用方实现它并不需要的机制。
+
+## 决策
+
+1. **业务存储是各自独立的 trait，可注入实现。** 允许文件、内存、关系型数据库或调用方通过
+   HTTP 访问的远端实现；契约只接收类型化读写请求、原 operation 身份与 expected revision，
+   返回真实业务结果，不要求本地路径、`SqliteDatabase`、`JournalIdentity`、replay/floor 或 SQL
+   事务句柄。
+2. **通用 journal 是独立的可选能力。** 它是真正选择事件溯源的消费者才使用的组件，不删除
+   现有公开实现，也不让业务接口继承 `EventJournal`。Echo 的业务表路线不以 journal 为前置。
+3. **schema 作用域显式化。** `SqliteDatabase` 增加 `SchemaScope::{Core, Full}` 与
+   `open_workspace_core`/`open_user_core`/`open_in_memory_core`；`ensure_core_schema` 只创建内容、
+   会话/transcript、runtime authority 与资产表。`ensure_journal_schema` 由 journal 适配器显式
+   调用。Echo 只使用 `Core`，因此启动不会创建 `echo_agent_journal_*`、
+   `read_projection*`、`retention_pin`。
+4. **应用策略留在应用。** Echo 的业务表 DDL、可见性/接纳、任务完成与恢复就绪在应用 crate
+   注册（`state/business_schema.rs`）；框架不硬编码 Echo 的表形状或产品状态机。
+5. **演进操作与 Curator 同样通过业务 trait 注入。** `MutationOperationStore` 保存操作身份、当前 phase、指纹和实际结果；`CuratorStateStore` 保存技能、候选 authority 与 last-run 等当前实体。`MemoryRuntimeIntegrationBuilder`、技能/候选 owner 与 `Curator::with_store` 不要求 SQL 类型。Framework 保留合理文件/内存实现，Echo 显式使用 SQL；只注入 `ChangeLog` 不能视为已消除隐式操作文件。
+6. **领域规则仍只有一个权威。** 现有 reducer 中无 I/O 的校验/状态转换可复用于“当前状态 +
+   命令 → 新状态”，但启动恢复直接读取当前表或未完成操作，不以已结算历史重建当前值；SQL adapter 用短事务保存校验后的
+   变化，不绕过领域规则直接 UPDATE。
+7. **具体 SQL 事务核对物理归属。** `SqliteDatabase::same_owner` 与 `owns_transaction` 校验同一 live owner/Connection。备份保留的逻辑 id 不是源连接身份；不允许以 id/path 相等把另一连接事务混入联合保存。该校验不进入后端无关 trait，也不创建跨库事务能力。
+
+## 仅接纳已有本机数据库
+
+`SqliteDatabase::open_existing_workspace_core` 只接纳符合当前格式、原工作区/代际和物理身份的已有库，复用普通共享owner与文件生命周期lease；不创建父目录、数据库或可选journal，不补建或修复schema。只有路径确实缺失且没有原live owner时返回None；原live owner的文件消失、身份替换、损坏或scope不符均报错。此能力不加载应用执行资源，调用方仍须验证已有业务表与索引，再按原代际捕获执行上下文；发现库存不授予执行权，也不回放历史修出空状态。
+
+## 取舍
+
+- 不把所有存储统一为 EventJournal：避免强迫 HTTP/内存后端提供本地原子能力，也避免把
+  “append + replay”当成唯一恢复方式。
+- 不新建通用数据库 trait：业务方法按域表达，HTTP 只是同一契约的另一种实现；否则所有后端都
+  被迫实现任意 SQL。
+- 保留 `JsonlChangeLog`、`JsonlRunStore`、`DeliveryLedger` 等公开文件实现：它们是框架能力菜单，
+  但 Echo 生产路径不再构造。
+
+## 影响
+
+- 框架 `echo-state/src/sqlite/{db,schema}.rs`、`echo-state/src/delivery.rs`、
+  `echo-orchestration/src/scheduler/schedule_store.rs`、`src/evolution/sqlite_audit.rs`、
+  `src/evolution/operation_store.rs`、`src/evolution/curator.rs`、`src/evolution/runtime_integration.rs`、
+  `src/trace/sqlite_store.rs`、`echo-state/src/memory/sqlite_store.rs`（`SqliteMemoryKv`）。
+- 应用 `state/business_schema.rs` 成为唯一注册点；`infra/factory.rs`、`state/app_state.rs`、
+  `workspace/runtime.rs` 使用注入构造器。
+- 未变更的边界：SDK 协议与 framework pin、旧用户数据、GUI 资格、精确依赖风险均不由此 ADR 扩大。
+
+## 当前格式8的内容与有界读取
+
+- 共享内容body单份保存；`echo_agent_content_hash_window` 每64KiB保存长度/SHA，不复制正文。完整读取验证byte_length/完整SHA与窗口闭合；range返回≤65536B、最多读取验证两个窗口≤128KiB。校验metadata不能代替所选正文校验，权威损坏不能当空结果。
+- Framework新格式8为Full30/Core24；User Full10、User Core4。正式必需shared Core memory_kv_head不是可丢弃索引；可选journal仍6张，不在Echo Core。旧7/6打开先拒、不读旧payload、不迁旧数据。
+- typed toolcall count保持None/空/非空，参数单份content ref+canonical SHA，不再存整tool_calls数组。Parts为`json/message-content-parts-references-v1` manifest，标量叶和native/UI附件复用；metadata根绑定真实envelope。显式search按Text/ResourceLink原有序空分隔拼接，不读Image/File、不另存整份search body。
+- KV FTS只作current key/namespace/content ref对应缓存；正常open不解码全部值，缺失/孤儿/旧ref从current KV重建。只明确缓存损坏触发一次修复/原只读重试，权威digest错误不修复为成功。
+- RunStore有界header/roster/event/content方法默认Unsupported，SQLite提供keyset/epoch/snapshot和小immutable witness；原File/InMemory/custom显式full仍保留，不用隐藏full load补分页。
+
+
+## 格式8：当前记忆键权威与见证
+
+`echo_agent_memory_kv_head` 是shared Core正式必需权威，按 `(scope_id,key)` 保存 checked u64/BLOB8 的 `semantic_revision`、physical presence/tombstone与可空 `tip_operation_id`；不保存正文、不引用Root操作历史外键。KV/head/FTS在同一原事务变化，失败全回滚。普通put（包括同值put）、语义CAS、实际delete、TTL/dedup删除和删除后重建都推进语义代际并清旧tip；delete保留absent tombstone。present表示KV物理行存在，不等同TTL过滤后的可见性。未触碰缺失的 `(0,false,None)` 与删除后缺失不同；已存零/溢出代际、缺head或presence矛盾明确失败，不能以相同Value放过ABA。
+
+唯一遥测例外只沿真实recall CAS路径：前后均有效TypedMemoryValue，recall_count恰为原饱和+1，新last_recalled_at为Some(u64)、可随时钟回拨，其余原始Value（含unknown字段）完全相等。普通put/update_meta不能借此保留见证。快照在同一读取切点取值与见证；tip CAS核原revision/presence/tip，不改语义代际。实际hot文件效果后的见证推进只更新head，不声称文件与SQL原子。
+
+head每个touched key保一行，只有整个数据库generation退役才能清除；不因操作历史裁剪删除或回填。tip仅文本，不pin Root历史；Undo点查原目标不存在应HistoryUnavailable，但不能因此重造head或阻止新Save。正常open只校验required schema、不枚举keys/100k历史；cold/liveowner重开和backup缺head均先拒、不读旧payload、不自动创建遗失权威。Full可选journal仅在required Core校验成功后显式opt-in。
+
+格式8不读取、迁移或回填旧7/6。Framework Full30/Core24/UserFull10/UserCore4，应用workspace普通57=Core24+原投影/业务33；FTS虚表1/aux5不变，SQLite系统表另计。旧29/23/56或临时漏5投影的52统计保留原切点，不能当当前结构数量。
+
+Root prepared、Save/Merge、Undo与mixed Hot步骤的收尾目标是受影响key的snapshot/witness、pending存在性和目标/receipt点查，不在启动或准备时扫全operation历史。跨await的current witness/同值ABA最终复核、稳定receipt与原batch/tip保留；Root具体新API和混合步骤结算待其writer稳定后补，不先写未稳方法名。Hot源文件仍由原外部effect owner和指纹/phase观察，不伪file+SQLatomic。
+
+## 纯准备与宿主同事务结算
+
+Framework原owner提供opaque `PreparedMemoryMutation`及write/merge/rollback准备接口，App不可构造或改写before/after/audit/lineage。prepare无KV、审计或operation持久副作用，不跨宿主等待持锁。SQL `commit_prepared_in_transaction`核物理owner/原Store Arc/scope/稳定operation及当前值/generation，和宿主业务回执在同一事务prepare/提交KV/FTS/audit/settle；不嵌套事务或建全局注册表。原普通API与准备API共用私有领域构造规则。
+
+同值已Active no-op仍保最终读断言和源文件指纹，不降Draft或制造修改；Undo只回原batch/tip/generation并拒同值ABA，不删后继事实。实际Hot before/after效果明确拒绝纯SQLprepared commit，File/InMemory等普通接口及原外部文件owner保留；没有库/任意文件全局原子承诺。
+
+FTS每次search核当前scope键/namespace/contentref及形状，missing/partial局部重建；physicalindex坏才重建cache形状且仅decode当前scope，其它livehandles惰性补齐。健康search有scope元信息成本，不宣称O(1)；权威摘要错误不修复为成功。
+
+## 收尾验证边界
+
+2026-11-14 收尾审查发现的硬绑定 SQL、隐式记忆操作文件、共享 audit 首次绑定、Review 终态 CAS 和历史重建当前值等问题正在按原目标修复。当前状态不能由旧局部测试或计划校验推导为已交付；最终源码须分别取得相关 feature、公共消费者、示例和仓库门禁。该记录保留实现方向，不宣称 Echo 全路径、备份、性能、GUI、真实 Provider 或 main CI 已通过。
+
+已取得的局部切点：Main 保存的 `state-tests-r02` 为 `echo_state --features sqlite --lib --locked` 527通过/0失败，含 WAL 一致备份、坏快照只读拒绝与内容摘要损坏拒绝3项；`orchestration-tests-r01` 的 scheduler 定向结果为76通过/0失败。后继调度 definition 接线仍须复跑，最终 Framework/应用消费者、新根、性能和 Review 尚未由本记录验收。
+
+本轮格式7、Parts、window hash、FTS与Trace页接口仅按SOURCE_STABLE来源同步契约，没有新增Cargo验证。2298P/1376P等原r11之前切点及TS scoped482P/类型lint0只证明各自旧来源，不续签本轮完整性或真实IPC/GUI资格。
+
+
+## 2026-11-15 r15源契约与资格切点
+
+Framework受测冻结输入r15无漂移：State格式7完整lib544通过/0失败，FTS live scopes原实际RED0P/3F→同命令GREEN3P/0F，Root sqlite,subagent完整lib1388通过/0失败/2原ignored，均按原receipt自然退出。Framework workspace libs no-default check-r02自然0但仍有一条dead_code警告（W1），不能签W0；fmt-r15自然0；这些只签各自原source/features，不是Framework全feature/应用新源最终门禁。原失败与旧数字保留原切点。
+
+应用消费者仍须各自同源验收；产品专属候选/action receipt、工具作用域与GUI/wire消费者由产品层独立验证，不能从Framework库测试推导完成。新根/备份/性能、正式精确依赖采用/原gate、最终Review、真实GUI/Provider/手机/mainCI/发布继续独立，计划不标完成。
+
+## 格式8本轮资格边界
+
+State owner五源清单匹配，新增10条回归定义。Main本轮 `state-format8-tests-r01` 已自然0、554通过/0失败/0ignored；只签该State source/features切点。Root全历史/Store ABA反例已有实际tests-only RED：raw三项和history一项均自然101，原程序/源/raw保全，Root后继实现尚无GREEN。原格式7 State544/Root1388/no-default零警告等结果只保原受测切点，不续签格式8或新App。
+
+r17 typecheck曾自然101/3错误，Main/Tool的源码修复尚未后继验证；r17 Task源审查PASS和其它修复只按原范围记录，不能合并成最终实现Review通过。新Tauri v2 exporter、TS真实新wire、App/GUI全量、新根/备份/性能、正式精确依赖与最终门禁/Review仍未取得。五计划保持ready，Outcome与ID不变；旧raw/失败/abandoned不追改，官网本轮不刷新。
+
+
+## 统一执行链下的存储与发布边界（2026-11-15）
+
+GUI、IM、cron是应用的触发适配器，继续复用同一Framework AgentTurnDriver、原typed TurnReceipt、工具/HITL、取消和runtime保存能力。应用一次捕获自己的scope、物理DB/代际、产品资料根、工具cwd、仓库与策略；这些产品字段不成为Framework新的任务owner、路径策略或状态schema。复杂任务才增加已有Plan/DAG/Subagent，普通回合不以空计划或虚构PlanTask适配通用driver。
+
+应用共享流式边界可以按条数/字节/时间微批持久化，原事件身份、顺序、完整正文、来源和摘要必须逐值保留。batch transfer、SQL commit和对外发布是不同确认；工具关键效果、HITL、暂停和terminal边界必须等待所需提交，失败沿原typed error/outcome传播，不以返回了TurnReceipt就推断成功。Task当前native identity点查去重与必要历史同时保存，不为每条观察从0扫描历史。
+
+同owner允许相关业务单元同事务，但不由“共用owner”推断所有callback共用一次COMMIT。当前应用Session按同一flush组先等待Task观察batch（原Note/native_fact），再执行Chat业务batch；这是两个原事务的顺序确认，不声称联合原子事务。Task已提交而Chat失败时保留真实错误和原身份，不靠重跑模型、工具或外部发送补齐。结果引用和Task终态由Task原业务单元同事务提交后，才可发布任务完成；渠道送达另外结算。纯SQL动作不另造永久Prepared或通用exactly-once协议，外部副作用UNKNOWN保持原恢复边界。
+
+Framework显式文件/内存后端、既有checkpoint与完整Trace接口仍供其它宿主选择，应用的SQLite收敛不反向删合理公共能力；也不扩通用journal来承载每种产品状态。本段为已确认设计的实现约束；当前新上下文、Session、直接结果和发布接线仍在Build中，未取得本轮统一编译/行为/性能资格。旧source/features通过只保原切点，不签当前改动。
+
+
+应用装配的command-cell默认能力须从已注入conversation SQL adapter取得原owner；同库要求实际SqliteDatabase.same_owner，不以路径或逻辑id替代。薄的工作区日志绑定继续共享原command kernel、cancel/watch/shutdown，装配失败沿正式compose rollback，不能先拼另一数据库再冒共享。
+
+长期Agent/ToolManager缓存不拥有单次turn的scope lease：应用安装turn-owned HumanLoopProvider弱代理，当前ChatResources及实际HITL请求强持原provider到匹配结果结算；idle Agent不能因此阻止旧scope退休。弱代理失去原turn owner时真实失败，不重选当前焦点或另一个provider。此为应用生命周期适配，不更改Framework HITL请求/回复或审批语义。
+
+store-backed完成观察必须晚于Task原结果/终态提交；应用可在读取原Completed确认后发可选Webhook。可选读取失败不发hook，也不回滚或改写已提交执行结果，更不能重跑效果。上述短后继仅按当前源码同步，尚未取得本轮类型/运行资格。
+
+### 按调用捕获的HITL transport与应用当前记录
+
+HumanLoopProvider继续是原通用请求/回复契约。invocation provider以值捕获，在实际permission/tool await和受监督Subagent/Team任务中恢复；显式无override保留原工具/permission provider选择，不借共享ToolManager单槽接走另一个已捕获调用。应用weak provider/cache与真实请求/后代的强持有守原生命周期，复用现有流和请求/回复合同，不新增控制协议。
+
+当前HITL等待、原请求来源FK、sealed generation receipt与可操作GUI资格由应用业务存储/transport共同确定，Framework不复制产品sender、SQL状态或UI重连状态机。None清理不代表用户决定，原owner已选Some回答不能被后续观察写失败撤销；观察错误保留实际错误与原选答边界，不伪造观察成功。
+
+当前State sqlite完整lib实际566项通过、0失败、0 ignored；其中包含已有库合同12项，类型检查及原raw均无warning。该结果只签原State受测源码，不替代应用冷开/离线SSH库存消费或三入口行为验收。原Memory/Undo15项、audit11项、Trace10项、focused Clippy与15个独立feature仍只签各自原切点；完整workspace、GUI/真实wire、新根/备份/性能和最终依赖门禁继续单独验收。
+
+## 调用级临时预览与宿主注入（2026-11-16 当前源码）
+
+Framework以`AssistantPreviewSink`提供默认关闭的typed调用级观察，Chat/Execute新入口默认转发原typed方法，Box与共享Agent显式透传。callback只随本次原producer持有，不改公开invocation字面量，不从仅保活的InvocationResourceGuard读取依赖，也不自动传给辅助模型、Subagent或SDK旧入口。预览不产生canonical sequence/hash/approved、SQLite当前状态、历史、Trace正文、checkpoint/恢复输入、HITL/HLPReady或TaskCompleted；原EOF、取消、typed receipt及提交顺序仍属原执行owner。
+
+仅稳定的typed assistant text/output_text或明确legacy content可进入预览；每request锁定单一native/legacy来源，不跨chunk切换。captured GuardManager非空、structured JSON、opaque/signed/redacted reasoning、工具参数/结果、隐藏或未知类别均不提前公开。独立观察代次在Reset/critic拒绝/canonical替换、取消或consumer关闭后退役对应request/block，同execution迟到片段不可重建；新attempt取得新观察代次。队列、字节及节奏有界并保持UTF-8，慢/关闭/超预算只停临时显示，不阻塞或取消canonical执行。
+
+应用Review manager在取cached manager前要求原EvolutionStore，缺失则明确失败，不能进入Framework文件默认；原global/workspace bootstrap此前已注入SQL。该应用组合边界不删除合理Framework File/InMemory选项。此修复已有Source与production type检查；r76显式AppCore opt1候选已实际通过SQL owner正控1项及缺owner/旧文件负控2项，只签候选profile，不泛称默认opt0运行通过。
+
+Framework preview10与echo_core默认/Box/U64 3项的实际通过保原切点；Main/Framework/Hub/TS及Review两方已列Source review均PASS0，不代真实链路。r76显式AppCore opt1候选非pressure31项通过，候选压力原20s父命令仍自然101，Cargo/profile未采用。r77默认Root GUI lib+tests类型检查自然0、无warning，实际依赖包含新真实Tauri preview测试，但只签typed；r78 Chat计时两文件已Source应用，尚未typed/run或取得性能收益，不能继承r77 type0。应用/GUI实际贯穿、真实9case wire/全文npm、34项最终门禁/默认压力/精确风险及人工GUI/Provider/SDK/mainCI仍待；r68 type0、r70/r73失败保留。r65新根、备份与性能仅旧f43aeb91…源通过，不续新源。
+
+
+---
+
+Source: https://echo-agent.dev/en/docs/adr-0114-invocation-delegation-scope
+
+# ADR 0114：调用级委派归属与独立子会话
+
+- 状态：已确认方向，当前实现与验证中（2026-11-16）
+- 相关：ADR 0097（实际 registration 的准入与消费）、ADR 0113（业务存储契约）；[工作安排与 Agent 调用](../zh/task-agent-relations.md)
+
+2026-11-16 后继产品裁决：Echo 应用退出通用 DAG；Framework 的独立可选 DAG 与合理公开能力保留。本 ADR 的委派、独立窗口、监督槽和生命周期是中立框架机制，不要求 Echo 或其它宿主消费图。下文正式任务/claim/CurrentAgent 指独立图消费者或原开发切点，不是 Echo 当前产品入口。应用退役仍在实现，文档不宣称已经完成。
+
+## 背景
+
+普通 Todo 是主模型维护的安排，一次 Agent 调用是实际执行，正式任务图是显式选择的依赖与验收合同。将三者固定为一对一关系，会迫使普通委派创建不存在的节点和 claim，或把 Todo 勾选误当完成证据。
+
+Framework 已有中立的 TaskSpec/TaskExecution/TaskClaim、SubagentRegistry/Executor、AgentTurnDriver、调用级工具上下文和原物理结算监督。宿主需要在实际选中的 registration 上验证本次原资源归属；通过全局投影注册表或缓存 Pool 弱引用重新寻找业务 owner，会丢失接纳时已选的作用域。InvocationResourceGuard 只负责保活和身份匹配，不能变成可读服务容器。
+
+## 候选方案
+
+1. 继续强制所有工作经正式图：不能表达普通 Todo、多委派或同子会话继续工作，拒绝。
+2. 在 guard 中增加服务读取，或按 run_id 全局回查 owner：混淆生命周期与装配、允许深层重选归属，拒绝。
+3. 由宿主在原接纳处捕获 owner，并通过默认关闭的调用级行为合同传递：保留原执行器与领域权威，采用。
+
+## 决策
+
+在 `echo_core::tools` 定义 `DelegationScope`。它是本次调用的行为接口，宿主实现捕获其自己的 owner；Framework 不读取 Echo 表、物理数据库或 GUI 焦点。
+
+- `admit` 接收实际 selected registration 的完整序列化 SubagentDefinition，以及已生成的真实子调用 ExternalRunContext，在 factory、隔离和模型副作用前决定准入，并返回孩子自己的绑定。
+- `started` 接收本次真实输入，宿主按需记录必要接纳和来源事实，不要求另存整份输入。它不证明 factory 或模型已经执行成功；接纳后的失败必须保留真实失败或未知结算。
+- `agent_ready` 在原 factory 得到实际 Agent 后、模型前提供中立的 `Arc<dyn Agent>`。宿主如需引用该能力应保留 Weak，避免 Agent、工具 scope 与 owner 形成循环。
+- `tool_execution_scope` 返回孩子自己的工具作用域，不复制父前台 task-local 或 responder。
+- `scope_execution` 在原 future 创建实际 factory、hooks、模型或工具工作前安装本次宿主作用域，例如子调用自己的 HITL transport 和 journal 配对。它接收 `BoxFuture<Result<()>>` 并默认透传；原执行的类型化值或错误由原调用栈保留，不经 JSON 改写或丢弃。
+- `settled` 在原物理执行结算后接收真实调用 outcome。观察者断开、后台 accepted、父 Turn Completed 和工具查询成功都不能替代该结果。
+
+除 `admit` 外的方法有保守默认实现。未注入本接口的独立 Framework 使用者保留原行为；要求业务归属的宿主须在缺失时于副作用前明确拒绝。registry 仍校验原 registration/target 身份，不按名称再次选择另一个定义或 factory。
+
+ExternalRunContext 和 ToolContext 值传递 `delegation_scope`、`agent_session_id`、`agent_session_resume` 以及原父 conversation/turn/message 身份。显式继续已有 session 时 `agent_session_resume=true`，宿主必须验证原持久会话存在；新建身份和普通 Delegate 路径为 false，不能把缓存命中或任意 session 字符串当作恢复证明。`ToolContext::external_run_context()` 只复制这些中立运行字段，不提供宿主服务读取。
+
+普通委派的稳定子会话与每次 execution 分开；子会话继续调用沿同角色、原 registration、工具和准入合同串行处理。独立图消费者的正式 task/attempt/plan revision 只有真实存在时才传递；Echo 普通调用不带这些图身份，不制造 claim 或 task FK。
+
+`agent_tool` 可以返回稳定 `session_id`，后续调用明确携带该身份继续工作；前台等待原结果，后台返回 accepted 与本次 execution_id。进程内 session 缓存和互斥只持有执行上下文，不成为持久化权威。冷恢复依赖宿主注入的原 ConversationStore/RuntimeStateStore、稳定窗口身份及其真实校验，不从父历史或文件重放伪造会话。独立子会话不要求新数据库、工作区或 worktree。
+
+## 原协调者的独立执行投影
+
+原 ReAct 在等待 `task_execute` 时仍持有其前台 execution mutex；直接重入同一可变窗口会死锁，也不能通过选取另一个 global primary 规避。`Agent::fork_task_execution(runtime_state_id)` 因此提供异步中立能力，返回 `Arc<dyn Agent>`；默认实现明确返回 Unsupported，不退回并发执行父窗口。ReactAgent 的同名异步方法返回 ReactAgent，AgentHandle 包装返回新的 handle，均使用原执行引擎。
+
+投影继承原配置、模型/client、工具实际 Arc 与权限、registry/executor、MCP、Trace、业务 Store、HITL 权限策略及自定义压缩算法和预算。它隔离消息窗口、execution mutex、steer mailbox、hydration/version、transcript cursor、快照历史、临时投影和 hook cache。工具视图继续共享原物理配额、原 native/UNKNOWN 准入及缓存失效代次；仅原内置 `agent_tool` 的 registration 身份与实际 Arc 一致时重绑其 parent context，调用方自定义替换保持原样。
+
+投影仍由原 AgentTurnDriver 驱动。宿主显式提供本次 owner、claim、工具范围、深度、HITL 和 runtime/transcript 身份；方法本身不接纳任务、不建图、不选角色。每个投影执行同时持有原父 close authority 的 lease：父关闭会取消并等待它的物理结算，UNKNOWN 保留原债务，不能按观察者退出释放。投影关闭只 drain 自己，`owns_shared_services=false` 防止它关闭父宿主的共享服务。
+
+`Tool::is_execution_supervisor()` 默认 false，仅接纳并监督已有执行器的控制工具显式 opt in。Framework `agent_tool` 与应用 `task_execute` 等控制路径等待子执行时不占自己的 physical read/write 工具槽；实际子工具继续通过原 ToolManager、共享容量及准入。该标志不改变风险分级、权限、工具次数、超时合同或 guard/claim/物理 EOF 责任，也不是新增执行器或扩张并发配额。
+
+## 保持的边界
+
+- 唯一 TaskRuntime DAG、claim/CAS、领域 requires_plan、角色/工具/深度、证据与原物理 EOF/UNKNOWN 合同不变。
+- 前台/后台、消息消费、取消、暂停及恢复沿原监督者；入队不等于已读或立即打断正在运行的工具。
+- Framework 不新增宿主业务表、全局服务注册表、调度器或 TypeScript 编排引擎，不把任务进度、调用、Turn、Goal 与投递合成一个状态。
+- 宿主独立决定持久化适配；Echo 复用原 SQLite owner。合理文件/内存存储选项仍可供其它宿主使用。
+
+## 验证与影响
+
+新增公共字段、宿主回调、同会话多调用及完整 definition 序列化需要当前源码的类型、feature、公开消费者、定向与完整功能验证。普通无图、多委派、同子会话继续、前后台/消息、失败/取消与物理结算、缺 owner 副作用前拒绝、显式图证据及冷恢复分别取证。
+
+Framework r98 在其冻结切点取得 lib/tests all-features 类型检查和定向 no-run 自然 0，原同程序的 selected-registration 18 项、执行投影 2 项、close 生命周期 4 项均实际通过。原 manifest 的 test opt1 只用于这些开发正确性结果，不是新 profile 采用或性能证明；原失败保留。该切点不是完整 Framework/workspace、应用或当前最终源码统一资格。
+
+本文同步开发中的公共合同；文档校验不证明应用生产接线或完整行为通过。应用 r100 类型检查仍自然 101，修复后须另取结果。SDK protocol/pin、人工 GUI、真实 Provider、手机、SDKHost、精确 main CI 和 Git 交付仍按各自边界处理，旧结果仅保原源码切点。
+
+
+---
+
+Source: https://echo-agent.dev/en/docs/adr-0115-assistant-block-assembly
+
+# 0115 按一次模型调用组装输出块
+
+2026-12-14
+
+## 背景
+
+同一段输出经过不同网络切分后，原生片段曾逐条进入模型上下文、批准结果和宿主历史。只在 SQLite 层批量提交仍会把这些片段带入窗口和重开流程。
+
+## 决策
+
+会话存储可以通过 `ConversationStore::merge_assistant_deltas` 选择接收组装后的模型块。默认关闭，保留独立消费者的增量语义。选择开启后，`run_think` 使用该次模型调用新建的向量，按序向尚未结束的同一块追加文本。请求和块 ID、提供方、原生坐标、阶段必须一致。结束、工具、不同块和独立协议载荷保留边界。保留首个 sequence 和实际完成标记，签名和加密内容原样保留。直播预览仍观察原始流。
+
+一次用户输入可以触发多次模型调用。模型先说明要查资料并请求工具，读取工具结果后再回答时，保存两条助手消息和中间的工具结果。即使提供方复用了请求和块标识，后一轮也从空向量开始。
+
+## 取舍
+
+组装发生在原批准和发布路径之前，模型窗口、消息和观察事件看到一致的块。原始传输边界不用于恢复。没有完整身份或协议元数据不一致时保守分开，不推断来源。单个块的完成标志不授予最终答案展示资格。
+
+
+---
+
+Source: https://echo-agent.dev/en/docs/adr-0116-wecom-channel
+
+# ADR 0116 企业微信智能机器人长连接
+
+## 背景和候选
+
+桌面宿主无法假定有公网回调地址。群消息推送 Webhook 只提供发送入口，智能机器人 HTTP 回调需要可达的服务地址。[企微长连接协议](https://developer.work.weixin.qq.com/document/path/101463) 支持从本机发起 WSS 连接。[官方 SDK](https://github.com/WecomTeam/aibot-node-sdk/blob/main/src/ws.ts) 对同一请求串行等待回执，被新实例替换后停止重连。[企微 OpenClaw 插件](https://github.com/WecomTeam/wecom-openclaw-plugin) 将机器人连接、群和成员授权分开配置。
+
+## 决策与影响
+
+智能机器人可手动配置，也可由宿主调用 `wecom::bot_qr::BotQrApi` 扫码配对。扫码协议参考[企微接入工具 1.1.1](https://unpkg.com/@wecom/wecom-openclaw-cli@1.1.1/dist/utils/qrcode.js)，该工具的接口可能随版本变化。客户端仅向企微固定 HTTPS 地址请求，拒绝重定向，核对授权链接的域名、路径与本次查询码。宿主负责二维码展示、取消、超时、保存和连接。扫码得到的是机器人凭据，成员授权由宿主单独管理。
+
+复用 channels feature 的 WebSocket 客户端、ChannelPlugin、SessionHandler 和 Store。由宿主提供授权范围、独立的协议存储和凭据代际。插件向服务端订阅成功才发布 WecomSubscribed。普通断线退避重连，认证拒绝和连接被替换时需要手动处理。
+
+宿主显式选择所有成员、仅单聊或指定名单。协议层先验证机器人与回调身份，再按当前范围接收。名单模式下空名单拒绝所有人。推送单独验证目标身份与原凭据代际的交互记录，开放成员范围不会自动授权陌生目标接收主动推送。
+
+按机器人和 msgid 条件写入，普通聊天、重置和审批命令共用排重入口。加入排重记录后若进程在执行前退出，原回调不会自动重做，使用者需要检查原会话后发新请求。只缓存最近的联系身份供宿主配置授权。群聊与单聊使用独立的会话标识，群内保留原发送者身份。流式回复保留原 req_id 和 stream.id，推送独立分配 req_id。进程内按目标会话共享分钟和小时额度，平台依旧可能拒绝超额消息。
+
+消息写入连接后缺少可核实响应时保留 Unknown。平台接纳、使用者收到、执行结果及连接是否就绪分别观察。插件不会启动第二个 Agent 或独立调度器。
+
+
+---
+
+Source: https://echo-agent.dev/en/docs/adr-0117-protocol-native-provider-layout
+
+# 0117 按协议组织 Provider 适配器
+
+2026-12-15
+
+## 决策
+
+在 `echo-integration/src/providers` 下按 Chat Completions、Responses 和 Anthropic Messages
+划分三个协议目录。每个目录用 `mod.rs` 组装客户端，`request.rs` 构造请求，
+`response.rs` 解析完整响应，`stream.rs` 处理流事件。Responses 的历史回放和未完成响应
+分别放在 `replay.rs`、`partial.rs`。Anthropic 的内容块类型和缓存计划由本协议管理。
+共享层负责传输、配置、能力检查和消息来源。测试使用 `#[cfg(test)]` 加载，放在相应的
+`tests/` 目录中。共享传输的测试覆盖三个客户端。
+
+原来按厂商名称分支处理阶段、推理摘要、签名和文件格式，导致同一协议产生多套请求。
+现在由配置选择协议，模型目录与调用者提供的能力决定可用控制项。协议层读取
+`ModelProfile`、`ThinkingProtocol` 和解析后的控制项。自动选工具、强制选工具、
+函数参数严格模式、最终 JSON Schema 分别判断。已明确禁用的功能在发起请求前报错。
+不根据输出内容推断服务商，也不为某个供应商改写工具结果和签名要求。
+
+## 数据边界
+
+完成的模型响应在 `ProviderResponseMetadata.replay` 记录端点指纹和回放所需的字段。
+私有推理仅在协议、配置的提供商身份和端点指纹一致，且原生请求 ID 有效时回传。
+缺失来源或切换服务时只转发可移植的正文和工具交互。构造请求不会修改原会话。
+来源冲突仍然拒绝，失败观察不授予回放资格。端点指纹覆盖完整配置地址，地址中的查询
+参数变化也会阻止私有推理回放。它不包含请求头或 API 密钥字段，也不用于授权。
+
+Chat 拒答通过原正文通道呈现，历史保留拒答类型。Responses 使用原条目 ID 和内容段索引
+保存状态与引用，缺失必要 ID 时拒绝生成虚假坐标。空的进行中消息可以在完成时确认阶段，
+已经确认的阶段仍不可更改。Anthropic 对签名和脱敏推理保持原生格式。
+
+## 接口与验收
+
+直接使用 `providers::chat::OpenAiClient`、`providers::responses::ResponsesClient`
+和 `providers::anthropic::AnthropicClient`，根模块保留三个客户端的公开导出。
+缓存计划位于 `anthropic::AnthropicCachePlan`。Chat 思考字段由
+`thinking::translate_chat_thinking` 生成，Responses 直接编码自身的 effort。
+移除旧路径与重复的宽松转换入口。新增回放字段需要同步更新直接构造元数据的调用方。
+本次未调整 SDK Host 的框架版本。
+
+协议测试以请求体、真实本地 HTTP/SSE、工具调用与会话恢复为依据。原先要求跨服务转发
+私有推理的测试改为检查隔离，同源用例单独验证完整回放。用于旧转换器的测试改为验证
+实际请求路径，包括明确拒绝无效等级和保留关闭思考的语义。没有将供应商专用行为设为
+原生协议验收条件。外部端点支持范围和实际应用体验仍需各自验证。
+
+
+---
+
+Source: https://echo-agent.dev/en/docs/adr-0118-registry-media
+
+# ADR 0118 回归上游的 Excel 与 Polars 依赖
+
+2026-12-15
+
+## 背景与决策
+
+旧补丁固定了 ZIP 和 Zstd 的依赖版本。上游更新后，框架移除四份源码副本和 Polars 的路径覆盖。直接使用 calamine 0.40.0、rust_xlsxwriter 0.104.0、polars-arrow 和 polars-parquet 0.55.2。Zstd 0.13.6 可解析到 zstd-safe 7.4.2 和 zstd-sys 2.2.0，消费此框架的独立工作区也应移除旧 Polars 补丁。
+
+docx-rs 0.4.22 仍依赖 ZIP 8。保留其清单补丁并采用 ZIP 9.9.0，以避开 RUSTSEC-2026-0548。实际锁与来源投影视图仍须分别审计。
+
+## 影响和验证
+
+calamine 0.38.0 受 RUSTSEC-2026-0628 影响。0.39 和 0.40 对截断的旧 XLS 均返回错误。采用 0.40 的严格拒绝行为，原始短目录和循环 DIFAT 样本分别检查 UnexpectedEof 与 InvalidData。完整工作簿单独验证 Sheet1 和单元格可读。Excel、Word 和 Parquet 继续使用原工具验证 Unicode、数值、压缩格式及异常文件处理。
+
+SQLx 升至 0.9.1，原数据库工具在检查语句后分别绑定各参数。升级后的 MySQL 依赖图不再包含原 RSA 0.9.10。现有权限和事务边界保持不变。
 
 
 ---
@@ -59025,14 +60503,14 @@ SDK 原 Plan04 撤销269项身份／23条路由／39个操作的证明保持，�
 
 Source: https://echo-agent.dev/en/eko/docs/overview
 
-# Eclip
+# Echo
 
 > **历史英文参考**
 > 本页保留旧版产品说明；当前产品请阅读[中文说明](/eko/docs/overview)。下文不是当前中文主维护文档的同步译文。
 
-**/ˈɛk.lɪp/** · **EK-lip**
+**/ˈɛk.oʊ/** · **EK-oh**
 
-Eclip is a local personal assistant running on the user's machine. The approved
+Echo is a local personal assistant running on the user's machine. The approved
 target has one GUI product entry, with IM messages and cron as retained background
 triggers. GUI terminals, Agent shell tools, desktop launch arguments and the
 independent SDK Host stdio protocol remain valid capabilities.
@@ -59043,7 +60521,7 @@ to keep expanding all console surfaces has been superseded. Removing console
 entry points must wait for GUI-owned IM lifecycle, cron and recovery acceptance.
 This documentation change does not delete any runtime entry or protocol.
 
-Eclip no longer requests the framework LSP feature, registers language-server tools,
+Echo no longer requests the framework LSP feature, registers language-server tools,
 or exposes LSP commands/settings/IPC. Old configuration and plugin declarations
 receive explicit retirement diagnostics without deleting user files. Mixed plugins
 retain legal components and their existing publication/cleanup receipts. Framework
@@ -59054,27 +60532,27 @@ IM, cron, MCP and Subagent are retained in this consumer-only change.
 
 - Read project instructions, files, and code context
 - Use tools, skills, hooks, plugins, and user-configured MCP servers
-- Organize dependent `PlanTask` work and Subagent execution in one revisioned TaskRun graph, with framework `TaskStatus` as execution authority and Todo as a read-only projection
+- Organize work with a conversation Todo. The main Agent can act directly or delegate, and a new Run can continue the same Todo.
 - Discover, inspect, message, follow up, wait for, and interrupt Conversation Agents and exact Task Subagent attempts through six bounded `agent_*` tools
-- Resume cursor-based Agent waits and TaskRuns across restart, preserving workspace and original TaskRun identity; GUI, TUI, CLI, JSONL, and channels publish a single typed terminal for a settled execution, based on a genuine, durably acknowledged settlement receipt
+- Mark interrupted runs after restart and use saved conversation state, Todo, and results to continue in a new Run. GUI, IM, and cron share the application runtime.
 - Keep an unsettled execution nonterminal and retain its original owner; an unknown outcome does not authorize replay or duplicate execution
 - Control Skills, prepared Plugin generations, MCP, Hooks, Browser, and direct-user tool visibility through scoped application authorities
 - Publish generation-bound hot memory once for the primary, existing pooled Agents, and future Agents at the next model safe point
-- Store conversations, memory, task journals, checkpoints, and product projections in local files or memory without requiring SQLite
+- Store structured application state, including conversations, memory, runs, and checkpoints, in local SQLite. Application-managed attachments and large outputs can remain files.
 
-This website is a reviewed projection of product facts; it does not define Eclip behavior or public APIs. The [Eclip source repository](https://github.com/EchoYue-lp/echo-agent-cli), its maintained docs, and its ADRs remain authoritative for implementation and configuration.
+This website is a reviewed projection of product facts; it does not define Echo behavior or public APIs. The [Echo source repository](https://github.com/EchoYue-lp/echo-agent-cli), its maintained docs, and its ADRs remain authoritative for implementation and configuration.
 
 
 ---
 
 Source: https://echo-agent.dev/en/eko/docs/getting-started
 
-# Eclip Getting Started
+# Echo Getting Started
 
 > **历史英文参考**
 > 本页保留旧版产品说明；当前产品请阅读[中文说明](/eko/docs/getting-started)。下文不是当前中文主维护文档的同步译文。
 
-This page is a reviewed quick-start projection. Use the maintained Eclip repository docs as the authority for exact configuration, build, and packaging behavior.
+This page is a reviewed quick-start projection. Use the maintained Echo repository docs as the authority for exact configuration, build, and packaging behavior.
 
 ## Prerequisites
 
@@ -59091,7 +60569,7 @@ cargo fetch
 ```
 
 Create a provider and model in the GUI, or prepare `./eko.yaml` or
-`~/.eko/config.yaml`.
+`~/.echo/config.yaml`.
 
 ## Launch the GUI
 
@@ -59115,7 +60593,7 @@ waiting for the model or tools. It does not mean execution or task completion.
 Preparation or admission failure preserves the draft, and late results do not
 clear a newer draft after navigation or editing. Stop remains a separate action.
 
-Eclip is a local personal assistant running on the user's machine. The approved
+Echo is a local personal assistant running on the user's machine. The approved
 target has one GUI product entry, with IM messages and cron as retained background
 triggers. GUI terminals, Agent shell tools, desktop launch arguments and the
 independent SDK Host stdio protocol remain valid capabilities.
@@ -59128,27 +60606,27 @@ This documentation change does not delete any runtime entry or protocol.
 
 ## Local data
 
-Eclip uses `~/.eko/` by default and accepts `EKO_DATA_DIR` as an override. User rules, memory, conversations and journals remain local. Eclip does not enable SQLite.
+Echo uses `~/.echo/` by default and accepts `EKO_DATA_DIR` as an override. Echo stores conversations, runtime state, and memory in the local SQLite database. Application-managed attachments and large tool outputs can remain files.
 
-Use the [Eclip README](https://github.com/EchoYue-lp/echo-agent-cli#readme) as the source of truth for complete build, configuration, and platform packaging commands.
+Use the [Echo README](https://github.com/EchoYue-lp/echo-agent-cli#readme) as the source of truth for complete build, configuration, and platform packaging commands.
 
 
 ---
 
 Source: https://echo-agent.dev/en/eko/docs/capabilities
 
-# Eclip capability scope
+# Echo capability scope
 
 > **历史英文参考**
 > 本页保留旧版产品说明；当前产品请阅读[中文说明](/eko/docs/capabilities)。下文不是当前中文主维护文档的同步译文。
 
-Eclip is a local personal AI assistant built on `echo-agent`. The capabilities on this page reflect production bindings in the application core. They are not performance guarantees: results and duration depend on the configured model, tools, source availability, and local machine.
+Echo is a local personal AI assistant built on `echo-agent`. The capabilities on this page reflect production bindings in the application core. They are not performance guarantees: results and duration depend on the configured model, tools, source availability, and local machine.
 
 ## Coding
 
-Eclip integrates transactional file edits, workspace diff, analytics execution,
+Echo integrates transactional file edits, workspace diff, analytics execution,
 interactive local/system-OpenSSH terminal sessions (source prepared; native/remote
-qualification pending), Browser/Chrome, workflow catalog, structured
+qualification pending), browser automation through user-configured MCP services, structured
 extraction, MCP, Tool output projections, model-driven Agent collaboration controls,
 Hooks/Webhooks, Plugins, and Skills.
 
@@ -59189,18 +60667,18 @@ profile names remain readable; they do not authorize new professional execution.
 
 `TaskRuntime`, checkpoints, pause and resume, execution budgets, and scheduling support work designed to continue for hours or tens of hours. The runtime preserves inspectable state and continuation points; it does not promise a fixed completion time or success rate.
 
-Task relationships have one authority: a revisioned `TaskRun -> PlanTask -> SubagentRun` graph. Framework `TaskStatus` owns execution state, Plan is an editable artifact, and Todo is a read-only display projection. Same-run dependencies use `PlanRevision.tasks[].depends_on`; Eclip does not maintain a second cross-run dependency graph.
+The main Agent maintains a conversation Todo and can act directly or delegate. A new Run can continue the same Todo, and the same Subagent conversation can receive further work. The framework retains its optional task graph for independent consumers.
 
-For an exact Task Subagent attempt, the interruption request is recorded before its original execution is signalled; the request itself is not a completion or cancellation receipt. Continuation uses the existing TaskRun identity, Goal, route, and execution profile, with the caller workspace, conversation, and root checked against that identity.
+For an exact Task Subagent attempt, the interruption request is recorded before its original execution is signalled; the request itself is not a completion or cancellation receipt. After a restart, a new Run continues from the saved conversation, Todo, and results. Outcomes that remain unknown await verification.
 
-Eclip's GUI selects 1, 2 or 3 child layers, defaults to 1, and never admits layer 4.
+Echo's GUI selects 1, 2 or 3 child layers, defaults to 1, and never admits layer 4.
 Primary is layer 0; the first actual child is layer 1.
 
 Only integers 1, 2 and 3 are accepted; the default is 1. Primary is layer 0. Changes apply to new runs/turns; existing runs, new tasks within them, retries and recovery keep their original binding. Invalid configuration files fail explicitly instead of silently loading defaults.
 
 ## Context compression
 
-Eclip defaults to a recent-text token budget of 25% of the model window, capped at 20K tokens, with `compress_window: 0`. Compression preserves canonical instructions and the latest user request, and keeps tool calls and results together. Active task goals and recovery constraints are rebuilt from TaskRuntime; complete conversation history remains in the conversation store. CLI, TUI, GUI, and channels share the installed strategy and optional compression focus. An explicit positive `compress_window` selects the legacy message cap; the adaptive strategy uses its own L1-L5 policy.
+Echo defaults to a recent-text token budget of 25% of the model window, capped at 20K tokens, with `compress_window: 0`. Compression preserves canonical instructions and the latest user request, and keeps tool calls and results together. Active task goals and recovery constraints are rebuilt from TaskRuntime; complete conversation history remains in the conversation store. CLI, TUI, GUI, and channels share the installed strategy and optional compression focus. An explicit positive `compress_window` selects the legacy message cap; the adaptive strategy uses its own L1-L5 policy.
 
 Queued additions acknowledge receipt from the original durable `queue_chat_input` result, without waiting for the model, physical tool or mailbox drain. Frontier refresh and tracked-steer observation stay with the original input service and attempt owner. Receipt, drain, context inclusion and terminal outcome are separate facts; receipt does not mean an active tool stopped or the correction executed.
 
@@ -59214,7 +60692,7 @@ Built-in, plugin, direct, planned, fork, teammate, team-member, and primary Task
 
 ## Deterministic command-cell watch
 
-`watch_cell` uses the framework `CommandCellWatcher` to retain one background command, drain its byte cursor, and publish typed terminal truth without dispatching a model or Subagent. Eclip adds exact workspace/conversation/root identity, generation idempotency, durable Ready/delivery/ack facts, recovery, and shared surface projection. Interrupting a watch does not stop the underlying command.
+`watch_cell` uses the framework `CommandCellWatcher` to retain one background command, drain its byte cursor, and publish typed terminal truth without dispatching a model or Subagent. Echo adds exact workspace/conversation/root identity, generation idempotency, durable Ready/delivery/ack facts, recovery, and shared surface projection. Interrupting a watch does not stop the underlying command.
 
 ## Personal Weixin
 
@@ -59229,7 +60707,7 @@ do not execute remaining text. No OpenClaw Gateway or desktop injection is used.
 
 ## Local application core
 
-Eclip is a local personal assistant running on the user's machine. The approved
+Echo is a local personal assistant running on the user's machine. The approved
 target has one GUI product entry, with IM messages and cron as retained background
 triggers. GUI terminals, Agent shell tools, desktop launch arguments and the
 independent SDK Host stdio protocol remain valid capabilities.
@@ -59242,9 +60720,11 @@ This documentation change does not delete any runtime entry or protocol.
 
 ## Extension control
 
-Skills, Plugins, MCP servers, Hooks, and Browser controls enter one application-core authority from the GUI, TUI, CLI/JSONL, and channels. Eclip consumes independent Skills installed under `~/.eko/skills/`, project Skills under the current project's `.eko/skills/`, and Skills supplied by plugin generations; it no longer bundles a catalog, default active set, baseline, or Tauri Skill resource. Version 3 `enabled-skills.json` stores only user `{enabled}` choices. The project's root-to-working-directory `AGENTS.md` chain enters the same instruction projection. Name collisions use project Skills, plugin Skills, then user Skills as the precedence order. Typed receipts return settled or degraded, and the next operation, restart, or workspace load converges again.
+Skills, Plugins, MCP servers, and Hooks enter one application-core authority from GUI, IM, and cron. Echo consumes independent Skills installed under `~/.echo/skills/`, project Skills under the current project's `.echo/skills/`, and Skills supplied by plugin generations; it no longer bundles a catalog, default active set, baseline, or Tauri Skill resource. Version 3 `enabled-skills.json` stores only user `{enabled}` choices. The project's root-to-working-directory `AGENTS.md` chain enters the same instruction projection. Name collisions use project Skills, plugin Skills, then user Skills as the precedence order. Typed receipts return settled or degraded, and the next operation, restart, or workspace load converges again.
 
-Portable Plugin components are parsed once into an immutable framework `PreparedPluginSet`. Eclip captures exact workspace targets and adds only product policy for executable Subagents, scoped monitors, themes, and output styles. Rollback uses the prepared generation rather than rereading changed files.
+Browser automation uses user-configured MCP services; Echo does not bundle or automatically start Playwright MCP.
+
+Portable Plugin components are parsed once into an immutable framework `PreparedPluginSet`. Echo captures exact workspace targets and adds only product policy for executable Subagents, scoped monitors, themes, and output styles. Rollback uses the prepared generation rather than rereading changed files.
 
 ## Memory and direct-user tool control
 
@@ -59252,39 +60732,23 @@ Each workspace memory generation shares one `MemoryLayerManager`. A successful m
 
 Direct-user tool visibility is a separate application policy projected through the framework's disabled-tools snapshot. It is not an approval mode and is not gated by automated-agent permission settings.
 
-These statements summarize reviewed source behavior. The Eclip repository remains the authority for exact configuration, commands, and contracts.
+These statements summarize reviewed source behavior. The Echo repository remains the authority for exact configuration, commands, and contracts.
 
 
 ---
 
 Source: https://echo-agent.dev/en/eko/docs/storage
 
-# Eclip Local Data
+# Echo Local Data
 
-> **历史英文参考**
-> 本页保留旧版产品说明；当前产品请阅读[中文说明](/eko/docs/storage)。下文不是当前中文主维护文档的同步译文。
+> **历史英文入口**
+> 当前产品文档以[中文本地数据说明](/eko/docs/storage)为准。本页只纠正过时存储结论，不新增完整英文译文，也不表示官网已发布新版本。
 
-Eclip runs on the user's own machine. Its product layer stores state in ordinary files or memory and does not enable SQLite. Framework Store implementations available to other consumers are a separate concern.
+Echo 当前源码改造采用 SQLite 业务当前状态表，覆盖会话/恢复、TaskRuntime、聊天控制、投递、cron、记忆/技能演进、工具输出及 Trace。旧版“不启用 SQLite”和“events.jsonl 是当前状态恢复权威”的说明已退出；必要历史按需读取，不能重放覆盖当前状态。
 
-## Data responsibilities
+用户规则、AGENTS/Skill/Hook 源文件、记忆/规则源文本、普通配置、凭据、附件和大型产物保留原文件职责。用户数据根默认 `~/.echo/`，可用绝对 `EKO_DATA_DIR` 覆盖；项目代码位置与本机产品数据根分别管理。
 
-- `FileConversationStore` persists user-visible conversation history; `FileRuntimeStateStore` persists framework Agent checkpoints. Neither owns the Task graph.
-- TaskRuntime `events.jsonl` is the fact authority for turn-run Goals, mid-turn user constraints, and formal task execution state. `checkpoint.json`, `plan.json`, `run-state.json`, and bounded artifact/review history segments are rebuildable projections or indexes.
-- The Task journal preserves canonical execution facts, including interruption requests and the distinction between an absent result and an explicit null. Unresolved original-owner intent survives restart and blocks duplicate execution for that run while unrelated runs can recover.
-- If physical completion is known but saving its settlement fails, the same owner retries only settlement persistence and acknowledgement. It does not run the Agent or tool again; resources remain retained until the matching completion is durably acknowledged.
-- Every store-backed turn eagerly owns a TaskRun. Typed execution provenance distinguishes an internal conversation turn from an orchestrated run; a planless conversation run keeps its journal but stays out of the task UI.
-- Ordinary chat also uses its own `ChatEventLog` for input/output delivery and surface replay. It can correlate with the TaskRuntime journal for the same turn, but neither journal replaces the other.
-- Each workspace owns its local memory Store, one generation-bound `MemoryLayerManager`, and an immutable hot-memory projection consumed at model safe points.
-- `enabled-skills.json` is the sole persistent enablement fact for user Skills. Version 3 stores only the atomically written `{enabled}` flat map; project Skills under the current project's `.eko/skills/` are not written there. Eclip no longer bundles Skills, creates a default active set, or injects a baseline; runtime reconciliation returns immediate target receipts and retains no generation or repair debt.
-- Artifacts and traces remain workspace-scoped. Trace data is diagnostic and does not determine whether a TaskRun or PlanTask committed.
+本次只面向隔离新根与当前格式，改名前的用户数据和旧 schema 不自动读取、迁移、合并或清空。真实提交、执行回执和外部效果分别核对，未知结果不补成功、不自动重跑。
 
-The default product data root is `~/.eko/`, overridable with `EKO_DATA_DIR`.
-
-A Workspace is a project or engineering workspace; tasks and conversations belong to it, and TaskRun/PlanTask lists contain execution records. Workspace creation selects an existing local folder, creates one new local folder, or opens an SSH project. Creating a task does not create a folder. Code location is separate from local `Workspace.root` product data. Legacy manifests still resolve `project_root`, then `root`, without moving directories. The original manifest and `project_root_revision` own configured location and verified execution identity.
-
-User rules, memory, conversations and journals remain local.
-
-Receipt, drain, context inclusion and terminal outcome are separate facts; receipt does not mean an active tool stopped or the correction executed.
-
-This page is a website projection, not a storage schema. The Eclip persistence documentation and source repository remain authoritative.
+全应用无内部 JSONL、一致备份恢复、代表性性能、人工 GUI≤1秒、真实 Provider/手机、精确 main CI 与发布仍须各自实际验收。本页纠正不重新签署来源 reviewed revision，也不代表 Framework 源文档已同步。
 

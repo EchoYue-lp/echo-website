@@ -1,6 +1,6 @@
 # Echo Agent
 
-> Official discovery index for echo-agent and Eclip. Chinese routes are the default; English routes use `/en`.
+> Official discovery index for echo-agent and Echo. Chinese routes are the default; English routes use `/en`.
 
 # echo-agent
 Build agents from explicit, composable runtime parts.
@@ -19,22 +19,22 @@ Every item below corresponds to code and documentation in the echo-agent workspa
 - Tasks and Subagents: Model task graphs and delegate bounded work through one Subagent vocabulary.
 - Open integration boundaries: Connect MCP, channels, hooks, and tracing through optional adapters.
 
-# Eclip
+# Echo
 Hear your voice. Let ideas leap.
-Eclip is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.
+Echo is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.
 ## Purpose-built local workspaces
 In the GUI, a Workspace is a project. New task opens a conversation draft in the selected Workspace without creating a directory. Use the Workspace menu to select an existing local folder, create a folder, or open an SSH device and remote project directory.
-- Workspace: A Workspace is a project. User rules, memory, conversations and journals remain local.
+- Workspace: A Workspace is a project. Conversations and runtime state stay in the local SQLite database.
 - Research trail: Sources + artifacts. Research connectors and workspaces keep sources, entities, citations, and outputs visible.
 - Long horizon: Budget + checkpoint + resume. Task runtime state supports scheduled, pausable, and resumable work on the local machine.
-## Work Eclip is designed to carry
+## Work Echo is designed to carry
 Each capability below is grounded in a production binding in the current application code. Duration and results depend on configuration, models, tools, and source availability.
 - Coding: Work with files, shells, Git, isolated worktrees, and bounded Subagent runs.
 - Data processing and analysis: Use data workspaces and Polars-backed tools with reviewable Python or R scripts, manifests, and artifacts.
 - Academic research: Search arXiv and Semantic Scholar, work with Zotero, and retain sources in a research workspace.
 - Biomedical literature research: Search PubMed and Europe PMC and organize biomedical entities and sources for literature synthesis, not diagnosis.
 - Tens-of-hours long-horizon tasks: TaskRuntime, checkpoints, pause and resume, budgets, and scheduling support work designed to continue for hours or tens of hours.
-- Local personal AI assistant: Eclip is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.
+- Local personal AI assistant: Echo is a local personal assistant running on the user's machine. The approved target has one GUI product entry, with IM messages and cron as retained background triggers. GUI terminals, Agent shell tools, desktop launch arguments and the independent SDK Host stdio protocol remain valid capabilities.
 
 ## Documentation
 - echo-agent 文档: https://echo-agent.dev/docs
@@ -199,17 +199,25 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0108：有版本运行事实与稳定缓存前缀 | echo-agent 文档: https://echo-agent.dev/docs/adr-0108-versioned-context-projections
 - ADR 0109：原模型调用的可选观测 | echo-agent 文档: https://echo-agent.dev/docs/adr-0109-model-call-observation
 - ADR 0110：在原 SearchProvider 中接入 Exa | echo-agent 文档: https://echo-agent.dev/docs/adr-0110-exa-search-provider
+- ADR 0111：共享 SQLite 持久化基础（内容去重与同库事务） | echo-agent 文档: https://echo-agent.dev/docs/adr-0111-shared-sqlite-persistence-foundation
+- ADR 0112：参数化数据库开发工具与任务测试库 | echo-agent 文档: https://echo-agent.dev/docs/adr-0112-database-development-tools
+- ADR 0113：业务存储契约、可注入后端与可选 journal 的边界 | echo-agent 文档: https://echo-agent.dev/docs/adr-0113-business-storage-contracts
+- ADR 0114：调用级委派归属与独立子会话 | echo-agent 文档: https://echo-agent.dev/docs/adr-0114-invocation-delegation-scope
+- 0115 按一次模型调用组装输出块 | echo-agent 文档: https://echo-agent.dev/docs/adr-0115-assistant-block-assembly
+- ADR 0116 企业微信智能机器人长连接 | echo-agent 文档: https://echo-agent.dev/docs/adr-0116-wecom-channel
+- 0117 按协议组织 Provider 适配器 | echo-agent 文档: https://echo-agent.dev/docs/adr-0117-protocol-native-provider-layout
+- ADR 0118 回归上游的 Excel 与 Polars 依赖 | echo-agent 文档: https://echo-agent.dev/docs/adr-0118-registry-media
 - 知识库概述 | echo-agent 文档: https://echo-agent.dev/docs/knowledge-overview
 - Agent 设计模式 | echo-agent 文档: https://echo-agent.dev/docs/agent-patterns
 - MCP 协议深入 | echo-agent 文档: https://echo-agent.dev/docs/mcp-protocol-deep-dive
 - 技能系统指南 | echo-agent 文档: https://echo-agent.dev/docs/skill-system-guide
 - LSP退役与历史恢复 | echo-agent 文档: https://echo-agent.dev/docs/lsp
 - A2A退役与历史恢复 | echo-agent 文档: https://echo-agent.dev/docs/a2a-protocol
-- Eclip 文档: https://echo-agent.dev/eko/docs
-- 产品概述 | Eclip 文档: https://echo-agent.dev/eko/docs/overview
-- 快速开始 | Eclip 文档: https://echo-agent.dev/eko/docs/getting-started
-- 能力边界 | Eclip 文档: https://echo-agent.dev/eko/docs/capabilities
-- 本地数据 | Eclip 文档: https://echo-agent.dev/eko/docs/storage
+- Echo 文档: https://echo-agent.dev/eko/docs
+- 产品概述 | Echo 文档: https://echo-agent.dev/eko/docs/overview
+- 快速开始 | Echo 文档: https://echo-agent.dev/eko/docs/getting-started
+- 能力边界 | Echo 文档: https://echo-agent.dev/eko/docs/capabilities
+- 本地数据 | Echo 文档: https://echo-agent.dev/eko/docs/storage
 - echo-agent Documentation: https://echo-agent.dev/en/docs
 - Overview | echo-agent Documentation: https://echo-agent.dev/en/docs/overview
 - Getting Started | echo-agent Documentation: https://echo-agent.dev/en/docs/getting-started
@@ -372,14 +380,22 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0108：有版本运行事实与稳定缓存前缀 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0108-versioned-context-projections
 - ADR 0109：原模型调用的可选观测 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0109-model-call-observation
 - ADR 0110：在原 SearchProvider 中接入 Exa | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0110-exa-search-provider
+- ADR 0111：共享 SQLite 持久化基础（内容去重与同库事务） | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0111-shared-sqlite-persistence-foundation
+- ADR 0112：参数化数据库开发工具与任务测试库 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0112-database-development-tools
+- ADR 0113：业务存储契约、可注入后端与可选 journal 的边界 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0113-business-storage-contracts
+- ADR 0114：调用级委派归属与独立子会话 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0114-invocation-delegation-scope
+- 0115 按一次模型调用组装输出块 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0115-assistant-block-assembly
+- ADR 0116 企业微信智能机器人长连接 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0116-wecom-channel
+- 0117 按协议组织 Provider 适配器 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0117-protocol-native-provider-layout
+- ADR 0118 回归上游的 Excel 与 Polars 依赖 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0118-registry-media
 - Knowledge Base Overview | echo-agent Documentation: https://echo-agent.dev/en/docs/knowledge-overview
 - Agent Design Patterns | echo-agent Documentation: https://echo-agent.dev/en/docs/agent-patterns
 - MCP Protocol Deep Dive | echo-agent Documentation: https://echo-agent.dev/en/docs/mcp-protocol-deep-dive
 - Skill System Guide | echo-agent Documentation: https://echo-agent.dev/en/docs/skill-system-guide
 - LSP退役与历史恢复 | echo-agent Documentation: https://echo-agent.dev/en/docs/lsp
 - A2A退役与历史恢复 | echo-agent Documentation: https://echo-agent.dev/en/docs/a2a-protocol
-- Eclip Documentation: https://echo-agent.dev/en/eko/docs
-- Overview | Eclip Documentation: https://echo-agent.dev/en/eko/docs/overview
-- Getting Started | Eclip Documentation: https://echo-agent.dev/en/eko/docs/getting-started
-- Capability Scope | Eclip Documentation: https://echo-agent.dev/en/eko/docs/capabilities
-- Local Data | Eclip Documentation: https://echo-agent.dev/en/eko/docs/storage
+- Echo Documentation: https://echo-agent.dev/en/eko/docs
+- Overview | Echo Documentation: https://echo-agent.dev/en/eko/docs/overview
+- Getting Started | Echo Documentation: https://echo-agent.dev/en/eko/docs/getting-started
+- Capability Scope | Echo Documentation: https://echo-agent.dev/en/eko/docs/capabilities
+- Local Data | Echo Documentation: https://echo-agent.dev/en/eko/docs/storage
