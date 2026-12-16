@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "framework": {
     "repository": "https://github.com/EchoYue-lp/echo-agent",
-    "revision": "3413d64dae23353c6d02c546ac374deded855827",
+    "revision": "676c3109d3e919c9ba503a300055c019eb2d6439",
     "authority": "Framework documents with matching English and Chinese source paths are copied without semantic edits. Language-specific contributor material remains authoritative upstream.",
     "files": [
       {
@@ -78,7 +78,7 @@
       {
         "sourcePath": "docs/en/15-im-channels.md",
         "destination": "src/docs/content/echo-agent/en/15-im-channels.md",
-        "sha256": "d1d18871b5f94f54141209f669029cbfaffea36e9b6d11adf95f0a727ab145c1"
+        "sha256": "a05ae5e974afe23827511a5a63c0e3c0af780ed9a6b20da569af128d02345e76"
       },
       {
         "sourcePath": "docs/en/17-graph-workflow.md",
@@ -213,7 +213,7 @@
       {
         "sourcePath": "docs/en/42-database-tools.md",
         "destination": "src/docs/content/echo-agent/en/42-database-tools.md",
-        "sha256": "f25bcfc8d4cd7673d1602ad54685369e6d2a977db409527102089c7730889bab"
+        "sha256": "c4b43018cc39d72d962cc99db4ef764f5e938949e230aba91f66a06af15d38f0"
       },
       {
         "sourcePath": "docs/en/43-data-output-format.md",
@@ -248,7 +248,7 @@
       {
         "sourcePath": "docs/adr/0006-runtime-state-scope-lineage.md",
         "destination": "src/docs/content/echo-agent/en/adr/0006-runtime-state-scope-lineage.md",
-        "sha256": "5584a2e087bff99bd0cc20a36450a2c13b587e7b4fa3e448462a5d3cc92b7060"
+        "sha256": "ce8c6613066d234668698d6c076d1c3b025181dca27796e0d49130a682565acb"
       },
       {
         "sourcePath": "docs/adr/0007-atomic-journal-batch-commits.md",
@@ -493,7 +493,7 @@
       {
         "sourcePath": "docs/adr/0056-durable-transcript-projection-settlement.md",
         "destination": "src/docs/content/echo-agent/en/adr/0056-durable-transcript-projection-settlement.md",
-        "sha256": "0d87c0af7f26c19ecf8e4a07a1f6db497c2aa64a93fb996f77df3442894d3094"
+        "sha256": "dc9e4937f26f8931f8baa08b4fc8654568394f62071a84bad587eee850818b42"
       },
       {
         "sourcePath": "docs/adr/0057-channel-generation-delivery-fence.md",
@@ -781,6 +781,46 @@
         "sha256": "ace214e5153885b7d003063a094924a0b5076c10392eb088d96a99a62c5f5926"
       },
       {
+        "sourcePath": "docs/adr/0111-shared-sqlite-persistence-foundation.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0111-shared-sqlite-persistence-foundation.md",
+        "sha256": "64092360e885a8b807e618269d8122ea2efef3dbb1d2c64d9819a3ca50809ad8"
+      },
+      {
+        "sourcePath": "docs/adr/0112-database-development-tools.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0112-database-development-tools.md",
+        "sha256": "6949d22468aa509cd3c75a4918abf38d731d6fbcbd1ae5b5fb27930f6c46fd63"
+      },
+      {
+        "sourcePath": "docs/adr/0113-business-storage-contracts.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0113-business-storage-contracts.md",
+        "sha256": "bf908d530099b7e4d02bb990c8a8062aff94aac7ba355bcd9ba2b4a4ebbd5b0a"
+      },
+      {
+        "sourcePath": "docs/adr/0114-invocation-delegation-scope.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0114-invocation-delegation-scope.md",
+        "sha256": "9e2866b2a49906469f990f7c73b8c8a911ecf692c287cbf042b7c67e5dc4286b"
+      },
+      {
+        "sourcePath": "docs/adr/0115-assistant-block-assembly.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0115-assistant-block-assembly.md",
+        "sha256": "2b2eed9616d379f019984266bf030f8a679c171b127f232947b94776d4019c2c"
+      },
+      {
+        "sourcePath": "docs/adr/0116-wecom-channel.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0116-wecom-channel.md",
+        "sha256": "c84f0ad5d9149960a7f6d2d760fc662ccdee629a3b603e130fd534f77ce1c665"
+      },
+      {
+        "sourcePath": "docs/adr/0117-protocol-native-provider-layout.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0117-protocol-native-provider-layout.md",
+        "sha256": "713d5414f4e3e2ff1d48e02dedb8354efb7354927db9227ec9de1e09853fbe48"
+      },
+      {
+        "sourcePath": "docs/adr/0118-registry-media.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0118-registry-media.md",
+        "sha256": "050fbd42b821334706d2be70882b77155eaa581675594f8cd4cc228c2a5a6b72"
+      },
+      {
         "sourcePath": "docs/en/architecture.md",
         "destination": "src/docs/content/echo-agent/en/architecture.md",
         "sha256": "c07080846b2956f818bebeb22ebb1906c31cd4f300016baec983d2eabd7b0161"
@@ -848,12 +888,12 @@
       {
         "sourcePath": "docs/zh/02-tools.md",
         "destination": "src/docs/content/echo-agent/zh/02-tools.md",
-        "sha256": "5f73050169da5f159a51cbbacb8fb78fabc2cd1d9813763c1f511c9c3b8d62bc"
+        "sha256": "dbd986b6ea9474ebcb0084e21bc8574092c8cbe2f96d8bbf54bbfe651d5f9a85"
       },
       {
         "sourcePath": "docs/zh/03-memory.md",
         "destination": "src/docs/content/echo-agent/zh/03-memory.md",
-        "sha256": "61790b95f3e7d2d4854866fec833fc06368f3743a21cee0b4b0588c5ec6175bc"
+        "sha256": "061323b97dd6c4ef5a9f4f0b9c0a5b7c623550c8931a9f325821a399b7995372"
       },
       {
         "sourcePath": "docs/zh/04-compression.md",
@@ -868,7 +908,7 @@
       {
         "sourcePath": "docs/zh/06-subagent.md",
         "destination": "src/docs/content/echo-agent/zh/06-subagent.md",
-        "sha256": "6ec2cb24c67d9d5460f21d6dd1e98bc832d60f5fd0b8d0fca6d9e42e2ec1d528"
+        "sha256": "434d696bee40504f6c6972763b032a3ac1ea8b0557e4aa3ac506e97e8e14b396"
       },
       {
         "sourcePath": "docs/zh/07-skills.md",
@@ -883,7 +923,7 @@
       {
         "sourcePath": "docs/zh/09-tasks.md",
         "destination": "src/docs/content/echo-agent/zh/09-tasks.md",
-        "sha256": "df8cb73254a492026c228c29a8280f942996b34b67039bbf93ff8e934dd4de79"
+        "sha256": "274cd47e6389b1cd655b8995a89396fb109a092f8e0759e0c525af34139593b9"
       },
       {
         "sourcePath": "docs/zh/10-streaming.md",
@@ -913,7 +953,7 @@
       {
         "sourcePath": "docs/zh/15-im-channels.md",
         "destination": "src/docs/content/echo-agent/zh/15-im-channels.md",
-        "sha256": "68276bc2322beea6f6e18e28ec4de743158e9851cbb2906e944740d97b637977"
+        "sha256": "93b12d5a8949047e7c42745be51d4fdd531fd107bf58712d226d961e9d4567f7"
       },
       {
         "sourcePath": "docs/zh/17-graph-workflow.md",
@@ -1008,7 +1048,7 @@
       {
         "sourcePath": "docs/zh/36-data-quality-statistics.md",
         "destination": "src/docs/content/echo-agent/zh/36-data-quality-statistics.md",
-        "sha256": "852ca0d88b656fb9037d7367497752bd035537e2f301f614b6e6bf8f9c2228b6"
+        "sha256": "1cdaca2ceb8328878adb3942c67f42dddca194a0f695309207152e42f4152ec8"
       },
       {
         "sourcePath": "docs/zh/37-code-search.md",
@@ -1038,7 +1078,7 @@
       {
         "sourcePath": "docs/zh/41-persistence-concepts.md",
         "destination": "src/docs/content/echo-agent/zh/41-persistence-concepts.md",
-        "sha256": "7be401747233b71353510b735da26217975b1052c5695b3acfa4f989a4dd8c06"
+        "sha256": "664faf0433cda95a9501750db0e385e7ffe2b6786ca7c31aac09245bb0c6d390"
       },
       {
         "sourcePath": "docs/zh/41-shell-text-tools.md",
@@ -1048,7 +1088,7 @@
       {
         "sourcePath": "docs/zh/42-database-tools.md",
         "destination": "src/docs/content/echo-agent/zh/42-database-tools.md",
-        "sha256": "7e5b1db81de60942e612de899d7e8eb436622641b6ca98b654099eeeca8a9506"
+        "sha256": "c867144ad8e38520e1777877437bedd2b2243c61a88c4dc39d51189de2a6a02e"
       },
       {
         "sourcePath": "docs/zh/43-data-output-format.md",
@@ -1083,7 +1123,7 @@
       {
         "sourcePath": "docs/adr/0006-runtime-state-scope-lineage.md",
         "destination": "src/docs/content/echo-agent/zh/adr/0006-runtime-state-scope-lineage.md",
-        "sha256": "5584a2e087bff99bd0cc20a36450a2c13b587e7b4fa3e448462a5d3cc92b7060"
+        "sha256": "ce8c6613066d234668698d6c076d1c3b025181dca27796e0d49130a682565acb"
       },
       {
         "sourcePath": "docs/adr/0007-atomic-journal-batch-commits.md",
@@ -1328,7 +1368,7 @@
       {
         "sourcePath": "docs/adr/0056-durable-transcript-projection-settlement.md",
         "destination": "src/docs/content/echo-agent/zh/adr/0056-durable-transcript-projection-settlement.md",
-        "sha256": "0d87c0af7f26c19ecf8e4a07a1f6db497c2aa64a93fb996f77df3442894d3094"
+        "sha256": "dc9e4937f26f8931f8baa08b4fc8654568394f62071a84bad587eee850818b42"
       },
       {
         "sourcePath": "docs/adr/0057-channel-generation-delivery-fence.md",
@@ -1616,6 +1656,46 @@
         "sha256": "ace214e5153885b7d003063a094924a0b5076c10392eb088d96a99a62c5f5926"
       },
       {
+        "sourcePath": "docs/adr/0111-shared-sqlite-persistence-foundation.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0111-shared-sqlite-persistence-foundation.md",
+        "sha256": "64092360e885a8b807e618269d8122ea2efef3dbb1d2c64d9819a3ca50809ad8"
+      },
+      {
+        "sourcePath": "docs/adr/0112-database-development-tools.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0112-database-development-tools.md",
+        "sha256": "6949d22468aa509cd3c75a4918abf38d731d6fbcbd1ae5b5fb27930f6c46fd63"
+      },
+      {
+        "sourcePath": "docs/adr/0113-business-storage-contracts.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0113-business-storage-contracts.md",
+        "sha256": "bf908d530099b7e4d02bb990c8a8062aff94aac7ba355bcd9ba2b4a4ebbd5b0a"
+      },
+      {
+        "sourcePath": "docs/adr/0114-invocation-delegation-scope.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0114-invocation-delegation-scope.md",
+        "sha256": "9e2866b2a49906469f990f7c73b8c8a911ecf692c287cbf042b7c67e5dc4286b"
+      },
+      {
+        "sourcePath": "docs/adr/0115-assistant-block-assembly.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0115-assistant-block-assembly.md",
+        "sha256": "2b2eed9616d379f019984266bf030f8a679c171b127f232947b94776d4019c2c"
+      },
+      {
+        "sourcePath": "docs/adr/0116-wecom-channel.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0116-wecom-channel.md",
+        "sha256": "c84f0ad5d9149960a7f6d2d760fc662ccdee629a3b603e130fd534f77ce1c665"
+      },
+      {
+        "sourcePath": "docs/adr/0117-protocol-native-provider-layout.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0117-protocol-native-provider-layout.md",
+        "sha256": "713d5414f4e3e2ff1d48e02dedb8354efb7354927db9227ec9de1e09853fbe48"
+      },
+      {
+        "sourcePath": "docs/adr/0118-registry-media.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0118-registry-media.md",
+        "sha256": "050fbd42b821334706d2be70882b77155eaa581675594f8cd4cc228c2a5a6b72"
+      },
+      {
         "sourcePath": "docs/zh/architecture.md",
         "destination": "src/docs/content/echo-agent/zh/architecture.md",
         "sha256": "065c644ed590e9ed522a1efaba0c812a72beebf21572c0e6c620227c5e965e8b"
@@ -1675,50 +1755,13 @@
         "destination": "src/docs/content/echo-agent/zh/skill-authoring.md",
         "sha256": "db3555fad53618c7952ec63bd69447e36b372ffefb4c540cff68d2ce7ee996c3"
       }
-    ],
-    "status": "source-correction-pending-source-review",
-    "sourceCorrection": {
-      "date": "2026-11-15",
-      "reason": "用户要求统一产品名称为 Echo；仅更新名称，保留原来源 revision，待源版本复审。",
-      "files": [
-        {
-          "destination": "src/docs/content/echo-agent/en/adr/0106-file-system-read-session.md",
-          "reviewed_sha256": "56552c276ae3c5eca1a76aa145b4d5c5744073e34e4660a04996f42a8f57b63d",
-          "corrected_sha256": "19130725a70f7a7151b740002a05e2200e132c4a7ec2136f891efe5858fd5516"
-        },
-        {
-          "destination": "src/docs/content/echo-agent/en/adr/0106-provider-http-client-injection.md",
-          "reviewed_sha256": "8f51f62473fc14a8df6b6a43cb5ec90b04b1ec4969113c649a2389caed3bad50",
-          "corrected_sha256": "8800c95604a8990f7c30532b266a3c64d4070041181b298ed9e30f31814c3e85"
-        },
-        {
-          "destination": "src/docs/content/echo-agent/en/adr/0108-versioned-context-projections.md",
-          "reviewed_sha256": "4c77990c26a538cd85cd095e83e3d45624a3ed9db4113985781e2e183c2f2037",
-          "corrected_sha256": "ddbfb3faa766e81faf9a771f67502ebf73452d1ab096a14a64b5c34e797a406f"
-        },
-        {
-          "destination": "src/docs/content/echo-agent/zh/adr/0106-file-system-read-session.md",
-          "reviewed_sha256": "56552c276ae3c5eca1a76aa145b4d5c5744073e34e4660a04996f42a8f57b63d",
-          "corrected_sha256": "19130725a70f7a7151b740002a05e2200e132c4a7ec2136f891efe5858fd5516"
-        },
-        {
-          "destination": "src/docs/content/echo-agent/zh/adr/0106-provider-http-client-injection.md",
-          "reviewed_sha256": "8f51f62473fc14a8df6b6a43cb5ec90b04b1ec4969113c649a2389caed3bad50",
-          "corrected_sha256": "8800c95604a8990f7c30532b266a3c64d4070041181b298ed9e30f31814c3e85"
-        },
-        {
-          "destination": "src/docs/content/echo-agent/zh/adr/0108-versioned-context-projections.md",
-          "reviewed_sha256": "4c77990c26a538cd85cd095e83e3d45624a3ed9db4113985781e2e183c2f2037",
-          "corrected_sha256": "ddbfb3faa766e81faf9a771f67502ebf73452d1ab096a14a64b5c34e797a406f"
-        }
-      ]
-    }
+    ]
   },
   "applicationProjection": {
     "repository": "https://github.com/EchoYue-lp/echo-agent-cli",
-    "reviewedRevision": "233516378c2b3e8e552ee0842cc8001bdfc6c407",
-    "status": "source-correction-pending-source-review",
-    "authority": "2026-11-09 最终实际 main 来源：Framework 3413d64dae23353c6d02c546ac374deded855827、CLI 233516378c2b3e8e552ee0842cc8001bdfc6c407。沿原 canonical collector 重新核对完整干净来源与固定 Git blob、应用 parity；框架镜像逐字同步，应用中文 ADR0055/0062 的实际后继摘要进入完整 sourceFiles。八页产品投影保持既有范围，中文页同步 SSH 输入/有界未知与当前精确依赖风险说明，历史英文页面不新增翻译，不新增应用 ADR 全文镜像。实际镜像、来源、投影和发现路由数量以本次生成产物记录，保原路由边界。五项风险仍未修复，精确人类接受及 scanner1/gate0 分列；网站全量 verify/audit、精确 main CI、综合 App、真实 GUI/手机/SSH 和发布分别验收，源码同步不代替运行或部署资格。",
+    "reviewedRevision": "dbaf66c26407591a85c60bc9511d16bf512afba3",
+    "status": "reviewed-source",
+    "authority": "已核对框架和应用的 main 文档与实现，更新模型配置、思考档位、企业微信权限及依赖审计说明。真实设备验收与发布状态单独记录。",
     "sourceFiles": [
       {
         "sourcePath": "docs/en/adr/0001-agent-collaboration.md",
@@ -1949,12 +1992,16 @@
         "sha256": "f8fd8ea6e3ba5f0096e68e66e47d57961308751b3c0ce848f9f3dd149aa705eb"
       },
       {
+        "sourcePath": "docs/en/adr/0072-personal-desktop-lightweight-execution.md",
+        "sha256": "739ef8cd03f578da0ead9476f27ec4c5547ab1b3d238552ba7bf2343f06ba058"
+      },
+      {
         "sourcePath": "docs/en/architecture/overview.md",
-        "sha256": "21e266ed568489578ca9f1471d237c2dd83f940fd28c2afb8b10c6bc83b311f9"
+        "sha256": "3580418bd2458efb55700f1c0f4ca90cf7a05d16871cbe3150053b46250696d8"
       },
       {
         "sourcePath": "docs/en/architecture/persistence.md",
-        "sha256": "f0d3a5e42c6fc7918f300bbd0f6b6089e920a76a6ff283fe9baccfff4ff6eac7"
+        "sha256": "fb414a1e90e88f24a5c5c33276466cb652ece2266a90c395a7f32a0aaceeae34"
       },
       {
         "sourcePath": "docs/en/architecture/providers.md",
@@ -1962,19 +2009,19 @@
       },
       {
         "sourcePath": "docs/en/architecture/runtime.md",
-        "sha256": "5fcf6cec26f5e7ee167e3a6fc616c1045774e6920a8b3c18a1c345f41512a068"
+        "sha256": "b6745d2a66feb18a5fc3ee95d30c39a818e7a86286dc751939f1466c36403807"
       },
       {
         "sourcePath": "docs/en/configuration.md",
-        "sha256": "fdbfc40de27ad95c3bea309a59dd06d3331e3482a89e29458957e059912f454c"
+        "sha256": "92d11df7ce2a58f9b7b5b54e0af318329b015f61cf2799fd8b6db969d8673482"
       },
       {
         "sourcePath": "docs/en/features.md",
-        "sha256": "2f3de508cbd0da54a55911b9f0da115c101470f70c7c84811819a91820eac4d5"
+        "sha256": "65e7f345f9b0f83acae24510d0c70cf96107b8fbb8bd8da20796211218e85c41"
       },
       {
         "sourcePath": "docs/en/getting-started.md",
-        "sha256": "7fce8c183189c9c54bd9ba64886c008f66ddb3e0e8ed3063ba1abf5cc14385ca"
+        "sha256": "d2cf062a3b5da553b46374fac1295d250ac263ad811c61afbb441da45746fe3c"
       },
       {
         "sourcePath": "docs/en/guides/gui-hitl-dialog.md",
@@ -1986,11 +2033,11 @@
       },
       {
         "sourcePath": "docs/en/operations/skill-sync.md",
-        "sha256": "e3a5ba9c5f3b9bfb5f65910bb9310f12ca2899af67907a7a00258910dec7ba91"
+        "sha256": "f26378acb710e2e7998b2a4d9f045537475e3f549874db18641035f1af5e2938"
       },
       {
         "sourcePath": "docs/en/project-status.md",
-        "sha256": "50d77b43b8bd4b4cfb2b792e78af70a9ae270a479913e773199a6e5f4cdf53dc"
+        "sha256": "972b6efcf909e151ea37bb79ac6f8727990d3a0a05f08024ff26379bbc77a531"
       },
       {
         "sourcePath": "docs/en/README.md",
@@ -2058,7 +2105,7 @@
       },
       {
         "sourcePath": "docs/zh/adr/0016-agent-control-tools.md",
-        "sha256": "54a1838588dfd02a9e3cc3be52aa1610d9c24697296539dbad8eb0ab6cf05305"
+        "sha256": "7e69ffcfb7b362a8b453c6314c5842c5874af3c785c2f915eeff3e42a776294f"
       },
       {
         "sourcePath": "docs/zh/adr/0017-f6-cursor-recovery-surface-parity.md",
@@ -2110,11 +2157,11 @@
       },
       {
         "sourcePath": "docs/zh/adr/0029-framework-native-agent-and-model-config.md",
-        "sha256": "1e2e9fbf6642fe42cd6958b47ceb7a1fc700762ba17897dae0ba7ef0bfc30f7e"
+        "sha256": "2c41a8649b7d6fb9c4ef5daa173dece411fc30f0856bac8a099709305426d9fd"
       },
       {
         "sourcePath": "docs/zh/adr/0030-unified-subagent-prompt-architecture.md",
-        "sha256": "705544137c872c1b7678e41a7ddf4025f6da05312eb0efaca1f2e3f101e18ce8"
+        "sha256": "dde92e566224793e3463139840e199c9d1fd3e6eb9b5329cb7a766404e144e41"
       },
       {
         "sourcePath": "docs/zh/adr/0031-deterministic-command-cell-watch.md",
@@ -2178,7 +2225,7 @@
       },
       {
         "sourcePath": "docs/zh/adr/0045-managed-conversation-lifecycle.md",
-        "sha256": "aa5bbad4439f97a8b2a912d2b1e9996078fcc175a682658c418b2f175c2c7697"
+        "sha256": "6ce596687464a79508d4af1eefb48105cacc5d8729ea3f5b9c2d82bfbff68b9f"
       },
       {
         "sourcePath": "docs/zh/adr/0046-plugin-generation-fail-closed.md",
@@ -2218,7 +2265,7 @@
       },
       {
         "sourcePath": "docs/zh/adr/0055-project-workspaces.md",
-        "sha256": "cda3834971addc72368817e5ea7ac44abe3a4376b05a04caaa90a34dcabb01ea"
+        "sha256": "682dc41ef6e7c5a14fc061759124cc52069d84e1870416ce9f91533d521c2a89"
       },
       {
         "sourcePath": "docs/zh/adr/0056-personal-weixin-channel.md",
@@ -2226,11 +2273,11 @@
       },
       {
         "sourcePath": "docs/zh/adr/0057-native-messages-and-progress-policy.md",
-        "sha256": "5a2ab68450eedc312c66beb2926c71f7799040d724bd70006747c936a5426039"
+        "sha256": "9070fd75a7dd9fe639c6b1434a861751e2e859244099215c20c514d24dc337b3"
       },
       {
         "sourcePath": "docs/zh/adr/0058-im-native-output-projection.md",
-        "sha256": "45864769ade639305b3645a5676dba76e815c005abd52e8fdf5e1be32af01c54"
+        "sha256": "e54e57935ddee318019bf5810ffd3d12c4b9564917b15b0cb40f2ba0ef1c0fde"
       },
       {
         "sourcePath": "docs/zh/adr/0060-subagent-native-observations.md",
@@ -2246,7 +2293,7 @@
       },
       {
         "sourcePath": "docs/zh/adr/0063-project-context-startup.md",
-        "sha256": "e3660e968de96131765dc0b52b105c57a9cec5424127d4fb2c5c06ae7c928847"
+        "sha256": "34e2a730d73792c7269860acd02a55a57db44f0994d65a91376664122a3c48db"
       },
       {
         "sourcePath": "docs/zh/adr/0064-background-cell-receipt-ownership.md",
@@ -2254,19 +2301,39 @@
       },
       {
         "sourcePath": "docs/zh/adr/0065-cache-prefix-facts.md",
-        "sha256": "f7f78585c370451555858a09815b64fceee5b8f25046fbf4684a775fb4d3c936"
+        "sha256": "e85bf13cc2dbe028977ee15c3adfd5f5cddff4535a863aa5ae58d6a7dccd5b69"
       },
       {
         "sourcePath": "docs/zh/adr/0066-turn-presentation-and-usage-projection.md",
-        "sha256": "cf187217d9607d37f72e503486e515f442249b81e18e7659eb91e930b20cdc67"
+        "sha256": "d6b9175f3300c63f721ff3857dabae0c66f5796cb28b68bbab4845e143fae5fd"
       },
       {
         "sourcePath": "docs/zh/adr/0067-local-chart-rendering.md",
         "sha256": "110c53fdbd6b403c3ee646244c4624b0b1c93bdafcbef90384245ad7a79bf8e2"
       },
       {
+        "sourcePath": "docs/zh/adr/0068-sqlite-business-table-authority.md",
+        "sha256": "d846ad0f6512e776c9179fa58503fa04c304829ab7dd8b07ad1b3b2fd9f6bbc2"
+      },
+      {
+        "sourcePath": "docs/zh/adr/0070-explicit-task-executors.md",
+        "sha256": "13b1940c681749d002cbf2d55af25103409837353f95ce013a0321e3f96efda3"
+      },
+      {
+        "sourcePath": "docs/zh/adr/0071-main-agent-without-app-dag.md",
+        "sha256": "9f12f912adeef51762a5c0e64e5541b940a5cb4d866f4fc19f558f1e1ade2447"
+      },
+      {
+        "sourcePath": "docs/zh/adr/0072-personal-desktop-lightweight-execution.md",
+        "sha256": "9aba2cc8476b3584b162e62074ff54795fbcb3549f8a7855f778f93d7c845362"
+      },
+      {
+        "sourcePath": "docs/zh/adr/0073-wecom.md",
+        "sha256": "5785a6afa7a8f24cddc9338fefc56ae4768b890bc1b97ddcde2ccbdd6e792b86"
+      },
+      {
         "sourcePath": "docs/zh/architecture/overview.md",
-        "sha256": "b629e413734f82f024546cbb0fb177808ea8f40610ea79761297e289d226fcfb"
+        "sha256": "a1bf5d82a7f12e2a44a1ce2c46cbfb3bc233fc5dc9ddb38073115e10821bfb52"
       },
       {
         "sourcePath": "docs/zh/architecture/performance-baseline.md",
@@ -2274,27 +2341,31 @@
       },
       {
         "sourcePath": "docs/zh/architecture/persistence.md",
-        "sha256": "67dfddfd4d26cc503558200ff26306c97b9b55d88e48d1edfb2d4b15b4bf079f"
+        "sha256": "3b9198d62c4b4d51083cc00d913c4818267d2a25a06e05f5b45fef075248d7d7"
       },
       {
         "sourcePath": "docs/zh/architecture/providers.md",
-        "sha256": "bf5ad2d36b50cf4a96b787473c3df066e6af18bd39682fcf9a8443686724c993"
+        "sha256": "9892c0d40df42d5ad20d05c0e24555e1a7882f6620ea9b749f93a7e159b52b2e"
       },
       {
         "sourcePath": "docs/zh/architecture/runtime.md",
-        "sha256": "9a90b768317debcee8ad67a2a7c49abfda0e85dc26e006e37366ac3568c11efe"
+        "sha256": "3b87e957d905a26ba5a135a53ce51a9cc14bedf4b8981f41bb5e23da1dde182f"
+      },
+      {
+        "sourcePath": "docs/zh/architecture/sqlite-tables.md",
+        "sha256": "c7116a432b25e3168ffcb5f01aac1c1329c74718ab0d58359e01709a5dd0b5ab"
       },
       {
         "sourcePath": "docs/zh/configuration.md",
-        "sha256": "5fbe59d42ced9584e2c6e8ec74bdf2cf081d7624ad641a18e02099283de4118b"
+        "sha256": "7ae2938423ad26ccb0e093f92553f210737e3c68242b64e26efddf1fa2221137"
       },
       {
         "sourcePath": "docs/zh/features.md",
-        "sha256": "d41a7bd50246036e33ca5cdd056f797d62477a82671dda5ec0a371b0065c94ed"
+        "sha256": "5c8bc871679551180493209ed98c27a51c380b16441c48ee6e5ff605daa26bc7"
       },
       {
         "sourcePath": "docs/zh/getting-started.md",
-        "sha256": "0209ea5d0ac313619419e7962a095a710f7d473061c76dafc05d25fe3c1349e0"
+        "sha256": "88f103b6996c404c27271011103c2d4554cba3c64de660375f021d0a7796a322"
       },
       {
         "sourcePath": "docs/zh/guides/extension-panel-scope-settlement.md",
@@ -2302,15 +2373,15 @@
       },
       {
         "sourcePath": "docs/zh/guides/gui-hitl-dialog.md",
-        "sha256": "87a2308b50c333f8dce065be8af357ba3da8cc4927501dd8be3ded9826266a3d"
+        "sha256": "7f7d30ff70438651e767cde0d2fed28dd0674ecb40490c5785bd369fd771e542"
       },
       {
         "sourcePath": "docs/zh/guides/gui-task-runtime-panel.md",
-        "sha256": "59356d5b220c7c1642e9a1209faecbdd62a9b08f34eea2c5e7e99d3a6fa4348d"
+        "sha256": "828ac08f9975018fa6aa7f3175168a1f79c68a295024a309d490b553a8b99d4e"
       },
       {
         "sourcePath": "docs/zh/guides/hitl-replay-identity.md",
-        "sha256": "ccaf79add1da10ead1f3c37ac254d654b9e31c3a464cdde44a792d0c340a8aaf"
+        "sha256": "ea5b8c3e9a418b3b8d92303d0f0ffa9a96ef5b4d9f91d093ed0ca858b91d356b"
       },
       {
         "sourcePath": "docs/zh/guides/plugin-panel-scope-settlement.md",
@@ -2318,19 +2389,19 @@
       },
       {
         "sourcePath": "docs/zh/guides/task-run-history.md",
-        "sha256": "1046f527364761e342b66ac7e99db59461bcb84ecc833b4fb3b61a1d119ccf95"
+        "sha256": "caa39f127b0b3ee3fd5b2ec200e13d25c74a038bdc24e4c93b02a4d6df6484ca"
       },
       {
         "sourcePath": "docs/zh/operations/skill-sync.md",
-        "sha256": "f09ecf1ff531c9724c952046a83b6521d1afb89f6e9904254740f531517a108b"
+        "sha256": "fbdcf2a2505c96cbb9354b1650d88651b40b6596f10c13753d8704fa6f6177cc"
       },
       {
         "sourcePath": "docs/zh/project-status.md",
-        "sha256": "441c987cf69bf873f20c400e4b946c9b6f4acfac20451bd44171dd4667dee381"
+        "sha256": "eddbb1055f64a9b71ff319260475fe05795888dc4a337265e58cfdd6ec8816a8"
       },
       {
         "sourcePath": "docs/zh/README.md",
-        "sha256": "400796c78504528696c4971632525676c5126bd27b85ff263f48fa1b0c6a93ed"
+        "sha256": "0e5ee74c4fc78b75d56608d9d340ddfb2a707701e7579409b2a2ad697afaac83"
       }
     ],
     "files": [
@@ -2352,15 +2423,15 @@
       },
       {
         "destination": "src/docs/content/eko/zh/capabilities.md",
-        "sha256": "3db6f5b64721be433a1b90416a788e5f651ca0570a1d806cfff7e7e93b1ddcc0"
+        "sha256": "2f929368b8ac2c89a5c03bc16e8d0eb6214fe77839036807c5fcbf33b83eb41d"
       },
       {
         "destination": "src/docs/content/eko/zh/getting-started.md",
-        "sha256": "f8b60e6ed8f0825b11389e1d947183753eb76278570f850ff62319d3b795d1d2"
+        "sha256": "023246e3b2c7d83951c5274d4fb1f6c71a7fef1ed9b54a875180132273edec71"
       },
       {
         "destination": "src/docs/content/eko/zh/overview.md",
-        "sha256": "eb68b5f8379dc707f7cecd76f5bff202b522a779d79538cc32358d2d201f5313"
+        "sha256": "8ce01087e0416a44bd36415851d27bee028e175343c700a0136a500f98935f57"
       },
       {
         "destination": "src/docs/content/eko/zh/storage.md",

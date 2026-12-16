@@ -199,6 +199,14 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0108：有版本运行事实与稳定缓存前缀 | echo-agent 文档: https://echo-agent.dev/docs/adr-0108-versioned-context-projections
 - ADR 0109：原模型调用的可选观测 | echo-agent 文档: https://echo-agent.dev/docs/adr-0109-model-call-observation
 - ADR 0110：在原 SearchProvider 中接入 Exa | echo-agent 文档: https://echo-agent.dev/docs/adr-0110-exa-search-provider
+- ADR 0111：共享 SQLite 持久化基础（内容去重与同库事务） | echo-agent 文档: https://echo-agent.dev/docs/adr-0111-shared-sqlite-persistence-foundation
+- ADR 0112：参数化数据库开发工具与任务测试库 | echo-agent 文档: https://echo-agent.dev/docs/adr-0112-database-development-tools
+- ADR 0113：业务存储契约、可注入后端与可选 journal 的边界 | echo-agent 文档: https://echo-agent.dev/docs/adr-0113-business-storage-contracts
+- ADR 0114：调用级委派归属与独立子会话 | echo-agent 文档: https://echo-agent.dev/docs/adr-0114-invocation-delegation-scope
+- 0115 按一次模型调用组装输出块 | echo-agent 文档: https://echo-agent.dev/docs/adr-0115-assistant-block-assembly
+- ADR 0116 企业微信智能机器人长连接 | echo-agent 文档: https://echo-agent.dev/docs/adr-0116-wecom-channel
+- 0117 按协议组织 Provider 适配器 | echo-agent 文档: https://echo-agent.dev/docs/adr-0117-protocol-native-provider-layout
+- ADR 0118 回归上游的 Excel 与 Polars 依赖 | echo-agent 文档: https://echo-agent.dev/docs/adr-0118-registry-media
 - 知识库概述 | echo-agent 文档: https://echo-agent.dev/docs/knowledge-overview
 - Agent 设计模式 | echo-agent 文档: https://echo-agent.dev/docs/agent-patterns
 - MCP 协议深入 | echo-agent 文档: https://echo-agent.dev/docs/mcp-protocol-deep-dive
@@ -372,6 +380,14 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0108：有版本运行事实与稳定缓存前缀 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0108-versioned-context-projections
 - ADR 0109：原模型调用的可选观测 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0109-model-call-observation
 - ADR 0110：在原 SearchProvider 中接入 Exa | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0110-exa-search-provider
+- ADR 0111：共享 SQLite 持久化基础（内容去重与同库事务） | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0111-shared-sqlite-persistence-foundation
+- ADR 0112：参数化数据库开发工具与任务测试库 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0112-database-development-tools
+- ADR 0113：业务存储契约、可注入后端与可选 journal 的边界 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0113-business-storage-contracts
+- ADR 0114：调用级委派归属与独立子会话 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0114-invocation-delegation-scope
+- 0115 按一次模型调用组装输出块 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0115-assistant-block-assembly
+- ADR 0116 企业微信智能机器人长连接 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0116-wecom-channel
+- 0117 按协议组织 Provider 适配器 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0117-protocol-native-provider-layout
+- ADR 0118 回归上游的 Excel 与 Polars 依赖 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0118-registry-media
 - Knowledge Base Overview | echo-agent Documentation: https://echo-agent.dev/en/docs/knowledge-overview
 - Agent Design Patterns | echo-agent Documentation: https://echo-agent.dev/en/docs/agent-patterns
 - MCP Protocol Deep Dive | echo-agent Documentation: https://echo-agent.dev/en/docs/mcp-protocol-deep-dive

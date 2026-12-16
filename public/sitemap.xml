@@ -979,6 +979,54 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0110-exa-search-provider" />
   </url>
   <url>
+    <loc>https://echo-agent.dev/docs/adr-0111-shared-sqlite-persistence-foundation</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0111-shared-sqlite-persistence-foundation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0111-shared-sqlite-persistence-foundation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0111-shared-sqlite-persistence-foundation" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/docs/adr-0112-database-development-tools</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0112-database-development-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0112-database-development-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0112-database-development-tools" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/docs/adr-0113-business-storage-contracts</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0113-business-storage-contracts" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0113-business-storage-contracts" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0113-business-storage-contracts" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/docs/adr-0114-invocation-delegation-scope</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0114-invocation-delegation-scope" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0114-invocation-delegation-scope" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0114-invocation-delegation-scope" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/docs/adr-0115-assistant-block-assembly</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0115-assistant-block-assembly" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0115-assistant-block-assembly" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0115-assistant-block-assembly" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/docs/adr-0116-wecom-channel</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0116-wecom-channel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0116-wecom-channel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0116-wecom-channel" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/docs/adr-0117-protocol-native-provider-layout</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0117-protocol-native-provider-layout" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0117-protocol-native-provider-layout" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0117-protocol-native-provider-layout" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/docs/adr-0118-registry-media</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0118-registry-media" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0118-registry-media" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0118-registry-media" />
+  </url>
+  <url>
     <loc>https://echo-agent.dev/docs/knowledge-overview</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/knowledge-overview" />
     <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/knowledge-overview" />
@@ -2027,6 +2075,54 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0110-exa-search-provider" />
     <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0110-exa-search-provider" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0110-exa-search-provider" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/adr-0111-shared-sqlite-persistence-foundation</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0111-shared-sqlite-persistence-foundation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0111-shared-sqlite-persistence-foundation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0111-shared-sqlite-persistence-foundation" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/adr-0112-database-development-tools</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0112-database-development-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0112-database-development-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0112-database-development-tools" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/adr-0113-business-storage-contracts</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0113-business-storage-contracts" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0113-business-storage-contracts" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0113-business-storage-contracts" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/adr-0114-invocation-delegation-scope</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0114-invocation-delegation-scope" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0114-invocation-delegation-scope" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0114-invocation-delegation-scope" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/adr-0115-assistant-block-assembly</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0115-assistant-block-assembly" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0115-assistant-block-assembly" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0115-assistant-block-assembly" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/adr-0116-wecom-channel</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0116-wecom-channel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0116-wecom-channel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0116-wecom-channel" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/adr-0117-protocol-native-provider-layout</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0117-protocol-native-provider-layout" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0117-protocol-native-provider-layout" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0117-protocol-native-provider-layout" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/adr-0118-registry-media</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0118-registry-media" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0118-registry-media" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0118-registry-media" />
   </url>
   <url>
     <loc>https://echo-agent.dev/en/docs/knowledge-overview</loc>
