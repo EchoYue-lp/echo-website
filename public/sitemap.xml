@@ -1027,6 +1027,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0118-registry-media" />
   </url>
   <url>
+    <loc>https://echo-agent.dev/docs/adr-0119-scheduler-weekday-timezone-metadata</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0119-scheduler-weekday-timezone-metadata" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0119-scheduler-weekday-timezone-metadata" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0119-scheduler-weekday-timezone-metadata" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/docs/adr-0120-dingtalk-stream-channel</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0120-dingtalk-stream-channel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0120-dingtalk-stream-channel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0120-dingtalk-stream-channel" />
+  </url>
+  <url>
     <loc>https://echo-agent.dev/docs/knowledge-overview</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/knowledge-overview" />
     <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/knowledge-overview" />
@@ -2123,6 +2135,18 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0118-registry-media" />
     <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0118-registry-media" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0118-registry-media" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/adr-0119-scheduler-weekday-timezone-metadata</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0119-scheduler-weekday-timezone-metadata" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0119-scheduler-weekday-timezone-metadata" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0119-scheduler-weekday-timezone-metadata" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/adr-0120-dingtalk-stream-channel</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0120-dingtalk-stream-channel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0120-dingtalk-stream-channel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0120-dingtalk-stream-channel" />
   </url>
   <url>
     <loc>https://echo-agent.dev/en/docs/knowledge-overview</loc>

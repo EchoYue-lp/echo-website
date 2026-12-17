@@ -207,6 +207,8 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0116 企业微信智能机器人长连接 | echo-agent 文档: https://echo-agent.dev/docs/adr-0116-wecom-channel
 - 0117 按协议组织 Provider 适配器 | echo-agent 文档: https://echo-agent.dev/docs/adr-0117-protocol-native-provider-layout
 - ADR 0118 回归上游的 Excel 与 Polars 依赖 | echo-agent 文档: https://echo-agent.dev/docs/adr-0118-registry-media
+- ADR 0119 调度器标准星期、时区、宿主元数据与 SQLite 后端下沉 | echo-agent 文档: https://echo-agent.dev/docs/adr-0119-scheduler-weekday-timezone-metadata
+- ADR 0120 钉钉机器人 Stream 长连接渠道 | echo-agent 文档: https://echo-agent.dev/docs/adr-0120-dingtalk-stream-channel
 - 知识库概述 | echo-agent 文档: https://echo-agent.dev/docs/knowledge-overview
 - Agent 设计模式 | echo-agent 文档: https://echo-agent.dev/docs/agent-patterns
 - MCP 协议深入 | echo-agent 文档: https://echo-agent.dev/docs/mcp-protocol-deep-dive
@@ -388,6 +390,8 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0116 企业微信智能机器人长连接 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0116-wecom-channel
 - 0117 按协议组织 Provider 适配器 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0117-protocol-native-provider-layout
 - ADR 0118 回归上游的 Excel 与 Polars 依赖 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0118-registry-media
+- ADR 0119 调度器标准星期、时区、宿主元数据与 SQLite 后端下沉 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0119-scheduler-weekday-timezone-metadata
+- ADR 0120 钉钉机器人 Stream 长连接渠道 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0120-dingtalk-stream-channel
 - Knowledge Base Overview | echo-agent Documentation: https://echo-agent.dev/en/docs/knowledge-overview
 - Agent Design Patterns | echo-agent Documentation: https://echo-agent.dev/en/docs/agent-patterns
 - MCP Protocol Deep Dive | echo-agent Documentation: https://echo-agent.dev/en/docs/mcp-protocol-deep-dive
@@ -2698,6 +2702,8 @@ Source: https://echo-agent.dev/docs/persistence-concepts
 在 Unix 上，`SqliteDatabase::backup_to` 在仅所有者可访问的目录中生成快照，并以 `0600` 权限发布文件。macOS 在创建暂存目录时阻止继承父目录的 ACL。
 
 `CronTaskStore::from_store` 显式接收后端而不读取或采用旧文件；它与仍供显式消费者选择的文件/迁移构造分开。Echo 的 definition adapter 将集合式接口拆成逐条 schedule 当前行，退休行保留被 occurrence 引用的身份，不把整个集合存入单个 KV。
+
+调度配置与触发实例的通用 SQLite 后端 `SqliteScheduleStore` 位于 `echo_orchestration::scheduler` 的 `sqlite` feature（`echo_agent::sqlite` 透传）；调用方显式传入业务 `scope_id`，表名与 DDL 保持不变，详见[运行时与任务系统](29-long-running-tasks.md)与 [ADR 0119](../adr/0119-scheduler-weekday-timezone-metadata.md)。
 
 `SqliteRunStore` 保存 Trace 头部与分条事件；`JsonlRunStore` 是框架保留的显式文件选项。Trace 的成功、失败或缺失均不替代任务、聊天或投递当前状态。`SchemaScope::Core` 只初始化共享内容/会话/runtime 基础；独立 journal 消费者另选 `Full` 或 `ensure_journal_schema`。选择 Core 的宿主不必创建通用 journal 表。
 
@@ -6210,11 +6216,55 @@ occurrence 在物理结算未知时不会自动重放。两条路径都不承诺
 exactly-once。Cron polling 本身也仍是 approximate：runner 离线期间错过的 schedule
 不会在没有明确 misfire policy 时自动补跑。
 
+### Cron 星期、时区与宿主元数据
+
+`CronTask::cron_expr` 支持标准 5 段（`分 时 日 月 星期`）表达式。星期字段采用标准
+cron 语义：`0` 和 `7` 表示周日，`1` 表示周一，…，`6` 表示周六；支持 `*`、单值、
+逗号列表、范围、步长和英文名（`SUN`..`SAT` 及全名，大小写不敏感）。框架在交给
+内部 cron 解析器前把星期字段展开为规范化序号集合（cron crate 序号：周日=1、
+周一=2、…、周六=7）；因此 `1` 始终是周一，`0`/`7` 是周日，`1-5` 是周一至周五，
+`*/2` 是周日、周二、周四与周六。5 段表达式补全秒和年份；也接受 6 段
+（`秒 分 时 日 月 星期`）或 7 段（`秒 分 时 日 月 星期 年`）cron-crate 表达式，
+星期字段走同一规范化。7 段单年任务只在指定年份触发，超出该年份后
+`next_run_after` 返回 `None`。
+
+`CronTask.timezone` 决定 cron 在哪个时区求值，默认 `"local"`（新任务及缺少该字段
+的旧记录均为 local；`local` 需小写，使用 `chrono::Local`，夏令时由 chrono 处理）。
+可接受语法为：大小写不敏感的 `UTC` 或 `Z`；固定偏移 `±HH:MM` 或大小写不敏感的
+`UTC±HH:MM`（`HH` 为 00–14、`MM` 为 00–59，范围 `-12:00..=+14:00`）。IANA 时区名
+（如 `Asia/Shanghai`）与其它非法值被拒绝；需要非本机固定时区时由调用方换算为偏移。
+`next_run`/`next_run_after` 在任务时区中计算 cron，并返回 UTC `DateTime<Utc>`；
+`next_run_after` 严格晚于传入边界。`CronTask::validate_cron` 与
+`CronTask::validate_timezone` 可分别校验表达式和时区。
+
+`CronTask.metadata: Option<serde_json::Value>` 是宿主拥有的不透明数据，用于工作区
+绑定、通知策略等应用语义；framework 只原样保存与返回，不解释其内容，`None` 时不
+序列化，旧记录默认 `None`。`CronTaskEdit` 增加可选 `timezone` 与 `metadata`：编辑时
+`None` 保留原值，`Some` 应用新值。`CronTaskStore::add`/`edit`（含 runner 的
+`add_task`/`edit_task` 路径）在写入前统一校验 cron（含星期）与 timezone；非法时不得
+写入任何 definition、revision 或文件内容。创建返回 `ReactError`；编辑分别返回
+`SchedulerEditError::InvalidCron` 与 `SchedulerEditError::InvalidTimezone`。
+
+### SQLite 业务后端
+
+`SqliteScheduleStore` 及 `ensure_schedule_schema`、`open_schedule_store`、
+`SCHEDULE_DDL` 位于 `echo_orchestration::scheduler`（`sqlite` feature，启用
+`echo_state/sqlite`）；`echo_agent` 的 `sqlite` feature 透传该 feature，所以
+`echo_agent::scheduler` 也重导出这些项。表名 `echo_agent_schedule`、
+`echo_agent_schedule_occurrence` 与 DDL 保持不变；`scope_id` 始终由调用方传入，
+store 不猜测工作区或用户划分。`with_authoritative_definitions()` 保留定义行权威语义：
+缓存同步不能覆盖当前定义或禁用控制，occurrence admission 校验捕获的
+`control_revision`。occurrence 的内部 delivery attempt 与调度业务行共享同一 SQLite
+owner 事务。application 侧的薄适配与旧实现清理由后续任务完成。设计取舍见
+[ADR 0119](../adr/0119-scheduler-weekday-timezone-metadata.md)。
+
 ### 编辑与观察同一次 occurrence
 
-`edit_task(expected, CronTaskEdit { name, cron_expr, prompt })` 沿原Store/control
-owner执行，保留ID、创建时间与最新status；实际变更产生新definition和checked
-control revision，无变化不写入。陈旧definition返回冲突，不把陈旧status回写。
+`edit_task(expected, CronTaskEdit { name, cron_expr, prompt, timezone, metadata })`
+沿原Store/control owner执行，保留ID、创建时间与最新status；`timezone`与`metadata`
+为`None`时保留原值、`Some`时应用新值，并在写入前校验cron（含星期）与timezone。
+实际变更产生新definition和checked control revision，无变化不写入。陈旧definition
+返回冲突，不把陈旧status回写。
 已开始的callback继续使用旧快照；定义被替换/删除仅使摘要投影成为no-op，真实持久化错误仍上报。
 
 `run_once_with_receipt(id)` 与 `run_once` 走同一个原始执行路径。回执包含occurrence、
@@ -6226,6 +6276,7 @@ callback、物理未结算、投影和提交边界及已知身份。未知观察
 读页不claim、不重放callback、不创建TaskRun；必须显式继续加载，未读页和热投影淘汰
 不代表完成。poisoned file journal须沿原verified reopen恢复后才提供可信历史页。
 应用run/artifact链接只能由应用真实owner提供，不解析callback文案。精确失败边界见[ADR0093](../adr/0093-cron-management-receipts.md)。
+调度定义与 SQLite 后端边界见[ADR0119](../adr/0119-scheduler-weekday-timezone-metadata.md)。
 
 
 ---
@@ -11323,11 +11374,21 @@ Source: https://echo-agent.dev/docs/im-channels
 
 # IM Channels —— 接入即时通讯平台
 
-echo-agent 支持将 Agent 接入 QQ Bot、飞书等 IM 平台，通过插件化架构实现消息自动收发。个人微信原生 adapter 已加入当前源码候选；其编译、原生接入及真实平台验收仍待完成，限制见下文。
+echo-agent 支持将 Agent 接入 QQ Bot、飞书、钉钉等 IM 平台，通过插件化架构实现消息自动收发。个人微信原生 adapter 已加入当前源码候选；其编译、原生接入及真实平台验收仍待完成，限制见下文。
 
 渠道服务持有已准入消息的完整发送流。QQ／飞书的接收循环等待原内层 handler 初始化结果后继续读取，后续正文发送与 HITL 等待由原服务继续驱动；`handle_stream_with_admission` 只转交原初始化结果，不新增输入或任务状态。断线不会丢弃已准入的发送流。
 
 `OutboundSendObserver` 分别观察队列准入、实际网络准入与原发送结果。确定未开始 HTTP 的失败为 `NotSent`，在途请求缺少可确认回执为 `Unknown`；应用决定恢复策略。QQ／飞书原 sender 观察已入队请求的回执，调用者退出不取消该观察。停止时关闭新准入、结算未发送项并等待已开始 HTTP，自然 join 原任务；仅原关闭分支产生的未发送结果属于正常退出，存储或 token 错误仍单独保留。
+
+## 钉钉机器人 Stream 长连接
+
+在钉钉开发者后台创建企业内部应用机器人并选择 Stream 模式后，把应用 Client ID 与 Client Secret 交给 `DingTalkConfig::new(client_id, client_secret)`，并使用 `channels` feature 下的 `echo_agent::channels::{DingTalkChannel, DingTalkConfig}`。渠道向 `/v1.0/gateway/connections/open` 注册一次性连接凭证，再从本机建立 WebSocket，无需公网回调地址。`start` 成功只表示原传输任务已启动；只有传输观察状态为 Ready 且证据是 `DingTalkStreamConnected` 才表示 WebSocket 握手已确认。
+
+服务端请求断连时，渠道会重新注册并自动连接。群聊回调明确标记未 @ 机器人时会被忽略。渠道只对已接纳的消息按 `msgId` 排重，窗口为五分钟。收到重复回调时仍向平台确认，同一条消息只交给 Agent 一次。
+
+默认使用钉钉的 HTTPS 会话回复地址。专有网关可通过 `with_api_domain` 设置 HTTPS 基址并提供同源的 `/robot/sendBySession?session=…`。注册和回复均不跟随 HTTP 重定向。本地回环 HTTP 仅限测试构建或显式开启 `echo_integration/channel-test-support`。
+
+入口只处理单聊和群内 @ 机器人的文字消息，包括富文本文字和语音识别文本。发送者优先使用 `staff:<senderStaffId>`，缺失时使用 `sender:<senderId>`，群聊以 `conversationId` 作为独立会话目标。回复通过每条入站消息下发的 `sessionWebhook` 以 Markdown 发送；该地址是短期凭证，只保存在当前渠道实例内存中，按会话复用，过期或换实例即失效，因此不能作为定时任务或后台任务的通知目的地。平台接纳以 HTTP 成功且 `errcode == 0` 为准；明确的拒绝不重发，无响应或无法确认的响应为 Unknown。本实现不注册事件订阅，不支持主动推送、互动卡片、媒体上传或媒体收发。详见 [ADR 0120](../adr/0120-dingtalk-stream-channel.md)。
 
 ## 企业微信智能机器人
 
@@ -28938,6 +28999,163 @@ SQLx 升至 0.9.1，原数据库工具在检查语句后分别绑定各参数。
 
 ---
 
+Source: https://echo-agent.dev/docs/adr-0119-scheduler-weekday-timezone-metadata
+
+# ADR 0119 调度器标准星期、时区、宿主元数据与 SQLite 后端下沉
+
+2026-12-15
+
+## 背景与候选
+
+scheduler 原先将 5 段 cron 直接补成 7 段交给 `cron` crate。该 crate 的 `DaysOfWeek`
+序号为 `1 = Sunday`、`2 = Monday`、…、`7 = Saturday`，而面向用户的 5 段 cron
+约定是 `0`/`7 = Sunday`、`1 = Monday`、…、`6 = Saturday`。原实现把 `1` 原样交给
+crate 会落到 Sunday，列表、范围、步长和英文名也没有转换。原 `next_run_after` 只以
+`Utc` 调用 `Schedule::after`，任务没有时区；`CronTask` 也没有保存工作区或通知策略
+等宿主数据的位置；`CronTaskStore::add` 写入前不校验 cron。与此同时，通用的
+`SqliteScheduleStore` 位于应用仓，但它的存储契约、表名和 DDL 属于 framework，
+应用只应提供业务 `scope_id` 与产品策略薄适配。
+
+候选方案：
+
+1. 只在调用处把 5 段星期数字整体加一或特判 `0`/`7`：无法覆盖列表、范围、步长和
+   名称，`next_run` 与校验也容易各自漂移。
+2. 引入 IANA 时区数据库以支持 `Asia/Shanghai` 等名称：需要新增依赖并改动锁文件，
+   不符合当前依赖冻结；宿主可以用固定偏移表达非本机任务时区。
+3. 保留 SQLite 后端在应用层：违反框架/应用分层，其它宿主会重复实现同一 DDL、
+   事务和 occurrence 语义。
+
+## 决策
+
+### 1. 标准星期语义与单一规范化入口
+
+`cron_expr` 的星期字段（5 段第 5 字段；6/7 段的第 6 字段）采用标准 cron 语义：
+`0` 和 `7` 是周日，`1` 是周一，…，`6` 是周六。支持 `*`、`?`、单值、逗号列表、范围、
+步长以及大小写不敏感的英文缩写（`SUN`..`SAT`）和全名；范围不允许回绕，步长必须
+大于零。通配符和"单值 + 步长"在 `0..=7` 上展开：`*/2` 得到周日、周二、周四、
+周六，`1/2` 得到周一、周三、周五、周日。展开结果统一映射为 `cron` crate 序号
+（周日 = 1、周一 = 2、…、周六 = 7）并升序去重输出。
+
+5 段表达式补全秒和年份为 `0 <min> <hour> <dom> <month> <dow-set> *`；6 段表达式
+补 `*` 年；7 段表达式保留显式年份，仅规范化星期字段。`validate_cron`、创建校验、
+编辑校验与 `next_run_after` 共用同一个规范化函数，避免各入口星期语义不一致。
+7 段单年任务只在指定年份触发，超过该年份后没有下一次触发。
+
+### 2. 任务时区
+
+`CronTask.timezone: String` 默认 `"local"`（`serde(default = ...)`；`CronTask::new`
+也设置为 `local`），旧记录缺少字段时同样按 `local` 反序列化。公开接受的语法为：
+
+- `local`（要求小写）：使用 `chrono::Local`，跟随本机时区与夏令时规则；
+- `UTC` 或 `Z`（大小写不敏感）：使用 `chrono::Utc`；
+- 固定偏移 `±HH:MM` 或 `UTC±HH:MM`（`UTC` 前缀大小写不敏感）：`HH` 为两位 00–14，
+  `MM` 为两位 00–59，偏移范围限制在 `-12:00..=+14:00`，使用 `chrono::FixedOffset`。
+
+IANA 名称（如 `Asia/Shanghai`、`Etc/UTC`）、`GMT`、`UTC+8`、缺前导零、带秒或
+越界偏移一律拒绝。`CronTask::validate_timezone(&self) -> bool` 提供校验 API。
+`next_run_after` 在任务时区中调用 `Schedule::after`，再把触发时刻转换为 UTC 返回；
+边界严格独占（cron crate 从边界后一秒开始查找）。`local` 下不存在的或歧义的本地
+墙上时间由 chrono/cron 的既有解析行为跳过；需要确定性跨 DST 行为的任务应显式选择
+UTC 或固定偏移，测试也使用 UTC 与固定偏移。
+
+### 3. 宿主不透明元数据
+
+`CronTask.metadata: Option<serde_json::Value>` 使用 `serde(default,
+skip_serializing_if = "Option::is_none")`。framework 只保存、序列化和原样返回它，
+不解释工作区、通知或任何产品语义；`None` 时不出现在 JSON 中。`CronTaskEdit` 增加
+可选 `timezone` 与 `metadata`（`serde(default)`）：`None` 保留当前值，`Some` 应用
+新值；编辑变更后仍走原有 definition/control revision 语义。
+
+### 4. 写入前校验
+
+`CronTaskStore::add_inner` 在加锁和写入前校验 cron 与 timezone；`edit_inner` 在应用
+可选字段后校验 cron、星期与 timezone，再判断 no-op 或提交。非法输入不得写入
+definition、`definition_id`、`control_revision` 或持久文件/Store 行。创建返回
+`ReactError`；编辑返回 `SchedulerEditError::InvalidCron` 或新增的
+`SchedulerEditError::InvalidTimezone`。
+
+### 5. SQLite 调度后端下沉
+
+`SqliteScheduleStore`、`ensure_schedule_schema`、`open_schedule_store`、
+`with_authoritative_definitions` 与 `SCHEDULE_DDL` 迁移到
+`echo_orchestration/src/scheduler/schedule_sqlite.rs`。`echo_orchestration` 新增
+`sqlite` feature（启用 `echo_state/sqlite`），`scheduler/mod.rs` 在 cfg 下重导出；
+`echo_agent` 的 `sqlite` feature 追加 `echo_orchestration/sqlite`，因此
+`echo_agent::scheduler` 继续透出这些 API。表名 `echo_agent_schedule` /
+`echo_agent_schedule_occurrence` 与 DDL 保持不变，`scope_id` 始终由调用方传入，
+store 不猜测工作区或用户划分；`with_authoritative_definitions` 的定义行权威、
+revision 校验和 occurrence/delivery 同事务语义原样保留，全部测试迁移为
+`echo_state` 导入。`echo_state::sqlite` 额外重导出 `rusqlite`，使框架内迁移无需
+新增直接依赖或改动锁文件。应用侧的 `business_scope_id` 推导与旧实现删除留给后续
+薄适配任务，不在本次改动应用代码。
+
+## 取舍与影响
+
+- 统一按标准星期语义解释后，此前带名称/范围/步长的表达式会按用户预期执行；默认
+  时区为 `local` 后，未显式设置时区的任务从此前隐式 UTC 改为本机时区。需要 UTC
+  的任务必须设置 `"UTC"`；这是本次明确的产品语义变化。
+- 不接受 IANA 名称换取零新增依赖和可预测的固定偏移行为；`local` 仍通过 chrono 使用
+  本机 DST 数据。
+- 时区字符串不强制规范化存储（`utc`、`Z`、`+00:00`、`UTC+00:00` 保留原输入），
+  但语义相同；错误信息只报告输入字符串。
+- `metadata` 保持不透明，避免 framework 感知工作区或通知策略；宿主负责其结构约定。
+- SQLite 后端进入 framework 后，其它宿主可直接复用业务契约与 DDL；应用仍需提供
+  scope 推导、定义存储适配与 runner 的 Agent 回调。
+- 无新增 crate 依赖，`Cargo.lock` 不变；API 变更包括 `CronTask` 新字段、
+  `validate_timezone`、`CronTaskEdit` 新字段、`SchedulerEditError::InvalidTimezone`、
+  `echo_orchestration::scheduler` 的 `sqlite` 重导出和 `echo_state::sqlite::rusqlite`。
+- `echo-agent-learning/examples/demo70_scheduler.rs` 同步 `CronTaskEdit` 新字段；
+  `tests/scheduler_sqlite_facade.rs` 验证 `echo_agent` 门面在 `sqlite` feature 下的
+  `echo_agent::scheduler` 重导出与 store 打开路径。
+  CLI 的调用点与本地 SQLite 实现由后续任务迁移，不在本次修改。
+
+## 验证
+
+在独立 worktree 中使用自有 target 执行：
+
+- `cargo fmt --all`（exit 0）、`cargo fmt --all -- --check`（exit 0）
+- `cargo test -p echo_orchestration --all-features scheduler`：102 passed，0 failed
+  （覆盖标准星期、时区、metadata、创建/编辑校验、7 段单次任务、authoritative
+  definitions 及迁移的 SQLite 后端全部测试）
+- `cargo test -p echo_agent --no-default-features --features sqlite --test
+  scheduler_sqlite_facade`：1 passed，0 failed（验证门面重导出与 `sqlite` feature 透传）
+- `cargo check -p echo_agent --no-default-features --features sqlite`（exit 0）
+- `cargo check -p echo_agent --no-default-features`（exit 0）
+- `cargo check -p echo-agent-learning --example demo70_scheduler`（exit 0）
+- `cargo clippy -p echo_orchestration --all-features --all-targets -- -D warnings`
+  （exit 0）
+- `cargo clippy -p echo_orchestration --lib --all-features -- -D clippy::unwrap_used
+  -D clippy::expect_used -D clippy::panic -D clippy::unreachable`（exit 0）
+
+
+---
+
+Source: https://echo-agent.dev/docs/adr-0120-dingtalk-stream-channel
+
+# ADR 0120 钉钉机器人 Stream 长连接渠道
+
+## 背景和候选
+
+echo-agent 的渠道能力已有 QQ Bot、飞书、企业微信和个人微信。桌面宿主不能假定有公网回调地址；钉钉企业内部应用机器人的 Stream 模式由本机主动建立 WebSocket，官方协议说明了连接注册、系统 ping/disconnect 与机器人消息回调。[钉钉 Stream 协议](https://open.dingtalk.com/document/direction/stream-mode-protocol-access-description)使用一次性 ticket 注册连接，再以 `CALLBACK` 订阅 `/v1.0/im/bot/messages/get`；机器人消息的回调 data 包含会话、发送者、消息类型与短期 `sessionWebhook`。
+
+可选方案包括：只支持自定义群机器人 Webhook（不能接收消息）、要求用户提供公网 HTTP 回调地址（违背桌面应用前提）、或复用官方 Java/Node SDK 另起网关进程（复制运行循环与凭据边界）。选择在现有 `ChannelPlugin`、`ChannelManager`、发送队列与传输观察内实现本机 Stream 客户端和会话 Webhook 回复。
+
+## 决策与影响
+
+- `echo-integration` 新增 `channels::dingtalk::{DingTalkChannel, DingTalkConfig}`，在 `channels` feature 下导出。配置只有 Client ID、Client Secret 与可替换的 API 基址；Debug 输出不暴露 Secret，错误与日志经过凭据和 URL 脱敏。
+- 每个渠道实例只持有一条 Stream 连接。启动任务按退避重连，每次重连重新向 `/v1.0/gateway/connections/open` 注册新 ticket；ticket 不落盘、不复用。只有 WebSocket 握手成功才发布 `ChannelTransportEvidence::DingTalkStreamConnected` 的 Ready 观察，它不代表消息送达。
+- 只订阅机器人消息回调，不订阅 `EVENT`。系统 ping 以原 `messageId` 和 `opaque` 应答，即使 disconnect 缺少 `messageId` 也重新注册并重连。机器人回调在宿主确认准入后才记录 `msgId`，五分钟内对重复回调逐次应答，不重复执行。记录容量为 4096，满时淘汰最早的记录。错误帧不携带凭据或原始消息正文到日志。
+- 仅处理机器人单聊和群内 @ 的文字消息（含富文本文字、语音识别结果与媒体占位文本）。群聊与单聊分别以 `conversationId` 为会话目标；发送者优先使用 `senderStaffId` 并以 `staff:` 命名空间隔离，缺省使用 `senderId` 的 `sender:` 命名空间。未知会话类型、缺失身份或空文本不进入 Agent。
+- 群聊遵循机器人订阅的 @ 语义，兼容省略可选字段 `isInAtList` 的回调。若该字段存在，只有布尔值 `true` 可以进入 Agent。
+- 生产注册使用 HTTPS，连接使用 WSS。会话回复只接受钉钉官方 `oapi.dingtalk.com` 或配置基址同源的 `/robot/sendBySession`，要求非空 `session` 参数。禁用自动重定向，HTTP 错误仅保留状态或平台错误码，避免凭据与消息内容随错误回显。回环 HTTP 和 WS 仅供测试。
+- 回复只通过随入站消息下发的 `sessionWebhook` 发送 Markdown 消息。该地址是短期凭证，只保存在当前渠道实例内存中，以 `conversationId` 为键、按过期时间清理并限制容量；换实例或过期后必须等用户的新消息刷新。发送以 HTTP 成功且 `errcode == 0` 为平台接纳；明确的非零错误或非 2xx 为 Rejected，网络失败或无法确认的响应为 Unknown，不自动重发。渠道停止关闭新准入、取消连接并等待原发送任务与 dispatch owner 结算。
+- 本实现不包含主动推送、互动卡片、媒体上传、事件订阅和定时任务/后台任务通知。需要主动通知的宿主应使用其它渠道或基于开放平台接口扩展，而不能把短期会话 Webhook 持久化为定时目的地。
+
+本地 fixture 覆盖连接注册、WebSocket 回调、ACK、会话 Webhook 回复、重复消息排重与无路由不触网；真实钉钉组织、应用权限和手机端收件需单独验收。官方参数语义以[机器人接收消息](https://open.dingtalk.com/document/development/receive-message.md)与 [Stream 协议描述](https://open-dingtalk.github.io/developerpedia/docs/learn/stream/protocol/)为准。
+
+
+---
+
 Source: https://echo-agent.dev/docs/knowledge-overview
 
 # echo-agent 知识库
@@ -30369,7 +30587,7 @@ Echo 是基于 echo-agent 构建的本地个人 AI 助理，以 GUI 为主入口
 - 由主智能体维护会话级 Todo、自行执行或按需委派独立 Subagent，并根据真实结果判断工作完成；同会话新 Run 可继续更新原 Todo，不建立应用 DAG
 - 通过六个有界 `agent_*` 工具发现、检查、发送消息、follow up、等待与中断 Conversation Agent 或精确的子调用 session/execution
 - 在已有本地文件夹、新建文件夹或 SSH 远程项目中工作；工作空间就是项目，任务与会话归属该工作空间
-- 从 GUI 管理 QQ、飞书、个人微信、企业微信和定时任务。企业微信支持扫码、单聊和群内 @，可限制成员及群；个人微信按源码提供扫码、必要数字确认与受限的本人私聊文字入口，实际登录和手机收件须分别验证
+- 从 GUI 管理 QQ、飞书、钉钉、个人微信、企业微信和定时任务。钉钉通过企业内部应用机器人 Stream 长连接接收单聊和群内 @ 文字；企业微信支持扫码、单聊和群内 @，可限制成员及群；个人微信按源码提供扫码、必要数字确认与受限的本人私聊文字入口，实际登录和手机收件须分别验证
 - 跨重启读取已保存消息、Todo 与结果；失去执行 owner 的旧运行标为中断，使用新 Run 接续，不自动重发效果未知的写入
 - 执行结果尚不确定时保持非终态并保留原 owner；未知结果不授权重放或重复执行
 - 通过 scoped 应用权威控制 Skills、prepared Plugin generation、MCP、Hooks、Browser 与用户直接设置的工具可见性；Echo 的 LSP 消费入口已退出
@@ -30509,9 +30727,13 @@ SSH 登录、远端目录验证与真实文件/命令执行各有独立结果；
 
 ## IM 与定时任务
 
-从侧栏“IM 渠道”管理 QQ、飞书、个人微信和企业微信，定时任务继续使用原管理入口。个人微信使用扫码和必要数字确认，当前范围是单个活动账号、扫码本人私聊文字；渠道 Ready、发送 Accepted 与手机实际收件是不同事实。原生 GUI、真实微信和 SSH 验收不由本页构建命令替代。
+从侧栏“IM 渠道”管理 QQ、飞书、钉钉、个人微信和企业微信，打开“设置 → 智能与自动化 → 定时任务”管理计划，也可以在对话中说“每周一早上九点提醒我整理周报，发回这里”。核对任务的下次执行时间、工作区与通知目的地。未绑定有效 IM 时，任务保持暂停。个人微信使用扫码和必要数字确认，当前范围是单个活动账号、扫码本人私聊文字；渠道 Ready、发送 Accepted 与手机实际收件是不同事实。原生 GUI、真实微信和 SSH 验收不由本页构建命令替代。
 
 在企业微信卡片选择 **扫码连接企业微信**。手机确认创建机器人后，等待 Echo 显示长连接已认证。默认允许能单聊或在群内 @ 机器人的成员使用助手。成员可以请求调用本机工具，原有工具审批规则继续生效。若要缩小范围，可改为“仅单聊”或“指定成员和群”。名单模式下，群和发言成员都需要获准。详见[企业微信接入说明](https://github.com/EchoYue-lp/echo-agent-cli/blob/main/docs/zh/adr/0073-wecom.md)。
+
+渠道卡片只在连接或管理时展示账号设置。个人微信和 QQ 支持扫码，企微可扫码或使用机器人凭据。QQ、飞书、钉钉可选长连接或 URL 回调。回调需要可供平台访问的 HTTPS 地址，本机监听后还需平台验证。在 **设置 → 智能与自动化 → 定时任务** 中，按任务选择钉钉、微信、企业微信或飞书，并查看投递记录。通过对话新建时，Agent 会询问未指定的通知渠道。也可以选择稍后手动设置，保存为暂停任务。在已有任务的 **推送渠道** 旁点击 **更换**，保存后仅对后续运行生效。微信发送给扫码本人。企业微信可选择机器人单聊或群聊，支持从目标会话发送口令确认，无需填写成员或群 ID。钉钉和飞书会记住同一工作区的已验证会话。空闲后开启新对话默认一小时，可调节或关闭，下次连接生效。
+
+在钉钉卡片填写企业内部应用机器人的 **Client ID** 和 **Client Secret**，点击 **保存并连接**。页面显示 **钉钉 Stream 长连接已确认** 后，在单聊中直接发送文字，或在群里 @ 机器人提问。群内答复对全群可见。修改凭据后请点击 **保存并重连**。回复通过入站消息附带的短期会话 Webhook 发送，定时任务可独立选择钉钉主动通知，需要机器人具备主动发送权限。暂不支持互动卡片。详见[钉钉接入说明](https://github.com/EchoYue-lp/echo-agent-cli/blob/main/docs/zh/adr/0076-dingtalk-channel.md)。
 
 排查微信连接时可使用既有应用日志中的脱敏传输观察，区分阶段与固定错误类别；这些日志不包含账号、凭据或聊天正文，也不把 Ready 或没有错误当作实际收件。配置与诊断边界见 [个人微信 ADR 0056](https://github.com/EchoYue-lp/echo-agent-cli/blob/main/docs/zh/adr/0056-personal-weixin-channel.md)。
 
@@ -30616,9 +30838,13 @@ GUI、IM 与 cron 使用共享应用核心，不各自装配另一份 task、rec
 
 ## GUI 渠道与定时任务
 
-侧栏“IM 渠道”提供独立的渠道管理，支持 QQ、飞书、个人微信和企业微信；定时任务继续使用原管理入口。个人微信按源码提供扫码、必要数字确认，当前限制为单个活动账号、扫码本人私聊文字，不承诺群聊或混合媒体自动执行。已配置、Ready、发送 Accepted 与手机收到分别验证；cron 通知保留原冻结目标，Unknown 不自动重发。源码或本地 focused 测试不能代替原生 GUI、真实平台与手机验收。
+侧栏“IM 渠道”提供独立的渠道管理，支持 QQ、飞书、钉钉、个人微信和企业微信；定时任务支持通过对话创建、查询、修改、暂停、恢复、删除和手动执行。可指定单次时间、周期或整分整点间隔。Echo 运行时按任务时区触发，在原工作区执行。成功和失败均可通知。可选钉钉、微信、企业微信或飞书，每个任务绑定一个接收会话。保留 QQ 原会话通知。实际发送受平台权限约束。个人微信按源码提供扫码、必要数字确认，当前限制为单个活动账号、扫码本人私聊文字，不承诺群聊或混合媒体自动执行。已配置、Ready、发送 Accepted 与手机收到分别验证；cron 通知保留原冻结目标，Unknown 不自动重发。源码或本地 focused 测试不能代替原生 GUI、真实平台与手机验收。
 
 企业微信智能机器人可扫码接入，或手动填写 Bot ID 和长连接密钥。支持单聊和群内 @ 的文字消息，可限制成员和群，并在授权的会话中接收任务通知。群内回复对群成员可见。
+
+五个渠道共用卡片总览。QQ 和企微可扫码或手动配置，个人微信支持扫码确认。QQ、飞书和钉钉提供 URL 回调入口，需自备外部可达地址。飞书支持加密事件，钉钉使用加密回调。渠道页管理连接、权限和会话空闲时长。定时任务页支持直接更换接收会话。企业微信可恢复已授权的历史交互，在机器人单聊或群聊中发送口令也能指定接收位置。Agent 会询问缺少的通知信息，未确认渠道时保存为暂停任务。暂时断开保留自动连接，停用则保留配置并关闭自动连接。
+
+钉钉企业内部应用机器人填写 Client ID 和 Client Secret 后，由本机发起 Stream 长连接，无需公网回调地址。入口支持单聊和群内 @ 的文字消息（含富文本文字与语音识别结果）；回复使用随入站消息下发的短期会话 Webhook，只保存在当前连接实例内存中，定时任务单独调用机器人主动发送接口，需具备相应权限。暂不支持互动卡片。只有传输观察携带 Stream 握手证据时才显示“钉钉 Stream 长连接已确认”；配置保存、连接就绪、平台接纳和手机收到仍是不同事实。
 
 渠道停止或重连会等待原会话的发送和清理结束，旧会话后续片段不会转投新会话。停止前已在途的原发送可能取得 Accepted，仍归原会话记录。待恢复消息可由用户明确放弃，按原工作空间、消息身份及队列版本校验；普通停止当前 turn 继续保留 IM service，和停止渠道服务分别处理。
 
@@ -30633,6 +30859,10 @@ Skills、Plugins、MCP servers 与 Hooks 使用同一个应用核心权威。Ech
 portable Plugin component 只解析一次，形成不可变 framework `PreparedPluginSet`。Echo 捕获精确 workspace target，增加 executable Subagent、scoped monitor、theme 与 output style 产品策略。rollback 使用 prepared generation，不重新读取可能已变化的文件。
 
 插件变更已提交但部分组件未启用时，插件页会刷新实际列表与配置，并提示相关诊断。真正失败、回滚或仅验证不会显示为已提交；切换页面或工作空间后，迟到结果不会覆盖当前内容。
+
+## 记忆与自进化
+
+打开“智能与自动化 → 记忆与自进化”核对学习建议。展开依据后可编辑、拒绝或采纳，长期记忆、规则、技能和变更记录分别查看。Echo 保留指定网址的网页抓取和提取，联网检索可通过用户配置的 MCP 提供。
 
 ## Memory 与用户工具控制
 
@@ -41629,11 +41859,21 @@ Source: https://echo-agent.dev/en/docs/im-channels
 
 # IM Channels —— Integrating with Messaging Platforms
 
-echo-agent connects Agents to QQ Bot, Feishu and other IM platforms through a pluggable architecture. A native personal Weixin adapter is present in the current source candidate; compilation, native integration and live platform acceptance remain pending, with limitations below.
+echo-agent connects Agents to QQ Bot, Feishu, DingTalk and other IM platforms through a pluggable architecture. A native personal Weixin adapter is present in the current source candidate; compilation, native integration and live platform acceptance remain pending, with limitations below.
 
 The channel service owns the complete output stream for admitted messages. QQ and Feishu resume reading after the original inner handler finishes setup, while that service continues sending output and waiting for human replies. `handle_stream_with_admission` forwards the original setup result without adding input or task state. A transport disconnect does not drop an admitted stream.
 
 `OutboundSendObserver` separates queue admission, network admission, and the original send result. A proven failure before HTTP is `NotSent`; an attempted request without a confirmed result is `Unknown`. Applications own recovery policy. The original QQ/Feishu sender observes receipts even after its caller leaves. Stop closes admission, settles unsent requests, and joins active HTTP without aborting it. Only unsent results produced by the service-close branch count as normal shutdown; storage and token failures remain errors.
+
+## DingTalk Stream long connection
+
+Create an internal-application DingTalk bot in Stream mode, then pass the application Client ID and Client Secret to `DingTalkConfig::new(client_id, client_secret)` and use `echo_agent::channels::{DingTalkChannel, DingTalkConfig}` under the `channels` feature. The channel registers a one-time connection ticket through `/v1.0/gateway/connections/open` and then opens a WebSocket from the local host, so no public callback address is required. A successful `start` only means that the original transport task was spawned; the transport observation is Ready with `DingTalkStreamConnected` evidence only after the WebSocket handshake succeeds.
+
+A server disconnect triggers a new registration and connection. Group callbacks that explicitly exclude the bot from mentions are ignored. The channel remembers admitted message IDs for five minutes and acknowledges duplicates without invoking the Agent again.
+
+Replies use DingTalk’s HTTPS session endpoint. A private gateway configured with `with_api_domain` can supply a same-origin `/robot/sendBySession?session=…` URL over HTTPS. Registration and replies never follow redirects. HTTP loopback requires a test build or the `echo_integration/channel-test-support` feature.
+
+The inbound surface accepts direct messages and group messages that @ the bot. Text, rich-text text and recognized voice text are supported. Senders use the `staff:<senderStaffId>` namespace when available and `sender:<senderId>` otherwise; a group uses `conversationId` as its independent conversation target. Replies are Markdown messages posted to the per-message `sessionWebhook`. That URL is a short-lived credential kept only in the current channel instance's memory and reused by conversation; it expires and cannot survive an instance replacement, so it is not a scheduled- or background-task notification destination. Platform acceptance requires a successful HTTP response with `errcode == 0`; an explicit rejection is not resent and an unconfirmed outcome remains Unknown. This implementation does not register event subscriptions or support proactive pushes, interactive cards, media upload or media transfer. See [ADR 0120](../adr/0120-dingtalk-stream-channel.md).
 
 ## Architecture Overview
 
@@ -59081,6 +59321,163 @@ SQLx 升至 0.9.1，原数据库工具在检查语句后分别绑定各参数。
 
 ---
 
+Source: https://echo-agent.dev/en/docs/adr-0119-scheduler-weekday-timezone-metadata
+
+# ADR 0119 调度器标准星期、时区、宿主元数据与 SQLite 后端下沉
+
+2026-12-15
+
+## 背景与候选
+
+scheduler 原先将 5 段 cron 直接补成 7 段交给 `cron` crate。该 crate 的 `DaysOfWeek`
+序号为 `1 = Sunday`、`2 = Monday`、…、`7 = Saturday`，而面向用户的 5 段 cron
+约定是 `0`/`7 = Sunday`、`1 = Monday`、…、`6 = Saturday`。原实现把 `1` 原样交给
+crate 会落到 Sunday，列表、范围、步长和英文名也没有转换。原 `next_run_after` 只以
+`Utc` 调用 `Schedule::after`，任务没有时区；`CronTask` 也没有保存工作区或通知策略
+等宿主数据的位置；`CronTaskStore::add` 写入前不校验 cron。与此同时，通用的
+`SqliteScheduleStore` 位于应用仓，但它的存储契约、表名和 DDL 属于 framework，
+应用只应提供业务 `scope_id` 与产品策略薄适配。
+
+候选方案：
+
+1. 只在调用处把 5 段星期数字整体加一或特判 `0`/`7`：无法覆盖列表、范围、步长和
+   名称，`next_run` 与校验也容易各自漂移。
+2. 引入 IANA 时区数据库以支持 `Asia/Shanghai` 等名称：需要新增依赖并改动锁文件，
+   不符合当前依赖冻结；宿主可以用固定偏移表达非本机任务时区。
+3. 保留 SQLite 后端在应用层：违反框架/应用分层，其它宿主会重复实现同一 DDL、
+   事务和 occurrence 语义。
+
+## 决策
+
+### 1. 标准星期语义与单一规范化入口
+
+`cron_expr` 的星期字段（5 段第 5 字段；6/7 段的第 6 字段）采用标准 cron 语义：
+`0` 和 `7` 是周日，`1` 是周一，…，`6` 是周六。支持 `*`、`?`、单值、逗号列表、范围、
+步长以及大小写不敏感的英文缩写（`SUN`..`SAT`）和全名；范围不允许回绕，步长必须
+大于零。通配符和"单值 + 步长"在 `0..=7` 上展开：`*/2` 得到周日、周二、周四、
+周六，`1/2` 得到周一、周三、周五、周日。展开结果统一映射为 `cron` crate 序号
+（周日 = 1、周一 = 2、…、周六 = 7）并升序去重输出。
+
+5 段表达式补全秒和年份为 `0 <min> <hour> <dom> <month> <dow-set> *`；6 段表达式
+补 `*` 年；7 段表达式保留显式年份，仅规范化星期字段。`validate_cron`、创建校验、
+编辑校验与 `next_run_after` 共用同一个规范化函数，避免各入口星期语义不一致。
+7 段单年任务只在指定年份触发，超过该年份后没有下一次触发。
+
+### 2. 任务时区
+
+`CronTask.timezone: String` 默认 `"local"`（`serde(default = ...)`；`CronTask::new`
+也设置为 `local`），旧记录缺少字段时同样按 `local` 反序列化。公开接受的语法为：
+
+- `local`（要求小写）：使用 `chrono::Local`，跟随本机时区与夏令时规则；
+- `UTC` 或 `Z`（大小写不敏感）：使用 `chrono::Utc`；
+- 固定偏移 `±HH:MM` 或 `UTC±HH:MM`（`UTC` 前缀大小写不敏感）：`HH` 为两位 00–14，
+  `MM` 为两位 00–59，偏移范围限制在 `-12:00..=+14:00`，使用 `chrono::FixedOffset`。
+
+IANA 名称（如 `Asia/Shanghai`、`Etc/UTC`）、`GMT`、`UTC+8`、缺前导零、带秒或
+越界偏移一律拒绝。`CronTask::validate_timezone(&self) -> bool` 提供校验 API。
+`next_run_after` 在任务时区中调用 `Schedule::after`，再把触发时刻转换为 UTC 返回；
+边界严格独占（cron crate 从边界后一秒开始查找）。`local` 下不存在的或歧义的本地
+墙上时间由 chrono/cron 的既有解析行为跳过；需要确定性跨 DST 行为的任务应显式选择
+UTC 或固定偏移，测试也使用 UTC 与固定偏移。
+
+### 3. 宿主不透明元数据
+
+`CronTask.metadata: Option<serde_json::Value>` 使用 `serde(default,
+skip_serializing_if = "Option::is_none")`。framework 只保存、序列化和原样返回它，
+不解释工作区、通知或任何产品语义；`None` 时不出现在 JSON 中。`CronTaskEdit` 增加
+可选 `timezone` 与 `metadata`（`serde(default)`）：`None` 保留当前值，`Some` 应用
+新值；编辑变更后仍走原有 definition/control revision 语义。
+
+### 4. 写入前校验
+
+`CronTaskStore::add_inner` 在加锁和写入前校验 cron 与 timezone；`edit_inner` 在应用
+可选字段后校验 cron、星期与 timezone，再判断 no-op 或提交。非法输入不得写入
+definition、`definition_id`、`control_revision` 或持久文件/Store 行。创建返回
+`ReactError`；编辑返回 `SchedulerEditError::InvalidCron` 或新增的
+`SchedulerEditError::InvalidTimezone`。
+
+### 5. SQLite 调度后端下沉
+
+`SqliteScheduleStore`、`ensure_schedule_schema`、`open_schedule_store`、
+`with_authoritative_definitions` 与 `SCHEDULE_DDL` 迁移到
+`echo_orchestration/src/scheduler/schedule_sqlite.rs`。`echo_orchestration` 新增
+`sqlite` feature（启用 `echo_state/sqlite`），`scheduler/mod.rs` 在 cfg 下重导出；
+`echo_agent` 的 `sqlite` feature 追加 `echo_orchestration/sqlite`，因此
+`echo_agent::scheduler` 继续透出这些 API。表名 `echo_agent_schedule` /
+`echo_agent_schedule_occurrence` 与 DDL 保持不变，`scope_id` 始终由调用方传入，
+store 不猜测工作区或用户划分；`with_authoritative_definitions` 的定义行权威、
+revision 校验和 occurrence/delivery 同事务语义原样保留，全部测试迁移为
+`echo_state` 导入。`echo_state::sqlite` 额外重导出 `rusqlite`，使框架内迁移无需
+新增直接依赖或改动锁文件。应用侧的 `business_scope_id` 推导与旧实现删除留给后续
+薄适配任务，不在本次改动应用代码。
+
+## 取舍与影响
+
+- 统一按标准星期语义解释后，此前带名称/范围/步长的表达式会按用户预期执行；默认
+  时区为 `local` 后，未显式设置时区的任务从此前隐式 UTC 改为本机时区。需要 UTC
+  的任务必须设置 `"UTC"`；这是本次明确的产品语义变化。
+- 不接受 IANA 名称换取零新增依赖和可预测的固定偏移行为；`local` 仍通过 chrono 使用
+  本机 DST 数据。
+- 时区字符串不强制规范化存储（`utc`、`Z`、`+00:00`、`UTC+00:00` 保留原输入），
+  但语义相同；错误信息只报告输入字符串。
+- `metadata` 保持不透明，避免 framework 感知工作区或通知策略；宿主负责其结构约定。
+- SQLite 后端进入 framework 后，其它宿主可直接复用业务契约与 DDL；应用仍需提供
+  scope 推导、定义存储适配与 runner 的 Agent 回调。
+- 无新增 crate 依赖，`Cargo.lock` 不变；API 变更包括 `CronTask` 新字段、
+  `validate_timezone`、`CronTaskEdit` 新字段、`SchedulerEditError::InvalidTimezone`、
+  `echo_orchestration::scheduler` 的 `sqlite` 重导出和 `echo_state::sqlite::rusqlite`。
+- `echo-agent-learning/examples/demo70_scheduler.rs` 同步 `CronTaskEdit` 新字段；
+  `tests/scheduler_sqlite_facade.rs` 验证 `echo_agent` 门面在 `sqlite` feature 下的
+  `echo_agent::scheduler` 重导出与 store 打开路径。
+  CLI 的调用点与本地 SQLite 实现由后续任务迁移，不在本次修改。
+
+## 验证
+
+在独立 worktree 中使用自有 target 执行：
+
+- `cargo fmt --all`（exit 0）、`cargo fmt --all -- --check`（exit 0）
+- `cargo test -p echo_orchestration --all-features scheduler`：102 passed，0 failed
+  （覆盖标准星期、时区、metadata、创建/编辑校验、7 段单次任务、authoritative
+  definitions 及迁移的 SQLite 后端全部测试）
+- `cargo test -p echo_agent --no-default-features --features sqlite --test
+  scheduler_sqlite_facade`：1 passed，0 failed（验证门面重导出与 `sqlite` feature 透传）
+- `cargo check -p echo_agent --no-default-features --features sqlite`（exit 0）
+- `cargo check -p echo_agent --no-default-features`（exit 0）
+- `cargo check -p echo-agent-learning --example demo70_scheduler`（exit 0）
+- `cargo clippy -p echo_orchestration --all-features --all-targets -- -D warnings`
+  （exit 0）
+- `cargo clippy -p echo_orchestration --lib --all-features -- -D clippy::unwrap_used
+  -D clippy::expect_used -D clippy::panic -D clippy::unreachable`（exit 0）
+
+
+---
+
+Source: https://echo-agent.dev/en/docs/adr-0120-dingtalk-stream-channel
+
+# ADR 0120 钉钉机器人 Stream 长连接渠道
+
+## 背景和候选
+
+echo-agent 的渠道能力已有 QQ Bot、飞书、企业微信和个人微信。桌面宿主不能假定有公网回调地址；钉钉企业内部应用机器人的 Stream 模式由本机主动建立 WebSocket，官方协议说明了连接注册、系统 ping/disconnect 与机器人消息回调。[钉钉 Stream 协议](https://open.dingtalk.com/document/direction/stream-mode-protocol-access-description)使用一次性 ticket 注册连接，再以 `CALLBACK` 订阅 `/v1.0/im/bot/messages/get`；机器人消息的回调 data 包含会话、发送者、消息类型与短期 `sessionWebhook`。
+
+可选方案包括：只支持自定义群机器人 Webhook（不能接收消息）、要求用户提供公网 HTTP 回调地址（违背桌面应用前提）、或复用官方 Java/Node SDK 另起网关进程（复制运行循环与凭据边界）。选择在现有 `ChannelPlugin`、`ChannelManager`、发送队列与传输观察内实现本机 Stream 客户端和会话 Webhook 回复。
+
+## 决策与影响
+
+- `echo-integration` 新增 `channels::dingtalk::{DingTalkChannel, DingTalkConfig}`，在 `channels` feature 下导出。配置只有 Client ID、Client Secret 与可替换的 API 基址；Debug 输出不暴露 Secret，错误与日志经过凭据和 URL 脱敏。
+- 每个渠道实例只持有一条 Stream 连接。启动任务按退避重连，每次重连重新向 `/v1.0/gateway/connections/open` 注册新 ticket；ticket 不落盘、不复用。只有 WebSocket 握手成功才发布 `ChannelTransportEvidence::DingTalkStreamConnected` 的 Ready 观察，它不代表消息送达。
+- 只订阅机器人消息回调，不订阅 `EVENT`。系统 ping 以原 `messageId` 和 `opaque` 应答，即使 disconnect 缺少 `messageId` 也重新注册并重连。机器人回调在宿主确认准入后才记录 `msgId`，五分钟内对重复回调逐次应答，不重复执行。记录容量为 4096，满时淘汰最早的记录。错误帧不携带凭据或原始消息正文到日志。
+- 仅处理机器人单聊和群内 @ 的文字消息（含富文本文字、语音识别结果与媒体占位文本）。群聊与单聊分别以 `conversationId` 为会话目标；发送者优先使用 `senderStaffId` 并以 `staff:` 命名空间隔离，缺省使用 `senderId` 的 `sender:` 命名空间。未知会话类型、缺失身份或空文本不进入 Agent。
+- 群聊遵循机器人订阅的 @ 语义，兼容省略可选字段 `isInAtList` 的回调。若该字段存在，只有布尔值 `true` 可以进入 Agent。
+- 生产注册使用 HTTPS，连接使用 WSS。会话回复只接受钉钉官方 `oapi.dingtalk.com` 或配置基址同源的 `/robot/sendBySession`，要求非空 `session` 参数。禁用自动重定向，HTTP 错误仅保留状态或平台错误码，避免凭据与消息内容随错误回显。回环 HTTP 和 WS 仅供测试。
+- 回复只通过随入站消息下发的 `sessionWebhook` 发送 Markdown 消息。该地址是短期凭证，只保存在当前渠道实例内存中，以 `conversationId` 为键、按过期时间清理并限制容量；换实例或过期后必须等用户的新消息刷新。发送以 HTTP 成功且 `errcode == 0` 为平台接纳；明确的非零错误或非 2xx 为 Rejected，网络失败或无法确认的响应为 Unknown，不自动重发。渠道停止关闭新准入、取消连接并等待原发送任务与 dispatch owner 结算。
+- 本实现不包含主动推送、互动卡片、媒体上传、事件订阅和定时任务/后台任务通知。需要主动通知的宿主应使用其它渠道或基于开放平台接口扩展，而不能把短期会话 Webhook 持久化为定时目的地。
+
+本地 fixture 覆盖连接注册、WebSocket 回调、ACK、会话 Webhook 回复、重复消息排重与无路由不触网；真实钉钉组织、应用权限和手机端收件需单独验收。官方参数语义以[机器人接收消息](https://open.dingtalk.com/document/development/receive-message.md)与 [Stream 协议描述](https://open-dingtalk.github.io/developerpedia/docs/learn/stream/protocol/)为准。
+
+
+---
+
 Source: https://echo-agent.dev/en/docs/knowledge-overview
 
 # echo-agent Knowledge Base
@@ -60693,6 +61090,12 @@ Built-in, plugin, direct, planned, fork, teammate, team-member, and primary Task
 ## Deterministic command-cell watch
 
 `watch_cell` uses the framework `CommandCellWatcher` to retain one background command, drain its byte cursor, and publish typed terminal truth without dispatching a model or Subagent. Echo adds exact workspace/conversation/root identity, generation idempotency, durable Ready/delivery/ack facts, recovery, and shared surface projection. Interrupting a watch does not stop the underlying command.
+
+## Scheduled tasks and learning suggestions
+
+Ask Echo to schedule a one-time reminder, a recurring task or an interval, then check the next run and notification destination. Tasks run locally in their original workspace while Echo is running. An IM destination is required to enable a user schedule. Feishu and QQ notifications return to the originating chat, subject to platform permissions. Echo records delivery separately from execution and avoids automatic resends when delivery is uncertain.
+
+Review suggestions and their sources before accepting them. Long-term memories, rules, skills and changes have separate views. Echo can fetch and extract known URLs. You can configure a search service through MCP.
 
 ## Personal Weixin
 

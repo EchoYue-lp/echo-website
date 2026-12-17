@@ -1,10 +1,20 @@
 # IM Channels —— 接入即时通讯平台
 
-echo-agent 支持将 Agent 接入 QQ Bot、飞书等 IM 平台，通过插件化架构实现消息自动收发。个人微信原生 adapter 已加入当前源码候选；其编译、原生接入及真实平台验收仍待完成，限制见下文。
+echo-agent 支持将 Agent 接入 QQ Bot、飞书、钉钉等 IM 平台，通过插件化架构实现消息自动收发。个人微信原生 adapter 已加入当前源码候选；其编译、原生接入及真实平台验收仍待完成，限制见下文。
 
 渠道服务持有已准入消息的完整发送流。QQ／飞书的接收循环等待原内层 handler 初始化结果后继续读取，后续正文发送与 HITL 等待由原服务继续驱动；`handle_stream_with_admission` 只转交原初始化结果，不新增输入或任务状态。断线不会丢弃已准入的发送流。
 
 `OutboundSendObserver` 分别观察队列准入、实际网络准入与原发送结果。确定未开始 HTTP 的失败为 `NotSent`，在途请求缺少可确认回执为 `Unknown`；应用决定恢复策略。QQ／飞书原 sender 观察已入队请求的回执，调用者退出不取消该观察。停止时关闭新准入、结算未发送项并等待已开始 HTTP，自然 join 原任务；仅原关闭分支产生的未发送结果属于正常退出，存储或 token 错误仍单独保留。
+
+## 钉钉机器人 Stream 长连接
+
+在钉钉开发者后台创建企业内部应用机器人并选择 Stream 模式后，把应用 Client ID 与 Client Secret 交给 `DingTalkConfig::new(client_id, client_secret)`，并使用 `channels` feature 下的 `echo_agent::channels::{DingTalkChannel, DingTalkConfig}`。渠道向 `/v1.0/gateway/connections/open` 注册一次性连接凭证，再从本机建立 WebSocket，无需公网回调地址。`start` 成功只表示原传输任务已启动；只有传输观察状态为 Ready 且证据是 `DingTalkStreamConnected` 才表示 WebSocket 握手已确认。
+
+服务端请求断连时，渠道会重新注册并自动连接。群聊回调明确标记未 @ 机器人时会被忽略。渠道只对已接纳的消息按 `msgId` 排重，窗口为五分钟。收到重复回调时仍向平台确认，同一条消息只交给 Agent 一次。
+
+默认使用钉钉的 HTTPS 会话回复地址。专有网关可通过 `with_api_domain` 设置 HTTPS 基址并提供同源的 `/robot/sendBySession?session=…`。注册和回复均不跟随 HTTP 重定向。本地回环 HTTP 仅限测试构建或显式开启 `echo_integration/channel-test-support`。
+
+入口只处理单聊和群内 @ 机器人的文字消息，包括富文本文字和语音识别文本。发送者优先使用 `staff:<senderStaffId>`，缺失时使用 `sender:<senderId>`，群聊以 `conversationId` 作为独立会话目标。回复通过每条入站消息下发的 `sessionWebhook` 以 Markdown 发送；该地址是短期凭证，只保存在当前渠道实例内存中，按会话复用，过期或换实例即失效，因此不能作为定时任务或后台任务的通知目的地。平台接纳以 HTTP 成功且 `errcode == 0` 为准；明确的拒绝不重发，无响应或无法确认的响应为 Unknown。本实现不注册事件订阅，不支持主动推送、互动卡片、媒体上传或媒体收发。详见 [ADR 0120](../adr/0120-dingtalk-stream-channel.md)。
 
 ## 企业微信智能机器人
 

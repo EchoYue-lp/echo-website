@@ -207,6 +207,8 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0116 企业微信智能机器人长连接 | echo-agent 文档: https://echo-agent.dev/docs/adr-0116-wecom-channel
 - 0117 按协议组织 Provider 适配器 | echo-agent 文档: https://echo-agent.dev/docs/adr-0117-protocol-native-provider-layout
 - ADR 0118 回归上游的 Excel 与 Polars 依赖 | echo-agent 文档: https://echo-agent.dev/docs/adr-0118-registry-media
+- ADR 0119 调度器标准星期、时区、宿主元数据与 SQLite 后端下沉 | echo-agent 文档: https://echo-agent.dev/docs/adr-0119-scheduler-weekday-timezone-metadata
+- ADR 0120 钉钉机器人 Stream 长连接渠道 | echo-agent 文档: https://echo-agent.dev/docs/adr-0120-dingtalk-stream-channel
 - 知识库概述 | echo-agent 文档: https://echo-agent.dev/docs/knowledge-overview
 - Agent 设计模式 | echo-agent 文档: https://echo-agent.dev/docs/agent-patterns
 - MCP 协议深入 | echo-agent 文档: https://echo-agent.dev/docs/mcp-protocol-deep-dive
@@ -388,6 +390,8 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0116 企业微信智能机器人长连接 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0116-wecom-channel
 - 0117 按协议组织 Provider 适配器 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0117-protocol-native-provider-layout
 - ADR 0118 回归上游的 Excel 与 Polars 依赖 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0118-registry-media
+- ADR 0119 调度器标准星期、时区、宿主元数据与 SQLite 后端下沉 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0119-scheduler-weekday-timezone-metadata
+- ADR 0120 钉钉机器人 Stream 长连接渠道 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0120-dingtalk-stream-channel
 - Knowledge Base Overview | echo-agent Documentation: https://echo-agent.dev/en/docs/knowledge-overview
 - Agent Design Patterns | echo-agent Documentation: https://echo-agent.dev/en/docs/agent-patterns
 - MCP Protocol Deep Dive | echo-agent Documentation: https://echo-agent.dev/en/docs/mcp-protocol-deep-dive

@@ -961,4 +961,20 @@ export const frameworkAdrDocs = [
     },
     filePath: './content/echo-agent/adr/0118-registry-media.md',
   },
+  {
+    slug: 'adr-0119-scheduler-weekday-timezone-metadata',
+    title: {
+      zh: 'ADR 0119 调度器标准星期、时区、宿主元数据与 SQLite 后端下沉',
+      en: 'ADR 0119 调度器标准星期、时区、宿主元数据与 SQLite 后端下沉',
+    },
+    filePath: './content/echo-agent/adr/0119-scheduler-weekday-timezone-metadata.md',
+  },
+  {
+    slug: 'adr-0120-dingtalk-stream-channel',
+    title: {
+      zh: 'ADR 0120 钉钉机器人 Stream 长连接渠道',
+      en: 'ADR 0120 钉钉机器人 Stream 长连接渠道',
+    },
+    filePath: './content/echo-agent/adr/0120-dingtalk-stream-channel.md',
+  },
 ];

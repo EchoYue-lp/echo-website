@@ -77,6 +77,12 @@ Built-in, plugin, direct, planned, fork, teammate, team-member, and primary Task
 
 `watch_cell` uses the framework `CommandCellWatcher` to retain one background command, drain its byte cursor, and publish typed terminal truth without dispatching a model or Subagent. Echo adds exact workspace/conversation/root identity, generation idempotency, durable Ready/delivery/ack facts, recovery, and shared surface projection. Interrupting a watch does not stop the underlying command.
 
+## Scheduled tasks and learning suggestions
+
+Ask Echo to schedule a one-time reminder, a recurring task or an interval, then check the next run and notification destination. Tasks run locally in their original workspace while Echo is running. An IM destination is required to enable a user schedule. Feishu and QQ notifications return to the originating chat, subject to platform permissions. Echo records delivery separately from execution and avoids automatic resends when delivery is uncertain.
+
+Review suggestions and their sources before accepting them. Long-term memories, rules, skills and changes have separate views. Echo can fetch and extract known URLs. You can configure a search service through MCP.
+
 ## Personal Weixin
 
 The candidate distinguishes configured/authorized, authenticated-poll Ready,

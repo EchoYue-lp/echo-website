@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "framework": {
     "repository": "https://github.com/EchoYue-lp/echo-agent",
-    "revision": "676c3109d3e919c9ba503a300055c019eb2d6439",
+    "revision": "1c868ae5c4a444673c6ad7a653f5c1c402d8ef03",
     "authority": "Framework documents with matching English and Chinese source paths are copied without semantic edits. Language-specific contributor material remains authoritative upstream.",
     "files": [
       {
@@ -78,7 +78,7 @@
       {
         "sourcePath": "docs/en/15-im-channels.md",
         "destination": "src/docs/content/echo-agent/en/15-im-channels.md",
-        "sha256": "a05ae5e974afe23827511a5a63c0e3c0af780ed9a6b20da569af128d02345e76"
+        "sha256": "06890742516de7a076edac3e6a8fc7a4342cfcc17829047be50229c3f235f796"
       },
       {
         "sourcePath": "docs/en/17-graph-workflow.md",
@@ -821,6 +821,16 @@
         "sha256": "050fbd42b821334706d2be70882b77155eaa581675594f8cd4cc228c2a5a6b72"
       },
       {
+        "sourcePath": "docs/adr/0119-scheduler-weekday-timezone-metadata.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0119-scheduler-weekday-timezone-metadata.md",
+        "sha256": "b8b1752420967f3b6b27057bca7071afd73cd6eef00748ce3d7dc7ee2bf478c0"
+      },
+      {
+        "sourcePath": "docs/adr/0120-dingtalk-stream-channel.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0120-dingtalk-stream-channel.md",
+        "sha256": "2e266b0d8528917c1abeb0d0057d40f3b833d1cedefac4d0f9da981707d04b74"
+      },
+      {
         "sourcePath": "docs/en/architecture.md",
         "destination": "src/docs/content/echo-agent/en/architecture.md",
         "sha256": "c07080846b2956f818bebeb22ebb1906c31cd4f300016baec983d2eabd7b0161"
@@ -953,7 +963,7 @@
       {
         "sourcePath": "docs/zh/15-im-channels.md",
         "destination": "src/docs/content/echo-agent/zh/15-im-channels.md",
-        "sha256": "93b12d5a8949047e7c42745be51d4fdd531fd107bf58712d226d961e9d4567f7"
+        "sha256": "b00cbaa1bb4ffaca17d4ae5a093298c1e9713505f30ea2f25987b58d3108da4d"
       },
       {
         "sourcePath": "docs/zh/17-graph-workflow.md",
@@ -1013,7 +1023,7 @@
       {
         "sourcePath": "docs/zh/29-long-running-tasks.md",
         "destination": "src/docs/content/echo-agent/zh/29-long-running-tasks.md",
-        "sha256": "bfdc1f88418ac4acb22dfada3d63c39cd6f778e6cf08cd03bbe50a150e2be4e9"
+        "sha256": "a7190143ee9b5d698b2f8dc781e922890dc43b79e053a707a1969b402a14d79c"
       },
       {
         "sourcePath": "docs/zh/30-react-safety.md",
@@ -1078,7 +1088,7 @@
       {
         "sourcePath": "docs/zh/41-persistence-concepts.md",
         "destination": "src/docs/content/echo-agent/zh/41-persistence-concepts.md",
-        "sha256": "664faf0433cda95a9501750db0e385e7ffe2b6786ca7c31aac09245bb0c6d390"
+        "sha256": "7ccd76656c7403f1b140ed4c9428bce3dc8689458cfbd99589ed3a23beb119cb"
       },
       {
         "sourcePath": "docs/zh/41-shell-text-tools.md",
@@ -1696,6 +1706,16 @@
         "sha256": "050fbd42b821334706d2be70882b77155eaa581675594f8cd4cc228c2a5a6b72"
       },
       {
+        "sourcePath": "docs/adr/0119-scheduler-weekday-timezone-metadata.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0119-scheduler-weekday-timezone-metadata.md",
+        "sha256": "b8b1752420967f3b6b27057bca7071afd73cd6eef00748ce3d7dc7ee2bf478c0"
+      },
+      {
+        "sourcePath": "docs/adr/0120-dingtalk-stream-channel.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0120-dingtalk-stream-channel.md",
+        "sha256": "2e266b0d8528917c1abeb0d0057d40f3b833d1cedefac4d0f9da981707d04b74"
+      },
+      {
         "sourcePath": "docs/zh/architecture.md",
         "destination": "src/docs/content/echo-agent/zh/architecture.md",
         "sha256": "065c644ed590e9ed522a1efaba0c812a72beebf21572c0e6c620227c5e965e8b"
@@ -1760,7 +1780,7 @@
   "applicationProjection": {
     "repository": "https://github.com/EchoYue-lp/echo-agent-cli",
     "reviewedRevision": "dbaf66c26407591a85c60bc9511d16bf512afba3",
-    "status": "reviewed-source",
+    "status": "source-correction-pending-source-review",
     "authority": "已核对框架和应用的 main 文档与实现，更新模型配置、思考档位、企业微信权限及依赖审计说明。真实设备验收与发布状态单独记录。",
     "sourceFiles": [
       {
@@ -2407,7 +2427,7 @@
     "files": [
       {
         "destination": "src/docs/content/eko/en/capabilities.md",
-        "sha256": "eeec696968ca795b66f754711a6664ee1286be930f021746faf81a3df6ce259f"
+        "sha256": "231756b28b02bf359b5341c2aa45ea039ab036c555b96c187e978e981d7a8bdf"
       },
       {
         "destination": "src/docs/content/eko/en/getting-started.md",
@@ -2423,15 +2443,15 @@
       },
       {
         "destination": "src/docs/content/eko/zh/capabilities.md",
-        "sha256": "2f929368b8ac2c89a5c03bc16e8d0eb6214fe77839036807c5fcbf33b83eb41d"
+        "sha256": "3a700a724d051f77670e7982366972a83b6a02d272907f2d6c84ecafbddcd64c"
       },
       {
         "destination": "src/docs/content/eko/zh/getting-started.md",
-        "sha256": "023246e3b2c7d83951c5274d4fb1f6c71a7fef1ed9b54a875180132273edec71"
+        "sha256": "62f7f258de71ed9e6f4d61dc022cdc8a696add0f578318f95274c00b4cbf9cf0"
       },
       {
         "destination": "src/docs/content/eko/zh/overview.md",
-        "sha256": "8ce01087e0416a44bd36415851d27bee028e175343c700a0136a500f98935f57"
+        "sha256": "b0327161358d4363ea82968bac6394ee28ab12b04e507da57fcffc7b3b8db588"
       },
       {
         "destination": "src/docs/content/eko/zh/storage.md",
