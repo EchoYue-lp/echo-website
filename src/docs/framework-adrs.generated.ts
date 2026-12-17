@@ -977,4 +977,20 @@ export const frameworkAdrDocs = [
     },
     filePath: './content/echo-agent/adr/0120-dingtalk-stream-channel.md',
   },
+  {
+    slug: 'adr-0121-im-callbacks',
+    title: {
+      zh: 'ADR 0121 机器人扫码和加密回调',
+      en: 'ADR 0121 机器人扫码和加密回调',
+    },
+    filePath: './content/echo-agent/adr/0121-im-callbacks.md',
+  },
+  {
+    slug: 'adr-0122-dingtalk-notifications',
+    title: {
+      zh: 'ADR 0122 钉钉机器人主动通知',
+      en: 'ADR 0122 钉钉机器人主动通知',
+    },
+    filePath: './content/echo-agent/adr/0122-dingtalk-notifications.md',
+  },
 ];

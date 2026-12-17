@@ -209,6 +209,8 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0118 回归上游的 Excel 与 Polars 依赖 | echo-agent 文档: https://echo-agent.dev/docs/adr-0118-registry-media
 - ADR 0119 调度器标准星期、时区、宿主元数据与 SQLite 后端下沉 | echo-agent 文档: https://echo-agent.dev/docs/adr-0119-scheduler-weekday-timezone-metadata
 - ADR 0120 钉钉机器人 Stream 长连接渠道 | echo-agent 文档: https://echo-agent.dev/docs/adr-0120-dingtalk-stream-channel
+- ADR 0121 机器人扫码和加密回调 | echo-agent 文档: https://echo-agent.dev/docs/adr-0121-im-callbacks
+- ADR 0122 钉钉机器人主动通知 | echo-agent 文档: https://echo-agent.dev/docs/adr-0122-dingtalk-notifications
 - 知识库概述 | echo-agent 文档: https://echo-agent.dev/docs/knowledge-overview
 - Agent 设计模式 | echo-agent 文档: https://echo-agent.dev/docs/agent-patterns
 - MCP 协议深入 | echo-agent 文档: https://echo-agent.dev/docs/mcp-protocol-deep-dive
@@ -392,6 +394,8 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0118 回归上游的 Excel 与 Polars 依赖 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0118-registry-media
 - ADR 0119 调度器标准星期、时区、宿主元数据与 SQLite 后端下沉 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0119-scheduler-weekday-timezone-metadata
 - ADR 0120 钉钉机器人 Stream 长连接渠道 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0120-dingtalk-stream-channel
+- ADR 0121 机器人扫码和加密回调 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0121-im-callbacks
+- ADR 0122 钉钉机器人主动通知 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0122-dingtalk-notifications
 - Knowledge Base Overview | echo-agent Documentation: https://echo-agent.dev/en/docs/knowledge-overview
 - Agent Design Patterns | echo-agent Documentation: https://echo-agent.dev/en/docs/agent-patterns
 - MCP Protocol Deep Dive | echo-agent Documentation: https://echo-agent.dev/en/docs/mcp-protocol-deep-dive
@@ -11380,6 +11384,12 @@ echo-agent 支持将 Agent 接入 QQ Bot、飞书、钉钉等 IM 平台，通过
 
 `OutboundSendObserver` 分别观察队列准入、实际网络准入与原发送结果。确定未开始 HTTP 的失败为 `NotSent`，在途请求缺少可确认回执为 `Unknown`；应用决定恢复策略。QQ／飞书原 sender 观察已入队请求的回执，调用者退出不取消该观察。停止时关闭新准入、结算未发送项并等待已开始 HTTP，自然 join 原任务；仅原关闭分支产生的未发送结果属于正常退出，存储或 token 错误仍单独保留。
 
+## 机器人扫码与 URL 回调
+
+QQ 的 `echo_agent::channels::integration::qq_binding::Binding::begin()` 发起绑定。宿主仅展示 `qr_url()` 生成的临时二维码，轮询 `poll()`，取消或过期后释放绑定。获得凭据后单独启动渠道。
+
+QQ 和钉钉实例可调用 `with_webhook` 代替长连接。飞书使用 `FeishuConfig::new_webhook` 和可选的 `FeishuChannel::with_webhook_encrypt_key`。启用回调时将 HTTPS 入口转发到本地监听器，保留签名头、查询参数和请求原文。监听成功仅产生 `LocalWebhookListener`。详见[回调协议决策](../adr/0121-im-callbacks.md)。
+
 ## 钉钉机器人 Stream 长连接
 
 在钉钉开发者后台创建企业内部应用机器人并选择 Stream 模式后，把应用 Client ID 与 Client Secret 交给 `DingTalkConfig::new(client_id, client_secret)`，并使用 `channels` feature 下的 `echo_agent::channels::{DingTalkChannel, DingTalkConfig}`。渠道向 `/v1.0/gateway/connections/open` 注册一次性连接凭证，再从本机建立 WebSocket，无需公网回调地址。`start` 成功只表示原传输任务已启动；只有传输观察状态为 Ready 且证据是 `DingTalkStreamConnected` 才表示 WebSocket 握手已确认。
@@ -11388,7 +11398,7 @@ echo-agent 支持将 Agent 接入 QQ Bot、飞书、钉钉等 IM 平台，通过
 
 默认使用钉钉的 HTTPS 会话回复地址。专有网关可通过 `with_api_domain` 设置 HTTPS 基址并提供同源的 `/robot/sendBySession?session=…`。注册和回复均不跟随 HTTP 重定向。本地回环 HTTP 仅限测试构建或显式开启 `echo_integration/channel-test-support`。
 
-入口只处理单聊和群内 @ 机器人的文字消息，包括富文本文字和语音识别文本。发送者优先使用 `staff:<senderStaffId>`，缺失时使用 `sender:<senderId>`，群聊以 `conversationId` 作为独立会话目标。回复通过每条入站消息下发的 `sessionWebhook` 以 Markdown 发送；该地址是短期凭证，只保存在当前渠道实例内存中，按会话复用，过期或换实例即失效，因此不能作为定时任务或后台任务的通知目的地。平台接纳以 HTTP 成功且 `errcode == 0` 为准；明确的拒绝不重发，无响应或无法确认的响应为 Unknown。本实现不注册事件订阅，不支持主动推送、互动卡片、媒体上传或媒体收发。详见 [ADR 0120](../adr/0120-dingtalk-stream-channel.md)。
+入口只处理单聊和群内 @ 机器人的文字消息，包括富文本文字和语音识别文本。发送者优先使用 `staff:<senderStaffId>`，缺失时使用 `sender:<senderId>`，群聊以 `conversationId` 作为独立会话目标。回复通过每条入站消息下发的 `sessionWebhook` 以 Markdown 发送；该地址是短期凭证，只保存在当前渠道实例内存中，按会话复用，过期或换实例即失效，因此不能作为定时任务或后台任务的通知目的地。平台接纳以 HTTP 成功且 `errcode == 0` 为准；明确的拒绝不重发，无响应或无法确认的响应为 Unknown。如需由宿主主动通知指定会话，请使用独立的 `DingTalkConfig::notify_text`，详见[主动通知决策](../adr/0122-dingtalk-notifications.md)。不支持互动卡片和媒体收发。详见 [ADR 0120](../adr/0120-dingtalk-stream-channel.md)。
 
 ## 企业微信智能机器人
 
@@ -11396,7 +11406,7 @@ echo-agent 支持将 Agent 接入 QQ Bot、飞书、钉钉等 IM 平台，通过
 
 在 `channels` feature 下使用 `echo_agent::channels::wecom::{WecomAccess, WecomChannel, WecomConfig}`。通过 `WecomChannel::new(config, store)` 注入支持原子条件写入的独立 Store，注册到 ChannelManager。宿主通过 `WecomConfig.access` 指定对话范围。`WecomAccess::All` 接受所有单聊和群内 @ 机器人的文字，`DirectOnly` 只接受单聊，`Allowlist` 要求成员在名单中，单聊还需开启 `direct`，群聊还需群 ID 匹配。名单模式下空成员名单拒绝所有人。每个机器人同一时间只连接一个实例，确认 `WecomSubscribed` 后才可使用。
 
-入口只处理普通文字。回复以已公开的完整片段更新，主动推送使用原实例的 `sender().push(...)`，要求目标已经与机器人交互。发送者需检查 SendResult，保留未发送、平台接纳、拒绝及未知的区别。可运行 `cargo test -p echo_integration --features channels --lib channels::channels::wecom` 验证本地协议。详见 [ADR 0116](../adr/0116-wecom-channel.md)。
+入口只处理普通文字。宿主可通过 `sender().verified_conversations().await` 从当前机器人及凭据代次的协议记录恢复最近 512 个已授权单聊或群聊，返回会话类型、接收地址和最近交互时间（Unix 秒）。原始发现列表不构成授权。回复以已公开的完整片段更新，主动推送使用原实例的 `sender().push(...)`，要求目标已经与机器人交互。发送者需检查 SendResult，保留未发送、平台接纳、拒绝及未知的区别。可运行 `cargo test -p echo_integration --features channels --lib channels::channels::wecom` 验证本地协议。详见 [ADR 0116](../adr/0116-wecom-channel.md)。
 
 ## 架构概览
 
@@ -29152,6 +29162,41 @@ echo-agent 的渠道能力已有 QQ Bot、飞书、企业微信和个人微信�
 - 本实现不包含主动推送、互动卡片、媒体上传、事件订阅和定时任务/后台任务通知。需要主动通知的宿主应使用其它渠道或基于开放平台接口扩展，而不能把短期会话 Webhook 持久化为定时目的地。
 
 本地 fixture 覆盖连接注册、WebSocket 回调、ACK、会话 Webhook 回复、重复消息排重与无路由不触网；真实钉钉组织、应用权限和手机端收件需单独验收。官方参数语义以[机器人接收消息](https://open.dingtalk.com/document/development/receive-message.md)与 [Stream 协议描述](https://open-dingtalk.github.io/developerpedia/docs/learn/stream/protocol/)为准。
+
+
+---
+
+Source: https://echo-agent.dev/docs/adr-0121-im-callbacks
+
+# ADR 0121 机器人扫码和加密回调
+
+日期 2026-12-17
+
+## 决策
+
+在 channels 特性中为 QQ 和钉钉增加接收回调的可选构造方法，在飞书现有回调入口增加官方加密格式。默认仍为现有长连接。保持已有配置构造和旧版飞书自定义 HMAC 签名接口兼容，不把它用作飞书 Encrypt Key。每个实例复用原消息处理器、发送队列、取消令牌及等待关闭的任务句柄。回调服务只发布本地监听状态。公网路由、凭据存储和启动策略由宿主管理。
+
+- QQ 使用 [腾讯连接器](https://www.npmjs.com/package/@tencent-connect/qqbot-connector/v/1.2.0) 的绑定协议。临时密钥由本机生成，绑定结果用 AES-256-GCM 认证解密。宿主负责挑战过期和撤销。HTTP 接入参照 [腾讯插件](https://github.com/tencent-connect/openclaw-qqbot)，区分地址挑战与签名事件，事件只验证原始字节。
+- 飞书加密入口按[飞书事件实现](https://github.com/larksuite/oapi-sdk-go/blob/v3_main/event/event.go)校验请求头及原始正文，解密事件，按挑战和事件分别核对 Token。拒绝向明文降级。
+- 钉钉按[钉钉回调工具](https://github.com/open-dingtalk/DingTalk-Callback-Crypto)验证签名、加密填充、消息长度及应用身份，返回加密确认。仅沿用已有合法会话回复地址。
+- 新监听器只在签名、时效和消息准入通过后登记已处理消息。去重记录局限于当前实例，达到上限时拒绝新增，重启不承诺跨实例去重。监听地址应默认使用本机回环地址，外部接入由已有 HTTPS 网关转发。
+
+## 取舍
+
+复用已锁定的 ring、aes、cbc 和 sha1 实现，避免引入独立 Node 服务。SHA-1 仅用于校验与生成钉钉指定的回调签名。真实平台权限、外部回调可达性和用户实际收件需要独立确认。
+
+
+---
+
+Source: https://echo-agent.dev/docs/adr-0122-dingtalk-notifications
+
+# ADR 0122 钉钉机器人主动通知
+
+日期 2026-12-17
+
+在 [ADR 0120](0120-dingtalk-stream-channel.md) 既有回复路径之外提供显式的 `DingTalkConfig::notify_text`。由宿主选择并验证单个目标，框架不持有定时任务或联系人列表。仅适用于企业内部机器人，使用 Client ID 作为 robotCode，单聊使用企业员工 ID，群聊使用 openConversationId。应用需有主动发消息权限。
+
+按[钉钉开放平台 SDK 2.2.59](https://www.npmjs.com/package/@alicloud/dingtalk/v/2.2.59) 的 GetAccessToken、BatchSendOTO 和 OrgGroupSend 约定，以应用授权获取短期令牌，发送 sampleText。令牌不写入配置、投递记录或日志。收到 processQueryKey 且未被过滤、限流或报告无效员工时才返回 Accepted。无法确认接纳时返回 Unknown，由宿主保留结果，不重试。互动回复仍用原来的 sessionWebhook。
 
 
 ---
@@ -59478,6 +59523,41 @@ echo-agent 的渠道能力已有 QQ Bot、飞书、企业微信和个人微信�
 
 ---
 
+Source: https://echo-agent.dev/en/docs/adr-0121-im-callbacks
+
+# ADR 0121 机器人扫码和加密回调
+
+日期 2026-12-17
+
+## 决策
+
+在 channels 特性中为 QQ 和钉钉增加接收回调的可选构造方法，在飞书现有回调入口增加官方加密格式。默认仍为现有长连接。保持已有配置构造和旧版飞书自定义 HMAC 签名接口兼容，不把它用作飞书 Encrypt Key。每个实例复用原消息处理器、发送队列、取消令牌及等待关闭的任务句柄。回调服务只发布本地监听状态。公网路由、凭据存储和启动策略由宿主管理。
+
+- QQ 使用 [腾讯连接器](https://www.npmjs.com/package/@tencent-connect/qqbot-connector/v/1.2.0) 的绑定协议。临时密钥由本机生成，绑定结果用 AES-256-GCM 认证解密。宿主负责挑战过期和撤销。HTTP 接入参照 [腾讯插件](https://github.com/tencent-connect/openclaw-qqbot)，区分地址挑战与签名事件，事件只验证原始字节。
+- 飞书加密入口按[飞书事件实现](https://github.com/larksuite/oapi-sdk-go/blob/v3_main/event/event.go)校验请求头及原始正文，解密事件，按挑战和事件分别核对 Token。拒绝向明文降级。
+- 钉钉按[钉钉回调工具](https://github.com/open-dingtalk/DingTalk-Callback-Crypto)验证签名、加密填充、消息长度及应用身份，返回加密确认。仅沿用已有合法会话回复地址。
+- 新监听器只在签名、时效和消息准入通过后登记已处理消息。去重记录局限于当前实例，达到上限时拒绝新增，重启不承诺跨实例去重。监听地址应默认使用本机回环地址，外部接入由已有 HTTPS 网关转发。
+
+## 取舍
+
+复用已锁定的 ring、aes、cbc 和 sha1 实现，避免引入独立 Node 服务。SHA-1 仅用于校验与生成钉钉指定的回调签名。真实平台权限、外部回调可达性和用户实际收件需要独立确认。
+
+
+---
+
+Source: https://echo-agent.dev/en/docs/adr-0122-dingtalk-notifications
+
+# ADR 0122 钉钉机器人主动通知
+
+日期 2026-12-17
+
+在 [ADR 0120](0120-dingtalk-stream-channel.md) 既有回复路径之外提供显式的 `DingTalkConfig::notify_text`。由宿主选择并验证单个目标，框架不持有定时任务或联系人列表。仅适用于企业内部机器人，使用 Client ID 作为 robotCode，单聊使用企业员工 ID，群聊使用 openConversationId。应用需有主动发消息权限。
+
+按[钉钉开放平台 SDK 2.2.59](https://www.npmjs.com/package/@alicloud/dingtalk/v/2.2.59) 的 GetAccessToken、BatchSendOTO 和 OrgGroupSend 约定，以应用授权获取短期令牌，发送 sampleText。令牌不写入配置、投递记录或日志。收到 processQueryKey 且未被过滤、限流或报告无效员工时才返回 Accepted。无法确认接纳时返回 Unknown，由宿主保留结果，不重试。互动回复仍用原来的 sessionWebhook。
+
+
+---
+
 Source: https://echo-agent.dev/en/docs/knowledge-overview
 
 # echo-agent Knowledge Base
@@ -61093,7 +61173,9 @@ Built-in, plugin, direct, planned, fork, teammate, team-member, and primary Task
 
 ## Scheduled tasks and learning suggestions
 
-Ask Echo to schedule a one-time reminder, a recurring task or an interval, then check the next run and notification destination. Tasks run locally in their original workspace while Echo is running. An IM destination is required to enable a user schedule. Feishu and QQ notifications return to the originating chat, subject to platform permissions. Echo records delivery separately from execution and avoids automatic resends when delivery is uncertain.
+Ask Echo to schedule a one-time reminder, a recurring task or an interval, then check the next run and notification destination. Tasks run locally in their original workspace while Echo is running. To enable a schedule, choose one verified destination in Scheduled Tasks. Echo can ask for the channel and recipient during the conversation. Choose Set up later to save a paused task. You can change the destination without unlinking the existing account. Changes apply to future runs.
+
+DingTalk supports staff and group notifications when the robot has permission to send proactive messages. Personal Weixin sends to the person who scanned the login code. In WeCom, choose a direct conversation with the bot or a group. A short-lived code can identify a conversation without typing its ID. Feishu supports verified direct and group conversations. Existing QQ tasks can still reply to their originating chat. Echo records delivery separately from execution and avoids automatic resends when delivery is uncertain.
 
 Review suggestions and their sources before accepting them. Long-term memories, rules, skills and changes have separate views. Echo can fetch and extract known URLs. You can configure a search service through MCP.
 

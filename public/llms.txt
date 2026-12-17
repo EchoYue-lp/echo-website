@@ -209,6 +209,8 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0118 回归上游的 Excel 与 Polars 依赖 | echo-agent 文档: https://echo-agent.dev/docs/adr-0118-registry-media
 - ADR 0119 调度器标准星期、时区、宿主元数据与 SQLite 后端下沉 | echo-agent 文档: https://echo-agent.dev/docs/adr-0119-scheduler-weekday-timezone-metadata
 - ADR 0120 钉钉机器人 Stream 长连接渠道 | echo-agent 文档: https://echo-agent.dev/docs/adr-0120-dingtalk-stream-channel
+- ADR 0121 机器人扫码和加密回调 | echo-agent 文档: https://echo-agent.dev/docs/adr-0121-im-callbacks
+- ADR 0122 钉钉机器人主动通知 | echo-agent 文档: https://echo-agent.dev/docs/adr-0122-dingtalk-notifications
 - 知识库概述 | echo-agent 文档: https://echo-agent.dev/docs/knowledge-overview
 - Agent 设计模式 | echo-agent 文档: https://echo-agent.dev/docs/agent-patterns
 - MCP 协议深入 | echo-agent 文档: https://echo-agent.dev/docs/mcp-protocol-deep-dive
@@ -392,6 +394,8 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0118 回归上游的 Excel 与 Polars 依赖 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0118-registry-media
 - ADR 0119 调度器标准星期、时区、宿主元数据与 SQLite 后端下沉 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0119-scheduler-weekday-timezone-metadata
 - ADR 0120 钉钉机器人 Stream 长连接渠道 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0120-dingtalk-stream-channel
+- ADR 0121 机器人扫码和加密回调 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0121-im-callbacks
+- ADR 0122 钉钉机器人主动通知 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0122-dingtalk-notifications
 - Knowledge Base Overview | echo-agent Documentation: https://echo-agent.dev/en/docs/knowledge-overview
 - Agent Design Patterns | echo-agent Documentation: https://echo-agent.dev/en/docs/agent-patterns
 - MCP Protocol Deep Dive | echo-agent Documentation: https://echo-agent.dev/en/docs/mcp-protocol-deep-dive
