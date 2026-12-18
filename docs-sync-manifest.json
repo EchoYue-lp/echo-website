@@ -1799,7 +1799,7 @@
   },
   "applicationProjection": {
     "repository": "https://github.com/EchoYue-lp/echo-agent-cli",
-    "reviewedRevision": "ecb9fb06e6d9ad0e3a216daed2ccea7d5126cd1f",
+    "reviewedRevision": "0315259df643b3f0942c1c7a39d330c88796f196",
     "status": "source-reviewed-with-execution-limitations",
     "authority": "已核对 Echo 的新建任务、内置与自定义模式、IM 渠道、定时任务与接收会话设置。真实设备验收、平台收件和发布状态单独记录。",
     "sourceFiles": [
