@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "framework": {
     "repository": "https://github.com/EchoYue-lp/echo-agent",
-    "revision": "f47b98db7c4f58917ebdb6e77d17a5f6fc3f209e",
+    "revision": "dade7edf4ba48345cafc12f748a4f08b3769011e",
     "authority": "Framework documents with matching English and Chinese source paths are copied without semantic edits. Language-specific contributor material remains authoritative upstream.",
     "files": [
       {
@@ -1799,9 +1799,9 @@
   },
   "applicationProjection": {
     "repository": "https://github.com/EchoYue-lp/echo-agent-cli",
-    "reviewedRevision": "ca8d9b89b368c9340712584f8f6bac8748c496b0",
+    "reviewedRevision": "ecb9fb06e6d9ad0e3a216daed2ccea7d5126cd1f",
     "status": "source-reviewed-with-execution-limitations",
-    "authority": "已核对框架和应用的 main 文档与实现，更新模型配置、思考档位、企业微信权限及依赖审计说明。真实设备验收与发布状态单独记录。",
+    "authority": "已核对 Echo 的新建任务、内置与自定义模式、IM 渠道、定时任务与接收会话设置。真实设备验收、平台收件和发布状态单独记录。",
     "sourceFiles": [
       {
         "sourcePath": "docs/en/adr/0001-agent-collaboration.md",
@@ -2053,7 +2053,7 @@
       },
       {
         "sourcePath": "docs/en/configuration.md",
-        "sha256": "92d11df7ce2a58f9b7b5b54e0af318329b015f61cf2799fd8b6db969d8673482"
+        "sha256": "f21566f1d46807fb3064e4e2f9e1fe23d4f1f208dc281596cf0a6345e29c94d7"
       },
       {
         "sourcePath": "docs/en/features.md",
@@ -2061,7 +2061,7 @@
       },
       {
         "sourcePath": "docs/en/getting-started.md",
-        "sha256": "d2cf062a3b5da553b46374fac1295d250ac263ad811c61afbb441da45746fe3c"
+        "sha256": "88807218c407cc0a190d15506bc6a019c7bfc736d8edb64bc47ea3ee126ad307"
       },
       {
         "sourcePath": "docs/en/guides/gui-hitl-dialog.md",
@@ -2400,8 +2400,12 @@
         "sha256": "852fc26eeef8c7d6e5b59f355e16716986702c488c2cc34d3fff8548edacd5b7"
       },
       {
+        "sourcePath": "docs/zh/adr/0081-task-modes.md",
+        "sha256": "b44df7e1e51a6a82bbda362d607e8dc73b168b91c3bde3037065f8022fa414cf"
+      },
+      {
         "sourcePath": "docs/zh/architecture/overview.md",
-        "sha256": "1152f38e03ac98ed3809ccaf451162e80ee225ca9e3e85ec51429332551392a8"
+        "sha256": "a3ea377e0a8ca2b640fe3d79b534610c65bc8e5f35969b79e65ef91aa27d9126"
       },
       {
         "sourcePath": "docs/zh/architecture/performance-baseline.md",
@@ -2425,15 +2429,15 @@
       },
       {
         "sourcePath": "docs/zh/configuration.md",
-        "sha256": "61ba51351506a8e598e478ae8c5b3cebbe05bcdf6604ea490b6b886d106b6f26"
+        "sha256": "d16e1ed3b6670198cbdb7233f891504cfa908efef30fdd6baf78ce6affcfe489"
       },
       {
         "sourcePath": "docs/zh/features.md",
-        "sha256": "d34c7f5c4fe7600a11b3779917454292472d140d010a246fc2f17cc21e405a19"
+        "sha256": "2cd2f6d7348f31f7ab6d8373f92a0ff406b28a9043a31186ad6e092565419e2d"
       },
       {
         "sourcePath": "docs/zh/getting-started.md",
-        "sha256": "41cefe6e2c620e976d2fb7382a6c1e609512832d0b5854cc8c0ebfab8eff9b4c"
+        "sha256": "fbf7c83d5b809f879f8f301cf82ba73c857cf77cf9db3033b324e908ebe5b25b"
       },
       {
         "sourcePath": "docs/zh/guides/extension-panel-scope-settlement.md",
@@ -2445,7 +2449,7 @@
       },
       {
         "sourcePath": "docs/zh/guides/gui-task-runtime-panel.md",
-        "sha256": "6e1bab3d33a7531d82dcb6c632682f6d207fa2944a8f4abcbe8f3f9edc980e44"
+        "sha256": "b80a5eaa12e7facb5f9cee70f266be68c68072913f352832d7def6da5e2146cc"
       },
       {
         "sourcePath": "docs/zh/guides/hitl-replay-identity.md",
@@ -2483,7 +2487,7 @@
       },
       {
         "destination": "src/docs/content/eko/en/getting-started.md",
-        "sha256": "9be6e7a646a2dd8ee749dc01e5761a3b5ae26255059e2cb5b13599a98b110ff8"
+        "sha256": "5980683e1a57f36ae3cace31cbcbb80f0415024e3a7a92c23b2a0e2ad44dc64e"
       },
       {
         "destination": "src/docs/content/eko/en/overview.md",
@@ -2499,7 +2503,7 @@
       },
       {
         "destination": "src/docs/content/eko/zh/getting-started.md",
-        "sha256": "62f7f258de71ed9e6f4d61dc022cdc8a696add0f578318f95274c00b4cbf9cf0"
+        "sha256": "502182a85d6c05a06893d18d26332387b792f46ec328664ff73a70b178fed80d"
       },
       {
         "destination": "src/docs/content/eko/zh/overview.md",
