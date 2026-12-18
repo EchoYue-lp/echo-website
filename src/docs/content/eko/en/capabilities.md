@@ -77,6 +77,14 @@ Built-in, plugin, direct, planned, fork, teammate, team-member, and primary Task
 
 `watch_cell` uses the framework `CommandCellWatcher` to retain one background command, drain its byte cursor, and publish typed terminal truth without dispatching a model or Subagent. Echo adds exact workspace/conversation/root identity, generation idempotency, durable Ready/delivery/ack facts, recovery, and shared surface projection. Interrupting a watch does not stop the underlying command.
 
+## Scheduled tasks and learning suggestions
+
+Ask Echo to schedule a one-time reminder, a recurring task or an interval, then check the next run and notification destination. Tasks run locally in their original workspace while Echo is running. To enable a schedule, choose one verified destination in Scheduled Tasks. Echo can ask for the channel and recipient during the conversation. Choose Set up later to save a paused task. You can change the destination without unlinking the existing account. Changes apply to future runs.
+
+DingTalk supports staff and group notifications when the robot has permission to send proactive messages. Personal Weixin sends to the person who scanned the login code. In WeCom, choose a direct conversation with the bot or a group. A short-lived code can identify a conversation without typing its ID. Feishu supports verified direct and group conversations. Existing QQ tasks can still reply to their originating chat. Echo records delivery separately from execution and avoids automatic resends when delivery is uncertain.
+
+Review suggestions and their sources before accepting them. Long-term memories, rules, skills and changes have separate views. Echo can fetch and extract known URLs. You can configure a search service through MCP.
+
 ## Personal Weixin
 
 The candidate distinguishes configured/authorized, authenticated-poll Ready,

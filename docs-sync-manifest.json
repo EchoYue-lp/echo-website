@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "framework": {
     "repository": "https://github.com/EchoYue-lp/echo-agent",
-    "revision": "676c3109d3e919c9ba503a300055c019eb2d6439",
+    "revision": "dade7edf4ba48345cafc12f748a4f08b3769011e",
     "authority": "Framework documents with matching English and Chinese source paths are copied without semantic edits. Language-specific contributor material remains authoritative upstream.",
     "files": [
       {
@@ -78,7 +78,7 @@
       {
         "sourcePath": "docs/en/15-im-channels.md",
         "destination": "src/docs/content/echo-agent/en/15-im-channels.md",
-        "sha256": "a05ae5e974afe23827511a5a63c0e3c0af780ed9a6b20da569af128d02345e76"
+        "sha256": "06890742516de7a076edac3e6a8fc7a4342cfcc17829047be50229c3f235f796"
       },
       {
         "sourcePath": "docs/en/17-graph-workflow.md",
@@ -821,6 +821,26 @@
         "sha256": "050fbd42b821334706d2be70882b77155eaa581675594f8cd4cc228c2a5a6b72"
       },
       {
+        "sourcePath": "docs/adr/0119-scheduler-weekday-timezone-metadata.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0119-scheduler-weekday-timezone-metadata.md",
+        "sha256": "b8b1752420967f3b6b27057bca7071afd73cd6eef00748ce3d7dc7ee2bf478c0"
+      },
+      {
+        "sourcePath": "docs/adr/0120-dingtalk-stream-channel.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0120-dingtalk-stream-channel.md",
+        "sha256": "2e266b0d8528917c1abeb0d0057d40f3b833d1cedefac4d0f9da981707d04b74"
+      },
+      {
+        "sourcePath": "docs/adr/0121-im-callbacks.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0121-im-callbacks.md",
+        "sha256": "f0b2b470105ea1dcbe3934081f27ad8759c50f957c658e8c54f0ab8bcce0fffc"
+      },
+      {
+        "sourcePath": "docs/adr/0122-dingtalk-notifications.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0122-dingtalk-notifications.md",
+        "sha256": "38acc7c12733392615187e7fcc7ccf47ed9f2e5642b1c6a472b2b652d3b1cc3a"
+      },
+      {
         "sourcePath": "docs/en/architecture.md",
         "destination": "src/docs/content/echo-agent/en/architecture.md",
         "sha256": "c07080846b2956f818bebeb22ebb1906c31cd4f300016baec983d2eabd7b0161"
@@ -953,7 +973,7 @@
       {
         "sourcePath": "docs/zh/15-im-channels.md",
         "destination": "src/docs/content/echo-agent/zh/15-im-channels.md",
-        "sha256": "93b12d5a8949047e7c42745be51d4fdd531fd107bf58712d226d961e9d4567f7"
+        "sha256": "84b0c97669e5f8a8c1f76829893871f39e97a8e7e2a623a2d95b316489d17208"
       },
       {
         "sourcePath": "docs/zh/17-graph-workflow.md",
@@ -1013,7 +1033,7 @@
       {
         "sourcePath": "docs/zh/29-long-running-tasks.md",
         "destination": "src/docs/content/echo-agent/zh/29-long-running-tasks.md",
-        "sha256": "bfdc1f88418ac4acb22dfada3d63c39cd6f778e6cf08cd03bbe50a150e2be4e9"
+        "sha256": "a7190143ee9b5d698b2f8dc781e922890dc43b79e053a707a1969b402a14d79c"
       },
       {
         "sourcePath": "docs/zh/30-react-safety.md",
@@ -1078,7 +1098,7 @@
       {
         "sourcePath": "docs/zh/41-persistence-concepts.md",
         "destination": "src/docs/content/echo-agent/zh/41-persistence-concepts.md",
-        "sha256": "664faf0433cda95a9501750db0e385e7ffe2b6786ca7c31aac09245bb0c6d390"
+        "sha256": "7ccd76656c7403f1b140ed4c9428bce3dc8689458cfbd99589ed3a23beb119cb"
       },
       {
         "sourcePath": "docs/zh/41-shell-text-tools.md",
@@ -1696,6 +1716,26 @@
         "sha256": "050fbd42b821334706d2be70882b77155eaa581675594f8cd4cc228c2a5a6b72"
       },
       {
+        "sourcePath": "docs/adr/0119-scheduler-weekday-timezone-metadata.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0119-scheduler-weekday-timezone-metadata.md",
+        "sha256": "b8b1752420967f3b6b27057bca7071afd73cd6eef00748ce3d7dc7ee2bf478c0"
+      },
+      {
+        "sourcePath": "docs/adr/0120-dingtalk-stream-channel.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0120-dingtalk-stream-channel.md",
+        "sha256": "2e266b0d8528917c1abeb0d0057d40f3b833d1cedefac4d0f9da981707d04b74"
+      },
+      {
+        "sourcePath": "docs/adr/0121-im-callbacks.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0121-im-callbacks.md",
+        "sha256": "f0b2b470105ea1dcbe3934081f27ad8759c50f957c658e8c54f0ab8bcce0fffc"
+      },
+      {
+        "sourcePath": "docs/adr/0122-dingtalk-notifications.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0122-dingtalk-notifications.md",
+        "sha256": "38acc7c12733392615187e7fcc7ccf47ed9f2e5642b1c6a472b2b652d3b1cc3a"
+      },
+      {
         "sourcePath": "docs/zh/architecture.md",
         "destination": "src/docs/content/echo-agent/zh/architecture.md",
         "sha256": "065c644ed590e9ed522a1efaba0c812a72beebf21572c0e6c620227c5e965e8b"
@@ -1759,9 +1799,9 @@
   },
   "applicationProjection": {
     "repository": "https://github.com/EchoYue-lp/echo-agent-cli",
-    "reviewedRevision": "dbaf66c26407591a85c60bc9511d16bf512afba3",
-    "status": "reviewed-source",
-    "authority": "已核对框架和应用的 main 文档与实现，更新模型配置、思考档位、企业微信权限及依赖审计说明。真实设备验收与发布状态单独记录。",
+    "reviewedRevision": "0315259df643b3f0942c1c7a39d330c88796f196",
+    "status": "source-reviewed-with-execution-limitations",
+    "authority": "已核对 Echo 的新建任务、内置与自定义模式、IM 渠道、定时任务与接收会话设置。真实设备验收、平台收件和发布状态单独记录。",
     "sourceFiles": [
       {
         "sourcePath": "docs/en/adr/0001-agent-collaboration.md",
@@ -2013,7 +2053,7 @@
       },
       {
         "sourcePath": "docs/en/configuration.md",
-        "sha256": "92d11df7ce2a58f9b7b5b54e0af318329b015f61cf2799fd8b6db969d8673482"
+        "sha256": "f21566f1d46807fb3064e4e2f9e1fe23d4f1f208dc281596cf0a6345e29c94d7"
       },
       {
         "sourcePath": "docs/en/features.md",
@@ -2021,7 +2061,7 @@
       },
       {
         "sourcePath": "docs/en/getting-started.md",
-        "sha256": "d2cf062a3b5da553b46374fac1295d250ac263ad811c61afbb441da45746fe3c"
+        "sha256": "88807218c407cc0a190d15506bc6a019c7bfc736d8edb64bc47ea3ee126ad307"
       },
       {
         "sourcePath": "docs/en/guides/gui-hitl-dialog.md",
@@ -2332,8 +2372,40 @@
         "sha256": "5785a6afa7a8f24cddc9338fefc56ae4768b890bc1b97ddcde2ccbdd6e792b86"
       },
       {
+        "sourcePath": "docs/zh/adr/0074-remove-builtin-web-search.md",
+        "sha256": "5780c7f19a8cfa1a6ba00750b8dd04a905f2393f66d6bb7aadff7c0b7aaf35ce"
+      },
+      {
+        "sourcePath": "docs/zh/adr/0075-scheduled-task-agent-and-im-delivery.md",
+        "sha256": "35aa4db32c5ac767d87ec6a16294e575be6edd79d1bcaf05d79d6c345ce451cf"
+      },
+      {
+        "sourcePath": "docs/zh/adr/0076-dingtalk-channel.md",
+        "sha256": "058782e4e0727ba81b9b612f2b3b051710dc47ca359e1f69d4d156b1ed4c1481"
+      },
+      {
+        "sourcePath": "docs/zh/adr/0077-im-channel-setup.md",
+        "sha256": "9fe7e6348a316f797cd960c4edf6b9e6f05b97f46801cbb78362210384c19745"
+      },
+      {
+        "sourcePath": "docs/zh/adr/0078-scheduled-notification-channels.md",
+        "sha256": "baa2e42fb7b1cedd441af28ade7c4a8c1e0ae8aaecab6bda0b6260a5e40674c6"
+      },
+      {
+        "sourcePath": "docs/zh/adr/0079-schedule-recipient-selection.md",
+        "sha256": "018f795ab4ae57182cdeefc36c4ab0cc4ca3806ef2be8cb1eb39e5c654855723"
+      },
+      {
+        "sourcePath": "docs/zh/adr/0080-scheduled-recipient-switch.md",
+        "sha256": "852fc26eeef8c7d6e5b59f355e16716986702c488c2cc34d3fff8548edacd5b7"
+      },
+      {
+        "sourcePath": "docs/zh/adr/0081-task-modes.md",
+        "sha256": "b44df7e1e51a6a82bbda362d607e8dc73b168b91c3bde3037065f8022fa414cf"
+      },
+      {
         "sourcePath": "docs/zh/architecture/overview.md",
-        "sha256": "a1bf5d82a7f12e2a44a1ce2c46cbfb3bc233fc5dc9ddb38073115e10821bfb52"
+        "sha256": "a3ea377e0a8ca2b640fe3d79b534610c65bc8e5f35969b79e65ef91aa27d9126"
       },
       {
         "sourcePath": "docs/zh/architecture/performance-baseline.md",
@@ -2349,7 +2421,7 @@
       },
       {
         "sourcePath": "docs/zh/architecture/runtime.md",
-        "sha256": "3b87e957d905a26ba5a135a53ce51a9cc14bedf4b8981f41bb5e23da1dde182f"
+        "sha256": "264347930eec780d7360a125761d6555e7cb731fadf6ce4af58c8ccd3c3d05a5"
       },
       {
         "sourcePath": "docs/zh/architecture/sqlite-tables.md",
@@ -2357,15 +2429,15 @@
       },
       {
         "sourcePath": "docs/zh/configuration.md",
-        "sha256": "7ae2938423ad26ccb0e093f92553f210737e3c68242b64e26efddf1fa2221137"
+        "sha256": "d16e1ed3b6670198cbdb7233f891504cfa908efef30fdd6baf78ce6affcfe489"
       },
       {
         "sourcePath": "docs/zh/features.md",
-        "sha256": "5c8bc871679551180493209ed98c27a51c380b16441c48ee6e5ff605daa26bc7"
+        "sha256": "2cd2f6d7348f31f7ab6d8373f92a0ff406b28a9043a31186ad6e092565419e2d"
       },
       {
         "sourcePath": "docs/zh/getting-started.md",
-        "sha256": "88f103b6996c404c27271011103c2d4554cba3c64de660375f021d0a7796a322"
+        "sha256": "fbf7c83d5b809f879f8f301cf82ba73c857cf77cf9db3033b324e908ebe5b25b"
       },
       {
         "sourcePath": "docs/zh/guides/extension-panel-scope-settlement.md",
@@ -2377,7 +2449,7 @@
       },
       {
         "sourcePath": "docs/zh/guides/gui-task-runtime-panel.md",
-        "sha256": "828ac08f9975018fa6aa7f3175168a1f79c68a295024a309d490b553a8b99d4e"
+        "sha256": "b80a5eaa12e7facb5f9cee70f266be68c68072913f352832d7def6da5e2146cc"
       },
       {
         "sourcePath": "docs/zh/guides/hitl-replay-identity.md",
@@ -2386,6 +2458,10 @@
       {
         "sourcePath": "docs/zh/guides/plugin-panel-scope-settlement.md",
         "sha256": "2bae2686f637c6d789dfa745062e202f232c1f3d0da476b203feb19e83e79e3b"
+      },
+      {
+        "sourcePath": "docs/zh/guides/scheduled-agent-tasks.md",
+        "sha256": "9dbe764d705421228fa41e89d81a13de35a71c386b7c994f9ae45f7f9db13130"
       },
       {
         "sourcePath": "docs/zh/guides/task-run-history.md",
@@ -2401,17 +2477,17 @@
       },
       {
         "sourcePath": "docs/zh/README.md",
-        "sha256": "0e5ee74c4fc78b75d56608d9d340ddfb2a707701e7579409b2a2ad697afaac83"
+        "sha256": "dabf7e363dccdcf52006ac66015f3303baca847e37a41861d43c1b5f6b51d032"
       }
     ],
     "files": [
       {
         "destination": "src/docs/content/eko/en/capabilities.md",
-        "sha256": "eeec696968ca795b66f754711a6664ee1286be930f021746faf81a3df6ce259f"
+        "sha256": "518470876ece89b829fa86e9e02747e426c3c8b3499209f69ff561bc1c33a8ce"
       },
       {
         "destination": "src/docs/content/eko/en/getting-started.md",
-        "sha256": "9be6e7a646a2dd8ee749dc01e5761a3b5ae26255059e2cb5b13599a98b110ff8"
+        "sha256": "5980683e1a57f36ae3cace31cbcbb80f0415024e3a7a92c23b2a0e2ad44dc64e"
       },
       {
         "destination": "src/docs/content/eko/en/overview.md",
@@ -2423,15 +2499,15 @@
       },
       {
         "destination": "src/docs/content/eko/zh/capabilities.md",
-        "sha256": "2f929368b8ac2c89a5c03bc16e8d0eb6214fe77839036807c5fcbf33b83eb41d"
+        "sha256": "3a700a724d051f77670e7982366972a83b6a02d272907f2d6c84ecafbddcd64c"
       },
       {
         "destination": "src/docs/content/eko/zh/getting-started.md",
-        "sha256": "023246e3b2c7d83951c5274d4fb1f6c71a7fef1ed9b54a875180132273edec71"
+        "sha256": "502182a85d6c05a06893d18d26332387b792f46ec328664ff73a70b178fed80d"
       },
       {
         "destination": "src/docs/content/eko/zh/overview.md",
-        "sha256": "8ce01087e0416a44bd36415851d27bee028e175343c700a0136a500f98935f57"
+        "sha256": "b0327161358d4363ea82968bac6394ee28ab12b04e507da57fcffc7b3b8db588"
       },
       {
         "destination": "src/docs/content/eko/zh/storage.md",
