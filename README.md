@@ -4,6 +4,19 @@
 
 品牌展示沿用 `/eko` 路由，官网、发现索引与文档首页展示新名称和音标。框架镜像与产品投影分别记录其真实来源身份。
 
+## 专项治理工作树候选
+
+当前架构治理的框架镜像和产品投影使用显式 `--worktree-snapshot`。来源以 `worktree-sha256`、基础 Git HEAD 和逐文件摘要共同记录，状态为 `uncommitted-worktree-candidate`。这份候选没有提交、合并或发布资格。默认同步命令继续要求干净 Git 来源。
+
+```sh
+node scripts/sync-docs.mjs --framework-root auto --application-root auto --worktree-snapshot
+node scripts/sync-docs.mjs --framework-root auto --application-root auto --worktree-snapshot --check
+npm run discovery:sync
+npm run verify
+```
+
+仅在需要展示当前未提交候选时使用该选项。文件途中变化会拒绝同步，来源更新后重新生成镜像和发现索引。
+
 ## 当前来源与发行边界（2026-12-16）
 
 本轮同步框架 `676c3109` 和应用 `dbaf66c2` 的 main 源码。中文快速开始补充模型预设、思考等级、企业微信扫码、成员权限和应用风险核对说明。完整修订与文件摘要见 [同步清单](docs-sync-manifest.json)。本文仅说明源码范围，实际发布、部署和真实设备收发分别验收。

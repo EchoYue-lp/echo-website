@@ -993,4 +993,36 @@ export const frameworkAdrDocs = [
     },
     filePath: './content/echo-agent/adr/0122-dingtalk-notifications.md',
   },
+  {
+    slug: 'adr-0123-scheduler-contract',
+    title: {
+      zh: 'ADR 0123 调度时间合同、按行定义更新与同事务宿主扩展点',
+      en: 'ADR 0123 调度时间合同、按行定义更新与同事务宿主扩展点',
+    },
+    filePath: './content/echo-agent/adr/0123-scheduler-contract.md',
+  },
+  {
+    slug: 'adr-0124-notification-outcomes',
+    title: {
+      zh: 'ADR 0124 主动发送的可确认回执与代次围栏',
+      en: 'ADR 0124 主动发送的可确认回执与代次围栏',
+    },
+    filePath: './content/echo-agent/adr/0124-notification-outcomes.md',
+  },
+  {
+    slug: 'adr-0125-content-pool-inventory',
+    title: {
+      zh: 'ADR 0125 内容池只读盘点与隔离回收试验',
+      en: 'ADR 0125 内容池只读盘点与隔离回收试验',
+    },
+    filePath: './content/echo-agent/adr/0125-content-pool-inventory.md',
+  },
+  {
+    slug: 'adr-0126-reviewed-skill-prepare-check',
+    title: {
+      zh: 'ADR 0126 受审技能在原准备事务核对宿主来源',
+      en: 'ADR 0126 受审技能在原准备事务核对宿主来源',
+    },
+    filePath: './content/echo-agent/adr/0126-reviewed-skill-prepare-check.md',
+  },
 ];
