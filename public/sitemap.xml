@@ -1051,6 +1051,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0122-dingtalk-notifications" />
   </url>
   <url>
+    <loc>https://echo-agent.dev/docs/adr-0123-scheduler-contract</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0123-scheduler-contract" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0123-scheduler-contract" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0123-scheduler-contract" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/docs/adr-0124-notification-outcomes</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0124-notification-outcomes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0124-notification-outcomes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0124-notification-outcomes" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/docs/adr-0125-content-pool-inventory</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0125-content-pool-inventory" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0125-content-pool-inventory" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0125-content-pool-inventory" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/docs/adr-0126-reviewed-skill-prepare-check</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0126-reviewed-skill-prepare-check" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0126-reviewed-skill-prepare-check" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0126-reviewed-skill-prepare-check" />
+  </url>
+  <url>
     <loc>https://echo-agent.dev/docs/knowledge-overview</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/knowledge-overview" />
     <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/knowledge-overview" />
@@ -2171,6 +2195,30 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0122-dingtalk-notifications" />
     <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0122-dingtalk-notifications" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0122-dingtalk-notifications" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/adr-0123-scheduler-contract</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0123-scheduler-contract" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0123-scheduler-contract" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0123-scheduler-contract" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/adr-0124-notification-outcomes</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0124-notification-outcomes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0124-notification-outcomes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0124-notification-outcomes" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/adr-0125-content-pool-inventory</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0125-content-pool-inventory" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0125-content-pool-inventory" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0125-content-pool-inventory" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/adr-0126-reviewed-skill-prepare-check</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0126-reviewed-skill-prepare-check" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0126-reviewed-skill-prepare-check" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0126-reviewed-skill-prepare-check" />
   </url>
   <url>
     <loc>https://echo-agent.dev/en/docs/knowledge-overview</loc>

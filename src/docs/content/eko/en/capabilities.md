@@ -81,9 +81,13 @@ Built-in, plugin, direct, planned, fork, teammate, team-member, and primary Task
 
 Ask Echo to schedule a one-time reminder, a recurring task or an interval, then check the next run and notification destination. Tasks run locally in their original workspace while Echo is running. To enable a schedule, choose one verified destination in Scheduled Tasks. Echo can ask for the channel and recipient during the conversation. Choose Set up later to save a paused task. You can change the destination without unlinking the existing account. Changes apply to future runs.
 
+Agent tools and desktop task management share the application service. Edits check the original task version, so refresh after a conflict. Task definitions and notification settings are saved in separate steps. A single request that changes both the task content and recipient is rejected. An admitted run keeps its original destination. If a write result is uncertain, inspect the original task before trying again.
+
 DingTalk supports staff and group notifications when the robot has permission to send proactive messages. Personal Weixin sends to the person who scanned the login code. In WeCom, choose a direct conversation with the bot or a group. A short-lived code can identify a conversation without typing its ID. Feishu supports verified direct and group conversations. Existing QQ tasks can still reply to their originating chat. Echo records delivery separately from execution and avoids automatic resends when delivery is uncertain.
 
 Review suggestions and their sources before accepting them. Long-term memories, rules, skills and changes have separate views. Echo can fetch and extract known URLs. You can configure a search service through MCP.
+
+Review actions retain the original workspace and candidate revision. Older candidates without verification data require a refresh. File changes, review results and display refreshes have separate states. Retry only the refresh after a saved change, and check the original receipt when the mutation result is uncertain. Content-reference inventory is currently read-only and has no production cleanup entry point.
 
 ## Personal Weixin
 
@@ -118,6 +122,8 @@ Browser automation uses user-configured MCP services; Echo does not bundle or au
 Portable Plugin components are parsed once into an immutable framework `PreparedPluginSet`. Echo captures exact workspace targets and adds only product policy for executable Subagents, scoped monitors, themes, and output styles. Rollback uses the prepared generation rather than rereading changed files.
 
 ## Memory and direct-user tool control
+
+In the desktop review panel, use the receipt lookup to check a review by its original workspace and operation. Looking up a receipt never reruns the model or accepts a suggestion.
 
 Each workspace memory generation shares one `MemoryLayerManager`. A successful mutation reads hot memory once and publishes one immutable snapshot for primary, existing pooled, and future Agents at their next model safe point. `/reflect`, remember/forget, evidence review, TaskRuntime, Dreaming, and model tools use the same settlement contract.
 

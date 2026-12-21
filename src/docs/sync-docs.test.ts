@@ -8,6 +8,7 @@ import {
   mkdtempSync,
   readFileSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -405,5 +406,29 @@ describe('文档同步的固定 Git 来源', () => {
         )?.sha256,
     ).toBe(digest(current));
     expect(f.run('--check', '--framework-root', f.framework).status).toBe(0);
+  });
+  it('工作树拒绝经符号链接读入无关文档', () => {
+    const f = fixture();
+    symlinkSync(join(f.framework, 'docs/zh/intro.md'), join(f.framework, 'docs/adr/0002-link.md'));
+    const result = f.run('--worktree-snapshot', '--application-root', f.application);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain('Refusing symlink');
+  });
+
+  it('显式工作树候选使用内容摘要，并保留默认干净来源要求', () => {
+    const f = fixture();
+    write(join(f.framework, 'docs/zh/intro.md'), '# 当前未提交说明\n');
+    write(join(f.framework, 'docs/adr/0002-candidate.md'), '# 候选决策\n');
+    expect(f.run().status).not.toBe(0);
+    expect(f.run('--worktree-snapshot', '--application-root', f.application).status).toBe(0);
+    expect(f.manifest().framework.status).toBe('uncommitted-worktree-candidate');
+    expect(f.manifest().framework.revision).toMatch(/^worktree-sha256:/);
+    expect(f.manifest().framework.baseRevision).toBe(git(f.framework, 'rev-parse', 'HEAD'));
+    expect(f.manifest().applicationProjection.status).toBe('uncommitted-worktree-candidate');
+    expect(
+      f.run('--worktree-snapshot', '--application-root', f.application, '--check').status,
+    ).toBe(0);
+    write(join(f.framework, 'docs/zh/intro.md'), '# 再次变更\n');
+    expect(f.run('--worktree-snapshot', '--check').status).not.toBe(0);
   });
 });

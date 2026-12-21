@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import {
   existsSync,
+  lstatSync,
   mkdirSync,
   readFileSync,
   readdirSync,
@@ -200,7 +201,101 @@ function assertCleanSource(repositoryRoot, label) {
   }
 }
 
+function worktreeFile(root, name) {
+  let path = root;
+  for (const segment of name.split('/')) {
+    if (!segment || segment === '..' || segment === '.')
+      throw new Error(`Invalid source path: ${name}`);
+    path = join(path, segment);
+    const stat = lstatSync(path, { throwIfNoEntry: false });
+    if (!stat) return undefined;
+    if (stat.isSymbolicLink()) throw new Error(`Refusing symlink in documentation source: ${name}`);
+  }
+  if (!lstatSync(path).isFile()) throw new Error(`Not a regular documentation file: ${name}`);
+  return readFileSync(path);
+}
+
+function frameworkWorktreeSnapshot(repositoryRoot) {
+  const root = resolve(repositoryRoot);
+  const revision = gitRevision(root);
+  const names = execFileSync(
+    'git',
+    [
+      'ls-files',
+      '--cached',
+      '--others',
+      '--exclude-standard',
+      '-z',
+      '--',
+      'docs/en',
+      'docs/zh',
+      'docs/adr',
+      'docs/internal/knowledge/en',
+      'docs/internal/knowledge/zh',
+    ],
+    { cwd: root, encoding: 'utf8' },
+  )
+    .split('\0')
+    .filter((path) => path.endsWith('.md'));
+  const documents = new Map();
+  for (const name of [...new Set(names)].sort()) {
+    const bytes = worktreeFile(root, name);
+    if (bytes) documents.set(name, bytes);
+  }
+  const pathsBelow = (prefix) =>
+    [...documents.keys()]
+      .filter((name) => name.startsWith(`${prefix}/`))
+      .map((name) => name.slice(prefix.length + 1))
+      .sort();
+  const standardPaths = pathsBelow('docs/en').filter((name) => documents.has(`docs/zh/${name}`));
+  const knowledgePaths = pathsBelow('docs/internal/knowledge/en').filter((name) =>
+    documents.has(`docs/internal/knowledge/zh/${name}`),
+  );
+  const adrPaths = pathsBelow('docs/adr');
+  if (!adrPaths.length) throw new Error('Framework documentation contains no ADR files.');
+  const files = [];
+  for (const language of ['en', 'zh']) {
+    for (const [prefix, paths, destination] of [
+      [`docs/${language}`, standardPaths, `src/docs/content/echo-agent/${language}`],
+      [
+        `docs/internal/knowledge/${language}`,
+        knowledgePaths,
+        `src/docs/content/echo-agent/${language}/knowledge`,
+      ],
+      ['docs/adr', adrPaths, `src/docs/content/echo-agent/${language}/adr`],
+    ]) {
+      for (const name of paths)
+        files.push({
+          sourcePath: `${prefix}/${name}`,
+          destination: `${destination}/${name}`,
+          sha256: createHash('sha256')
+            .update(documents.get(`${prefix}/${name}`))
+            .digest('hex'),
+        });
+    }
+  }
+  files.sort((a, b) => a.destination.localeCompare(b.destination));
+  const fingerprint = createHash('sha256').update(JSON.stringify(files)).digest('hex');
+  for (const [name, content] of documents) {
+    if (!worktreeFile(root, name)?.equals(content))
+      throw new Error(`Source changed during snapshot: ${name}`);
+  }
+  if (gitRevision(root) !== revision) throw new Error('Framework HEAD changed during snapshot.');
+  return {
+    revision: `worktree-sha256:${fingerprint}`,
+    baseRevision: revision,
+    status: 'uncommitted-worktree-candidate',
+    standardPaths,
+    knowledgePaths,
+    adrPaths,
+    documents,
+    files,
+  };
+}
+
 function frameworkSnapshot(repositoryRoot) {
+  if (process.argv.includes('--worktree-snapshot'))
+    return frameworkWorktreeSnapshot(repositoryRoot);
   const root = resolve(repositoryRoot);
   assertCleanSource(root, 'echo-agent');
   const revision = gitRevision(root);
@@ -309,7 +404,11 @@ function applicationSourceFiles(applicationRoot) {
       const source = join(languageRoot, relativePath);
       records.push({
         sourcePath: `docs/${language}/${relativePath}`,
-        sha256: sha256(source),
+        sha256: process.argv.includes('--worktree-snapshot')
+          ? createHash('sha256')
+              .update(worktreeFile(sourceRoot, `docs/${language}/${relativePath}`))
+              .digest('hex')
+          : sha256(source),
       });
     }
   }
@@ -335,6 +434,22 @@ function applicationProjection(
     : undefined;
   const existingProjection = existingManifest?.applicationProjection;
   // 未明确审查新产品修订时，整个既有投影（含 sourceFiles）都是原审查身份的一部分。
+  if (process.argv.includes('--worktree-snapshot') && applicationRoot) {
+    assertApplicationParity(applicationRoot);
+    const sourceFiles = applicationSourceFiles(applicationRoot);
+    const baseRevision = gitRevision(resolve(applicationRoot));
+    const fingerprint = createHash('sha256').update(JSON.stringify(sourceFiles)).digest('hex');
+    return {
+      repository: existingProjection?.repository ?? 'https://github.com/EchoYue-lp/echo-agent-cli',
+      reviewedRevision: `worktree-sha256:${fingerprint}`,
+      baseRevision,
+      status: 'uncommitted-worktree-candidate',
+      authority:
+        'Local worktree documentation candidate. File hashes bind the source. No commit, merge, or release qualification is implied.',
+      sourceFiles,
+      files: projectionFiles(),
+    };
+  }
   if (refreshApplicationProjection) {
     if (!existingProjection?.reviewedRevision) {
       throw new Error('Projection corrections require an existing reviewed application identity.');
@@ -424,6 +539,9 @@ function syncFramework(
     framework: {
       repository: 'https://github.com/EchoYue-lp/echo-agent',
       revision: snapshot.revision,
+      ...(snapshot.baseRevision
+        ? { baseRevision: snapshot.baseRevision, status: snapshot.status }
+        : {}),
       authority:
         'Framework documents with matching English and Chinese source paths are copied without semantic edits. Language-specific contributor material remains authoritative upstream.',
       files: files.sort((left, right) => left.destination.localeCompare(right.destination)),
@@ -469,6 +587,12 @@ function checkManifest(
     const resolvedRoot = resolve(frameworkRoot);
     const snapshot = frameworkSnapshot(resolvedRoot);
     const currentRevision = snapshot.revision;
+    if (
+      snapshot.baseRevision &&
+      (snapshot.baseRevision !== manifest.framework.baseRevision ||
+        manifest.framework.status !== snapshot.status)
+    )
+      throw new Error('Framework worktree base or status changed.');
     if (currentRevision !== manifest.framework.revision) {
       throw new Error(
         `Framework docs need synchronization: manifest=${manifest.framework.revision}, source=${currentRevision}`,
@@ -500,13 +624,30 @@ function checkManifest(
   if (applicationRoot) {
     const resolvedRoot = resolve(applicationRoot);
     assertApplicationParity(resolvedRoot);
+    if (process.argv.includes('--worktree-snapshot')) {
+      if (
+        manifest.applicationProjection.status !== 'uncommitted-worktree-candidate' ||
+        gitRevision(resolvedRoot) !== manifest.applicationProjection.baseRevision
+      )
+        throw new Error('Application worktree base or status changed.');
+      if (
+        JSON.stringify(applicationSourceFiles(resolvedRoot)) !==
+        JSON.stringify(manifest.applicationProjection.sourceFiles)
+      )
+        throw new Error('Application worktree file set changed.');
+    }
     for (const record of manifest.applicationProjection.sourceFiles ?? []) {
       const source = join(resolvedRoot, record.sourcePath);
       if (!existsSync(source) || sha256(source) !== record.sha256) {
         throw new Error(`EKO bilingual source docs drifted: ${record.sourcePath}`);
       }
     }
-    const currentRevision = gitRevision(resolvedRoot);
+    const currentRevision =
+      manifest.applicationProjection.status === 'uncommitted-worktree-candidate'
+        ? `worktree-sha256:${createHash('sha256')
+            .update(JSON.stringify(applicationSourceFiles(resolvedRoot)))
+            .digest('hex')}`
+        : gitRevision(resolvedRoot);
     if (currentRevision !== manifest.applicationProjection.reviewedRevision) {
       throw new Error(
         `EKO projections need review: manifest=${manifest.applicationProjection.reviewedRevision}, source=${currentRevision}`,
@@ -576,11 +717,18 @@ if (process.argv.includes('--check')) {
   }
   syncFramework(
     frameworkRoot,
-    requiredApplicationRoot,
+    process.argv.includes('--worktree-snapshot') ? applicationRoot : requiredApplicationRoot,
     applicationRevision,
     applicationStatus,
     applicationAuthority,
     refreshApplicationProjection,
   );
-  checkManifest(frameworkRoot, applicationRevision ? requiredApplicationRoot : undefined);
+  checkManifest(
+    frameworkRoot,
+    process.argv.includes('--worktree-snapshot')
+      ? applicationRoot
+      : applicationRevision
+        ? requiredApplicationRoot
+        : undefined,
+  );
 }

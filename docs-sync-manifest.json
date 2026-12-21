@@ -2,7 +2,9 @@
   "schemaVersion": 1,
   "framework": {
     "repository": "https://github.com/EchoYue-lp/echo-agent",
-    "revision": "dade7edf4ba48345cafc12f748a4f08b3769011e",
+    "revision": "worktree-sha256:02395a0981110a28c03a72d9744477662a13ccd1b120ad505feb3dc5448b6216",
+    "baseRevision": "dade7edf4ba48345cafc12f748a4f08b3769011e",
+    "status": "uncommitted-worktree-candidate",
     "authority": "Framework documents with matching English and Chinese source paths are copied without semantic edits. Language-specific contributor material remains authoritative upstream.",
     "files": [
       {
@@ -841,6 +843,26 @@
         "sha256": "38acc7c12733392615187e7fcc7ccf47ed9f2e5642b1c6a472b2b652d3b1cc3a"
       },
       {
+        "sourcePath": "docs/adr/0123-scheduler-contract.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0123-scheduler-contract.md",
+        "sha256": "15ad021f3b1f8b9ae8b3cfd07f77998c708ce12deac1edb7409d795989477d96"
+      },
+      {
+        "sourcePath": "docs/adr/0124-notification-outcomes.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0124-notification-outcomes.md",
+        "sha256": "1886acbdf40c3ae992b903c9e6773b885909f7ac82c41dab8b7a9b4a185c0ead"
+      },
+      {
+        "sourcePath": "docs/adr/0125-content-pool-inventory.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0125-content-pool-inventory.md",
+        "sha256": "4d89f004ea434b4f96b21454e193e4010ddf5a0bf5f26551fd3eda830790972f"
+      },
+      {
+        "sourcePath": "docs/adr/0126-reviewed-skill-prepare-check.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0126-reviewed-skill-prepare-check.md",
+        "sha256": "803d578ab1c1c232137abf04cf7c4921a565a980925bdce01b4ace408779d037"
+      },
+      {
         "sourcePath": "docs/en/architecture.md",
         "destination": "src/docs/content/echo-agent/en/architecture.md",
         "sha256": "c07080846b2956f818bebeb22ebb1906c31cd4f300016baec983d2eabd7b0161"
@@ -973,7 +995,7 @@
       {
         "sourcePath": "docs/zh/15-im-channels.md",
         "destination": "src/docs/content/echo-agent/zh/15-im-channels.md",
-        "sha256": "84b0c97669e5f8a8c1f76829893871f39e97a8e7e2a623a2d95b316489d17208"
+        "sha256": "f3677c7e7419d963204f074d87f5010a78a92f2cf9ed813f70b779950f3d7f77"
       },
       {
         "sourcePath": "docs/zh/17-graph-workflow.md",
@@ -1033,7 +1055,7 @@
       {
         "sourcePath": "docs/zh/29-long-running-tasks.md",
         "destination": "src/docs/content/echo-agent/zh/29-long-running-tasks.md",
-        "sha256": "a7190143ee9b5d698b2f8dc781e922890dc43b79e053a707a1969b402a14d79c"
+        "sha256": "ba0bcb3a2b11d1e468b376c8b3a40c14bf96bddac99c9774a17262ca38ac40f3"
       },
       {
         "sourcePath": "docs/zh/30-react-safety.md",
@@ -1736,6 +1758,26 @@
         "sha256": "38acc7c12733392615187e7fcc7ccf47ed9f2e5642b1c6a472b2b652d3b1cc3a"
       },
       {
+        "sourcePath": "docs/adr/0123-scheduler-contract.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0123-scheduler-contract.md",
+        "sha256": "15ad021f3b1f8b9ae8b3cfd07f77998c708ce12deac1edb7409d795989477d96"
+      },
+      {
+        "sourcePath": "docs/adr/0124-notification-outcomes.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0124-notification-outcomes.md",
+        "sha256": "1886acbdf40c3ae992b903c9e6773b885909f7ac82c41dab8b7a9b4a185c0ead"
+      },
+      {
+        "sourcePath": "docs/adr/0125-content-pool-inventory.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0125-content-pool-inventory.md",
+        "sha256": "4d89f004ea434b4f96b21454e193e4010ddf5a0bf5f26551fd3eda830790972f"
+      },
+      {
+        "sourcePath": "docs/adr/0126-reviewed-skill-prepare-check.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0126-reviewed-skill-prepare-check.md",
+        "sha256": "803d578ab1c1c232137abf04cf7c4921a565a980925bdce01b4ace408779d037"
+      },
+      {
         "sourcePath": "docs/zh/architecture.md",
         "destination": "src/docs/content/echo-agent/zh/architecture.md",
         "sha256": "065c644ed590e9ed522a1efaba0c812a72beebf21572c0e6c620227c5e965e8b"
@@ -1799,9 +1841,10 @@
   },
   "applicationProjection": {
     "repository": "https://github.com/EchoYue-lp/echo-agent-cli",
-    "reviewedRevision": "0315259df643b3f0942c1c7a39d330c88796f196",
-    "status": "source-reviewed-with-execution-limitations",
-    "authority": "已核对 Echo 的新建任务、内置与自定义模式、IM 渠道、定时任务与接收会话设置。真实设备验收、平台收件和发布状态单独记录。",
+    "reviewedRevision": "worktree-sha256:dc960edf83f440c49533d50eb3b904f3279d23a51913724202900a81cd2339df",
+    "baseRevision": "0315259df643b3f0942c1c7a39d330c88796f196",
+    "status": "uncommitted-worktree-candidate",
+    "authority": "Local worktree documentation candidate. File hashes bind the source. No commit, merge, or release qualification is implied.",
     "sourceFiles": [
       {
         "sourcePath": "docs/en/adr/0001-agent-collaboration.md",
@@ -2057,7 +2100,7 @@
       },
       {
         "sourcePath": "docs/en/features.md",
-        "sha256": "65e7f345f9b0f83acae24510d0c70cf96107b8fbb8bd8da20796211218e85c41"
+        "sha256": "bebef577a0cb2d1e4747c1b5f66fd779a3d28175b61a9595a51d92226f0e63a6"
       },
       {
         "sourcePath": "docs/en/getting-started.md",
@@ -2404,8 +2447,12 @@
         "sha256": "b44df7e1e51a6a82bbda362d607e8dc73b168b91c3bde3037065f8022fa414cf"
       },
       {
+        "sourcePath": "docs/zh/adr/0082-architecture-boundaries.md",
+        "sha256": "86649769b0bab80a8e839af4f37f727f10d415114590b8d7da08dbf53bba967d"
+      },
+      {
         "sourcePath": "docs/zh/architecture/overview.md",
-        "sha256": "a3ea377e0a8ca2b640fe3d79b534610c65bc8e5f35969b79e65ef91aa27d9126"
+        "sha256": "81fd5e43805e43b1a87718c94ece24a6a266c646e0e149e0ff17d3c523aefed5"
       },
       {
         "sourcePath": "docs/zh/architecture/performance-baseline.md",
@@ -2421,19 +2468,19 @@
       },
       {
         "sourcePath": "docs/zh/architecture/runtime.md",
-        "sha256": "264347930eec780d7360a125761d6555e7cb731fadf6ce4af58c8ccd3c3d05a5"
+        "sha256": "60a646b46b4dab61850ed2f8b09ada86f95344f395a19b4af91e962d8c08f233"
       },
       {
         "sourcePath": "docs/zh/architecture/sqlite-tables.md",
-        "sha256": "c7116a432b25e3168ffcb5f01aac1c1329c74718ab0d58359e01709a5dd0b5ab"
+        "sha256": "c838ba87d2fe1e3ffa12c30d333eb5523b211ac6fac7cd369052db364025164c"
       },
       {
         "sourcePath": "docs/zh/configuration.md",
-        "sha256": "d16e1ed3b6670198cbdb7233f891504cfa908efef30fdd6baf78ce6affcfe489"
+        "sha256": "e14effe249d795db666770dd2eb79bec10b336cd37f6905e378e7fe692d1dd9c"
       },
       {
         "sourcePath": "docs/zh/features.md",
-        "sha256": "2cd2f6d7348f31f7ab6d8373f92a0ff406b28a9043a31186ad6e092565419e2d"
+        "sha256": "4c726f4860843762e14f9f860ebac5e66581d3211837d2f6eb66e62d0857da7d"
       },
       {
         "sourcePath": "docs/zh/getting-started.md",
@@ -2461,7 +2508,7 @@
       },
       {
         "sourcePath": "docs/zh/guides/scheduled-agent-tasks.md",
-        "sha256": "9dbe764d705421228fa41e89d81a13de35a71c386b7c994f9ae45f7f9db13130"
+        "sha256": "60800e5e9d5cf4b5dcc491f5e3b00c8bba722ead65428941b371566defba306d"
       },
       {
         "sourcePath": "docs/zh/guides/task-run-history.md",
@@ -2477,13 +2524,13 @@
       },
       {
         "sourcePath": "docs/zh/README.md",
-        "sha256": "dabf7e363dccdcf52006ac66015f3303baca847e37a41861d43c1b5f6b51d032"
+        "sha256": "17fe4d970961a6db67c236fbfdc4531eba4a32e3ce42cd6b614c8b02d5a3043f"
       }
     ],
     "files": [
       {
         "destination": "src/docs/content/eko/en/capabilities.md",
-        "sha256": "518470876ece89b829fa86e9e02747e426c3c8b3499209f69ff561bc1c33a8ce"
+        "sha256": "bfa5763195541c6d55f07e9cbad95237ed72ef9b795b461ae3c9dca006ca1ae3"
       },
       {
         "destination": "src/docs/content/eko/en/getting-started.md",
@@ -2499,11 +2546,11 @@
       },
       {
         "destination": "src/docs/content/eko/zh/capabilities.md",
-        "sha256": "3a700a724d051f77670e7982366972a83b6a02d272907f2d6c84ecafbddcd64c"
+        "sha256": "f7a678ab23807784479c1a2fbecac29e8c82823d55f88d74744c8020226f7c32"
       },
       {
         "destination": "src/docs/content/eko/zh/getting-started.md",
-        "sha256": "502182a85d6c05a06893d18d26332387b792f46ec328664ff73a70b178fed80d"
+        "sha256": "ea0316b4fa759cfe2de496baf10a983a95116dae4f8714c181143caca7e5ddf4"
       },
       {
         "destination": "src/docs/content/eko/zh/overview.md",
