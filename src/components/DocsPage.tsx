@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Menu, Undo2 } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
@@ -79,7 +79,8 @@ export default function DocsPage({ language, product, initialSlug }: DocsPagePro
     if (doc) applyDocMetadata(product, language, doc, location.pathname);
   }, [doc, language, location.pathname, product]);
 
-  useEffect(() => {
+  // 语言切换可能保留同一锚点。每次新正文挂载后，在首次绘制前定位当前标题。
+  useLayoutEffect(() => {
     if (contentState.status !== 'ready' || !location.hash) return;
     let targetId = location.hash.slice(1);
     try {
@@ -87,8 +88,8 @@ export default function DocsPage({ language, product, initialSlug }: DocsPagePro
     } catch {
       // Keep the literal fragment when an external link contains invalid encoding.
     }
-    window.requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView());
-  }, [contentState.status, location.hash]);
+    document.getElementById(targetId)?.scrollIntoView();
+  }, [contentState, location.hash]);
 
   const docTitle = doc ? doc.title[language] : '';
   const category = docCategories.find((candidate) =>
