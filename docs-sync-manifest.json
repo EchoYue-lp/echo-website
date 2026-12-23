@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "framework": {
     "repository": "https://github.com/EchoYue-lp/echo-agent",
-    "revision": "46575507ae39431f45e94f9db806b9fc4c00e220",
+    "revision": "41d2706a596ff50e9b9f400e68f53a94811926a0",
     "authority": "Framework documents with matching English and Chinese source paths are copied without semantic edits. Language-specific contributor material remains authoritative upstream.",
     "files": [
       {
@@ -1849,9 +1849,9 @@
   },
   "applicationProjection": {
     "repository": "https://github.com/EchoYue-lp/echo-agent-cli",
-    "reviewedRevision": "3e5702f4fec001e9d14db486e8e760703c6d30c7",
+    "reviewedRevision": "d1fd52558fcfbef0d11b28431e24dde5d7cd01e2",
     "status": "source-reviewed-with-execution-limitations",
-    "authority": "按本地提交核对 Echo 格式 12、通用执行内核、工作区、定时任务和通知恢复说明。产品文档以 echo-agent-cli/docs 为准。未核验远端主线、真实设备或线上发布。",
+    "authority": "已核对 Echo 格式 12 的存储与恢复、工作区、定时任务与执行边界。完整产品文档以 echo-agent-cli/docs 为准。真实设备、外部投递与发布状态单独验证。",
     "sourceFiles": [
       {
         "sourcePath": "docs/en/adr/0001-agent-collaboration.md",
