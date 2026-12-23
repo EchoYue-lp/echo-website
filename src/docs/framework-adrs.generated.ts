@@ -1025,4 +1025,12 @@ export const frameworkAdrDocs = [
     },
     filePath: './content/echo-agent/adr/0126-reviewed-skill-prepare-check.md',
   },
+  {
+    slug: 'adr-0127-execution-kernel',
+    title: {
+      zh: 'ADR 0127　一个执行者与可恢复的执行回执',
+      en: 'ADR 0127　一个执行者与可恢复的执行回执',
+    },
+    filePath: './content/echo-agent/adr/0127-execution-kernel.md',
+  },
 ];

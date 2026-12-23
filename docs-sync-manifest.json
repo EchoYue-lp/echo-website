@@ -2,9 +2,7 @@
   "schemaVersion": 1,
   "framework": {
     "repository": "https://github.com/EchoYue-lp/echo-agent",
-    "revision": "worktree-sha256:02395a0981110a28c03a72d9744477662a13ccd1b120ad505feb3dc5448b6216",
-    "baseRevision": "dade7edf4ba48345cafc12f748a4f08b3769011e",
-    "status": "uncommitted-worktree-candidate",
+    "revision": "41d2706a596ff50e9b9f400e68f53a94811926a0",
     "authority": "Framework documents with matching English and Chinese source paths are copied without semantic edits. Language-specific contributor material remains authoritative upstream.",
     "files": [
       {
@@ -190,7 +188,7 @@
       {
         "sourcePath": "docs/en/39-framework-application-boundary.md",
         "destination": "src/docs/content/echo-agent/en/39-framework-application-boundary.md",
-        "sha256": "b162dcc57e7265f2af6263cefc10e82394f4db7f184b6ee25a3897a47e1b25e8"
+        "sha256": "1aab8d444d58beb25ddd16a55046f7c33bac9537692c461f24978168d7a49bd5"
       },
       {
         "sourcePath": "docs/en/40-context-system.md",
@@ -863,6 +861,11 @@
         "sha256": "803d578ab1c1c232137abf04cf7c4921a565a980925bdce01b4ace408779d037"
       },
       {
+        "sourcePath": "docs/adr/0127-execution-kernel.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0127-execution-kernel.md",
+        "sha256": "3808e9864e8621e0a64c5d0f6afb67d5f7d45b4fbbe936076bdf434093f964ef"
+      },
+      {
         "sourcePath": "docs/en/architecture.md",
         "destination": "src/docs/content/echo-agent/en/architecture.md",
         "sha256": "c07080846b2956f818bebeb22ebb1906c31cd4f300016baec983d2eabd7b0161"
@@ -1105,7 +1108,7 @@
       {
         "sourcePath": "docs/zh/39-framework-application-boundary.md",
         "destination": "src/docs/content/echo-agent/zh/39-framework-application-boundary.md",
-        "sha256": "134cb4449cf6acfef824c1be95fe840f44e2ed06dec73bcf70740bb8f61600db"
+        "sha256": "561fe80ab2d215278190d36a3f44e23fe1259d6400cf362ddcfc9685722acffe"
       },
       {
         "sourcePath": "docs/zh/40-context-system.md",
@@ -1778,6 +1781,11 @@
         "sha256": "803d578ab1c1c232137abf04cf7c4921a565a980925bdce01b4ace408779d037"
       },
       {
+        "sourcePath": "docs/adr/0127-execution-kernel.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0127-execution-kernel.md",
+        "sha256": "3808e9864e8621e0a64c5d0f6afb67d5f7d45b4fbbe936076bdf434093f964ef"
+      },
+      {
         "sourcePath": "docs/zh/architecture.md",
         "destination": "src/docs/content/echo-agent/zh/architecture.md",
         "sha256": "065c644ed590e9ed522a1efaba0c812a72beebf21572c0e6c620227c5e965e8b"
@@ -1841,10 +1849,9 @@
   },
   "applicationProjection": {
     "repository": "https://github.com/EchoYue-lp/echo-agent-cli",
-    "reviewedRevision": "worktree-sha256:dc960edf83f440c49533d50eb3b904f3279d23a51913724202900a81cd2339df",
-    "baseRevision": "0315259df643b3f0942c1c7a39d330c88796f196",
-    "status": "uncommitted-worktree-candidate",
-    "authority": "Local worktree documentation candidate. File hashes bind the source. No commit, merge, or release qualification is implied.",
+    "reviewedRevision": "d1fd52558fcfbef0d11b28431e24dde5d7cd01e2",
+    "status": "source-reviewed-with-execution-limitations",
+    "authority": "已核对 Echo 格式 12 的存储与恢复、工作区、定时任务与执行边界。完整产品文档以 echo-agent-cli/docs 为准。真实设备、外部投递与发布状态单独验证。",
     "sourceFiles": [
       {
         "sourcePath": "docs/en/adr/0001-agent-collaboration.md",
@@ -2451,8 +2458,12 @@
         "sha256": "86649769b0bab80a8e839af4f37f727f10d415114590b8d7da08dbf53bba967d"
       },
       {
+        "sourcePath": "docs/zh/adr/0083-thin-host-execution-kernel.md",
+        "sha256": "4bbaafb5dc9502ac056dad3490d1d15e83f0ac61c70518750a7c343e8bc05df5"
+      },
+      {
         "sourcePath": "docs/zh/architecture/overview.md",
-        "sha256": "81fd5e43805e43b1a87718c94ece24a6a266c646e0e149e0ff17d3c523aefed5"
+        "sha256": "8016391f5ea7389b15c49c512e27f427ed7db95ab8915a44130274b36ea36617"
       },
       {
         "sourcePath": "docs/zh/architecture/performance-baseline.md",
@@ -2460,7 +2471,7 @@
       },
       {
         "sourcePath": "docs/zh/architecture/persistence.md",
-        "sha256": "3b9198d62c4b4d51083cc00d913c4818267d2a25a06e05f5b45fef075248d7d7"
+        "sha256": "377b61dab319ff2a5e43bef09284798299f181faa2f4f563b3cf91e23d420d4e"
       },
       {
         "sourcePath": "docs/zh/architecture/providers.md",
@@ -2468,11 +2479,11 @@
       },
       {
         "sourcePath": "docs/zh/architecture/runtime.md",
-        "sha256": "60a646b46b4dab61850ed2f8b09ada86f95344f395a19b4af91e962d8c08f233"
+        "sha256": "b5b0d4028757307639f7760f8c2341ee2a4b0f865b618e28f66ae7bd1042577e"
       },
       {
         "sourcePath": "docs/zh/architecture/sqlite-tables.md",
-        "sha256": "c838ba87d2fe1e3ffa12c30d333eb5523b211ac6fac7cd369052db364025164c"
+        "sha256": "a2284085bd2ddafc2b61a3217cf63df0f2c640f4fbb823f14326760b9428697a"
       },
       {
         "sourcePath": "docs/zh/configuration.md",
@@ -2480,7 +2491,7 @@
       },
       {
         "sourcePath": "docs/zh/features.md",
-        "sha256": "4c726f4860843762e14f9f860ebac5e66581d3211837d2f6eb66e62d0857da7d"
+        "sha256": "224659fde6497bda17a93085634b8be33e259836a196dc574bb76f57260273f5"
       },
       {
         "sourcePath": "docs/zh/getting-started.md",
@@ -2508,7 +2519,7 @@
       },
       {
         "sourcePath": "docs/zh/guides/scheduled-agent-tasks.md",
-        "sha256": "60800e5e9d5cf4b5dcc491f5e3b00c8bba722ead65428941b371566defba306d"
+        "sha256": "bb259539ccbc6580cf70b7c4febc855123d28ea8315411952adecba59a385155"
       },
       {
         "sourcePath": "docs/zh/guides/task-run-history.md",
@@ -2524,7 +2535,7 @@
       },
       {
         "sourcePath": "docs/zh/README.md",
-        "sha256": "17fe4d970961a6db67c236fbfdc4531eba4a32e3ce42cd6b614c8b02d5a3043f"
+        "sha256": "257f9d3d0e114e188b29c8423dbcb7f3a21b5facbf2d5b46ca5db27c1ef46d4c"
       }
     ],
     "files": [
@@ -2550,7 +2561,7 @@
       },
       {
         "destination": "src/docs/content/eko/zh/getting-started.md",
-        "sha256": "ea0316b4fa759cfe2de496baf10a983a95116dae4f8714c181143caca7e5ddf4"
+        "sha256": "0c101dc56cf3ad0359faf2b9b779f7bd9556ea6d4ddd429c4b1de741f7f5c74a"
       },
       {
         "destination": "src/docs/content/eko/zh/overview.md",
@@ -2558,7 +2569,7 @@
       },
       {
         "destination": "src/docs/content/eko/zh/storage.md",
-        "sha256": "c8ad7b19e0df94e4801bc1df69954bc4235ab2ad9d476120dff439cc6c70e24c"
+        "sha256": "c7cb84b7b7384cfedeb5711bce975e639762a1b1ffa4cf1d7944aeda3ec1128c"
       }
     ]
   }

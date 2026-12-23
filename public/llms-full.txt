@@ -215,6 +215,7 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0124 主动发送的可确认回执与代次围栏 | echo-agent 文档: https://echo-agent.dev/docs/adr-0124-notification-outcomes
 - ADR 0125 内容池只读盘点与隔离回收试验 | echo-agent 文档: https://echo-agent.dev/docs/adr-0125-content-pool-inventory
 - ADR 0126 受审技能在原准备事务核对宿主来源 | echo-agent 文档: https://echo-agent.dev/docs/adr-0126-reviewed-skill-prepare-check
+- ADR 0127　一个执行者与可恢复的执行回执 | echo-agent 文档: https://echo-agent.dev/docs/adr-0127-execution-kernel
 - 知识库概述 | echo-agent 文档: https://echo-agent.dev/docs/knowledge-overview
 - Agent 设计模式 | echo-agent 文档: https://echo-agent.dev/docs/agent-patterns
 - MCP 协议深入 | echo-agent 文档: https://echo-agent.dev/docs/mcp-protocol-deep-dive
@@ -404,6 +405,7 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0124 主动发送的可确认回执与代次围栏 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0124-notification-outcomes
 - ADR 0125 内容池只读盘点与隔离回收试验 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0125-content-pool-inventory
 - ADR 0126 受审技能在原准备事务核对宿主来源 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0126-reviewed-skill-prepare-check
+- ADR 0127　一个执行者与可恢复的执行回执 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0127-execution-kernel
 - Knowledge Base Overview | echo-agent Documentation: https://echo-agent.dev/en/docs/knowledge-overview
 - Agent Design Patterns | echo-agent Documentation: https://echo-agent.dev/en/docs/agent-patterns
 - MCP Protocol Deep Dive | echo-agent Documentation: https://echo-agent.dev/en/docs/mcp-protocol-deep-dive
@@ -15703,6 +15705,20 @@ kernel，就继续把能力留在 EKO。
 [ADR 0015](../adr/0015-keyed-execution-admission.md)，跨仓候选审计见
 顶层 `docs/2026-08-30-framework-capability-placement-audit.md`。
 
+## 执行回执与回放
+
+应用捕获工作区、会话和权限，框架持有物理执行、资源许可、取消和可验证的终态。一次取消请求只说明已接纳请求。后台命令仍须等进程和管道结束。模型流须读到 EOF 才能确认完整结束。原生产者消失时，未启动的执行可取消，已启动却没有终态回执的执行保留 `unknown`。
+
+| 场景 | 使用入口 |
+| --- | --- |
+| 在已有 SQLite 写者上登记通用执行 | `echo_agent::sqlite::ensure_execution_schema` 和 `SqliteExecutionStore`，需要 `sqlite` 特性 |
+| 管理物理请求和子调用 | `execution::ExecutionScope`、`llm::AdmittedLlmClient`、`execution::agent_execution_id` |
+| 按原租约提交输出与终态 | `ExecutionStore::append_output`、`SqliteExecutionStore::read_output_chunk` 和 `ExecutionStore::settle` |
+| 观察命令或读取工具原文 | `BackgroundCommandManager::prepare_persisted`、`CommandCellWatcher::drain_retained`、`sqlite::tool_execution::read_page` |
+| 限定回放范围 | `execution::replay::StreamAddress`、`StreamSnapshot::select` 和 `ReplayWindow::verify` |
+
+宿主只在已取得原库独占恢复权后调用 `reconcile_after_restart`。同一进程内的句柄重开不能证明失主。读取工具时，结果中的失败类别、退出码与外部效果分开保存。可恢复的展示丢失只补投影。运行 `cargo run -p echo-agent-learning --features sqlite --example execution_receipts --locked` 可以观察本地取消、二进制输出、收尾及幂等重读。
+
 
 ---
 
@@ -29720,6 +29736,36 @@ Echo 受审技能草稿生成与激活在原 SQLite memory owner 读取候选并
 
 ---
 
+Source: https://echo-agent.dev/docs/adr-0127-execution-kernel
+
+# ADR 0127　一个执行者与可恢复的执行回执
+
+2026-12-21
+
+执行身份、代次、运行租约、资源准入、命令管道与分页游标由框架维护。宿主提供作用域、配额、权限和产品投影。宿主可将产品表与执行表放入已有 SQLite 数据库，通过事务参与接口原子保存执行回执与投影，禁止嵌套开启同一写者。没有 SQLite 的消费者仍可使用原内存执行路径。
+
+接纳为每次执行建立一个活动 owner，只有该 owner 能开始、请求取消、追加输出和结算。取消请求不能证明物理任务结束。命令由唯一的 BackgroundCommandManager 观察终态并排空管道，保留观察租约直至消费者完成交接。执行结果未知或失主时保留证据，禁止把未收到终态解释为可自动重发。进程独占准入与进程代次分别证明可恢复性和记录归属。
+
+执行表仅含通用事实。执行和租约同事务推进，工具与命令表按执行身份关联。既有内容池仍由公共存储原语维护。框架不保存任务目标、页面、会话归属或通知目标，也不改变独立 SQLite 格式和其他可选后端。产品投影失败时依据已有回执修复，避免重放底层操作。
+
+验证重点包括并发接纳、代次不匹配、终态重放、取消与收尾先后、丢失执行者、跨流游标、事务回滚、空库创建及只读备份检查。
+
+## 2026-12-22 实现决定
+
+- 公开执行类型位于 `echo_agent::execution`。开启 `sqlite` 后由 `SqliteExecutionStore` 使用宿主已有的物理写者。单独调用 `ensure_execution_schema` 时，新库建表，已有组件只校验。独立框架数据库版本保持 10。
+- 每个执行只有一个租约。Agent 作用域内的本地调用号通过 `agent_execution_id` 形成可区分的持久键。租约中的随机身份和进程代次须同时匹配。独占恢复由宿主证明，当前代次不会被重开者接管。
+- 模型排队时只登记接纳，确认物理许可后才标记开始。完整非流式响应或物理 EOF 才提供正常收尾凭证。读到最后一个内容块仍需排空。已登记调用收到明确限流拒绝时可在现有重试预算内申请新身份，未知的传输结果不能自动重发。
+- 命令和工具使用专用的接纳、启动和结算入口。命令在原管理器内等待进程与管道，按终态保存有界摘要、制品引用及可用的 Unix 信号。失主后从原回执补投影，不再次启动命令。工具分块存储按调用和字段隔离，原始结果、外部效果、可读页边界分别验证。
+- `execution::replay` 的 `StreamSnapshot` 和 `ReplayWindow` 只计算、核验当前读窗口。原有 `state::journal::JournalIdentity` 复用同一类型，宿主在自己的一个读快照内提供代次、头、保留起点、末行和实际返回位置。无需额外日志、回放线程或游标注册表。
+- 调度和投递的独立 SQLite 后端保留默认表名，宿主也能静态指定 `SqliteScheduleTables` 及对应的 `SqliteDeliveryTables`。定义、实例和尝试始终参与同一原始事务。调用者使用绑定后的存储入口，不能混用两套布局。
+
+## 验证入口
+
+`echo-core/tests/event_replay_contracts.rs`、`echo-core/tests/execution_lifecycle.rs`、`echo-state/tests/*execution*contract.rs`、`echo-orchestration/tests/command_cell_contracts.rs` 分别覆盖回放、原资源回收、SQLite 回执与命令排空。可在框架根目录运行 `cargo run --locked -p echo-agent-learning --features sqlite --example execution_receipts` 查看不依赖外部服务的示例。
+
+
+---
+
 Source: https://echo-agent.dev/docs/knowledge-overview
 
 # echo-agent 知识库
@@ -31311,7 +31357,7 @@ SSH 登录、远端目录验证与真实文件/命令执行各有独立结果；
 
 ## 本地数据
 
-Echo 默认使用 `~/.echo/`，可通过 `EKO_DATA_DIR` 覆盖。会话、运行状态和记忆保存在所属作用域的本机 SQLite 数据库。附件与大型工具产物保留在应用托管目录，项目代码可以位于本地或远端。详见[本地数据](/eko/docs/storage)。
+Echo 默认使用 `~/.echo/`，可通过绝对路径 `EKO_DATA_DIR` 覆盖。测试格式 12 的开发版本时，请选择独立空目录，保留旧目录和原版本备份。会话、运行状态和记忆保存在所属作用域的本机 SQLite 数据库。附件与大型工具产物保留在应用托管目录，项目代码可以位于本地或远端。详见[本地数据](/eko/docs/storage)。
 
 更完整的构建、配置与平台打包命令以 [Echo README](https://github.com/EchoYue-lp/echo-agent-cli#readme) 为准。
 
@@ -31457,11 +31503,20 @@ Source: https://echo-agent.dev/eko/docs/storage
 
 # Echo 本地数据
 
-Echo 运行在用户自己的机器上。当前源码的存储改造采用 SQLite 业务当前状态表，保存会话、恢复状态、任务、聊天控制、投递、定时触发、记忆演进、工具输出和 Trace；原先“不启用 SQLite”及“由 events.jsonl 恢复当前状态”的说明已过时。改造仍在最终集成与验收，不表示已发布或所有运行场景均已通过。
+Echo 在本机记录会话、任务、聊天、通知、记忆和工具执行。当前开发版本使用 SQLite 格式 12。请为它选择一个独立的空数据目录。旧版目录和备份由对应版本打开，应用不会自动合并、迁移或清空。
+
+## 中断后如何查看结果
+
+一个任务可以包含多次模型调用、工具调用和后台命令。任务进度、工具结果和消息是否送达分别记录。请求停止后，原执行者还需要等待进程和输出管道结束。
+
+- 命令已经结束但界面没收到结果时，重开后可从原回执补回退出码和输出摘要。重新打开页面不会再次执行命令。
+- 工具明确失败时，详情会保留原始失败信息。如果文件或远端状态可能已经改变，执行状态显示为未知。重试前请先核对原目标，避免重复写入。
+- 任务和会话仍归原工作区。切换工作区不会改变已开始操作的目标。删除后重建的同名会话使用新的历史代次，旧页面的读取位置会重置。
+- 定时通知按任务接纳时确认的目标投递。原发送结果无法确认时会保留尝试记录，不会自动重发。
 
 ## 状态与历史的职责
 
-- 会话和消息历史由 `SqliteConversationStore` 保存；ReAct 当前窗口和类型化 Agent checkpoint 由 `SqliteRuntimeStateStore` 保存。两者共享所属作用域的数据库 owner，但都不拥有任务图。
+- 应用的 `TranscriptStore` 保存会话和消息，`RuntimeStore` 保存 ReAct 当前窗口和检查点。它们共用原工作区的 SQLite 数据库。
 - TaskRuntime 保留轻量 Run、目标说明、会话级 Todo、Agent session/invocation 和真实工具结果。结果由原执行路径保存，界面/Trace/通知只观察；不要求通用 Goal/Review/产物证明链。主 Agent 根据已保存的真实结果判断目标完成。进程重启后，失去执行者的旧运行标记为中断，新 Run 读取原会话和 Todo 接续。Framework 保留供独立消费者选用的 DAG。
 - 聊天输入、HITL、接纳、使用量和后台观察保存在聊天业务表。`ChatEventLog` 名称保留，变化记录用于有限订阅补读，不再要求文件 journal 才能恢复当前控制。
 - Agent/渠道投递保存稳定身份、当前状态和逐次尝试；cron 定义与触发实例分开保存。已开始但效果未知的外部发送保留 unknown，不因重启自动重发；同库相关状态通过同一事务提交。
@@ -46430,6 +46485,16 @@ See [ADR 0014](../adr/0014-framework-capability-placement.md) for the decision
 record, [ADR 0015](../adr/0015-keyed-execution-admission.md) for keyed admission,
 and the cross-repository candidate audit.
 
+## Execution receipts and replay
+
+The application captures the original scope, permissions, and business identifiers. The framework manages admission, physical work, cancellation, and settlement. Cancellation records a request. A command still needs process termination and drained pipes. A streaming model call needs EOF. Recovery cancels unstarted work and retains `unknown` for started work without a terminal receipt.
+
+With the `sqlite` feature, bind `echo_agent::sqlite::SqliteExecutionStore` to the existing database after registering `ensure_execution_schema`. Use the command and tool APIs for their typed observations. Only an exclusive recovery owner may call `reconcile_after_restart`. Reopening a handle in the same process does not establish owner loss.
+
+For replay, read the generation, committed head, retained range, and selected rows in one snapshot. Use `execution::replay::StreamSnapshot::select` to choose the range, then check actual positions using `ReplayWindow::verify`. The existing journal remains the only event source.
+
+Run `cargo run -p echo-agent-learning --features sqlite --example execution_receipts --locked` to exercise cancellation, binary reads, and idempotent completion without external services.
+
 
 ---
 
@@ -60443,6 +60508,36 @@ Source: https://echo-agent.dev/en/docs/adr-0126-reviewed-skill-prepare-check
 ## 消费者与验证
 
 Echo 受审技能草稿生成与激活在原 SQLite memory owner 读取候选并校验草稿。框架新增 prepare 校验失败零写测试，应用已有换代、手改和重复激活测试与统一回归继续适用。此接缝不代表外部编辑器参与 SQLite 事务，文件恢复仍需原 before/after 校验。
+
+
+---
+
+Source: https://echo-agent.dev/en/docs/adr-0127-execution-kernel
+
+# ADR 0127　一个执行者与可恢复的执行回执
+
+2026-12-21
+
+执行身份、代次、运行租约、资源准入、命令管道与分页游标由框架维护。宿主提供作用域、配额、权限和产品投影。宿主可将产品表与执行表放入已有 SQLite 数据库，通过事务参与接口原子保存执行回执与投影，禁止嵌套开启同一写者。没有 SQLite 的消费者仍可使用原内存执行路径。
+
+接纳为每次执行建立一个活动 owner，只有该 owner 能开始、请求取消、追加输出和结算。取消请求不能证明物理任务结束。命令由唯一的 BackgroundCommandManager 观察终态并排空管道，保留观察租约直至消费者完成交接。执行结果未知或失主时保留证据，禁止把未收到终态解释为可自动重发。进程独占准入与进程代次分别证明可恢复性和记录归属。
+
+执行表仅含通用事实。执行和租约同事务推进，工具与命令表按执行身份关联。既有内容池仍由公共存储原语维护。框架不保存任务目标、页面、会话归属或通知目标，也不改变独立 SQLite 格式和其他可选后端。产品投影失败时依据已有回执修复，避免重放底层操作。
+
+验证重点包括并发接纳、代次不匹配、终态重放、取消与收尾先后、丢失执行者、跨流游标、事务回滚、空库创建及只读备份检查。
+
+## 2026-12-22 实现决定
+
+- 公开执行类型位于 `echo_agent::execution`。开启 `sqlite` 后由 `SqliteExecutionStore` 使用宿主已有的物理写者。单独调用 `ensure_execution_schema` 时，新库建表，已有组件只校验。独立框架数据库版本保持 10。
+- 每个执行只有一个租约。Agent 作用域内的本地调用号通过 `agent_execution_id` 形成可区分的持久键。租约中的随机身份和进程代次须同时匹配。独占恢复由宿主证明，当前代次不会被重开者接管。
+- 模型排队时只登记接纳，确认物理许可后才标记开始。完整非流式响应或物理 EOF 才提供正常收尾凭证。读到最后一个内容块仍需排空。已登记调用收到明确限流拒绝时可在现有重试预算内申请新身份，未知的传输结果不能自动重发。
+- 命令和工具使用专用的接纳、启动和结算入口。命令在原管理器内等待进程与管道，按终态保存有界摘要、制品引用及可用的 Unix 信号。失主后从原回执补投影，不再次启动命令。工具分块存储按调用和字段隔离，原始结果、外部效果、可读页边界分别验证。
+- `execution::replay` 的 `StreamSnapshot` 和 `ReplayWindow` 只计算、核验当前读窗口。原有 `state::journal::JournalIdentity` 复用同一类型，宿主在自己的一个读快照内提供代次、头、保留起点、末行和实际返回位置。无需额外日志、回放线程或游标注册表。
+- 调度和投递的独立 SQLite 后端保留默认表名，宿主也能静态指定 `SqliteScheduleTables` 及对应的 `SqliteDeliveryTables`。定义、实例和尝试始终参与同一原始事务。调用者使用绑定后的存储入口，不能混用两套布局。
+
+## 验证入口
+
+`echo-core/tests/event_replay_contracts.rs`、`echo-core/tests/execution_lifecycle.rs`、`echo-state/tests/*execution*contract.rs`、`echo-orchestration/tests/command_cell_contracts.rs` 分别覆盖回放、原资源回收、SQLite 回执与命令排空。可在框架根目录运行 `cargo run --locked -p echo-agent-learning --features sqlite --example execution_receipts` 查看不依赖外部服务的示例。
 
 
 ---

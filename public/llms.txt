@@ -215,6 +215,7 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0124 主动发送的可确认回执与代次围栏 | echo-agent 文档: https://echo-agent.dev/docs/adr-0124-notification-outcomes
 - ADR 0125 内容池只读盘点与隔离回收试验 | echo-agent 文档: https://echo-agent.dev/docs/adr-0125-content-pool-inventory
 - ADR 0126 受审技能在原准备事务核对宿主来源 | echo-agent 文档: https://echo-agent.dev/docs/adr-0126-reviewed-skill-prepare-check
+- ADR 0127　一个执行者与可恢复的执行回执 | echo-agent 文档: https://echo-agent.dev/docs/adr-0127-execution-kernel
 - 知识库概述 | echo-agent 文档: https://echo-agent.dev/docs/knowledge-overview
 - Agent 设计模式 | echo-agent 文档: https://echo-agent.dev/docs/agent-patterns
 - MCP 协议深入 | echo-agent 文档: https://echo-agent.dev/docs/mcp-protocol-deep-dive
@@ -404,6 +405,7 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0124 主动发送的可确认回执与代次围栏 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0124-notification-outcomes
 - ADR 0125 内容池只读盘点与隔离回收试验 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0125-content-pool-inventory
 - ADR 0126 受审技能在原准备事务核对宿主来源 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0126-reviewed-skill-prepare-check
+- ADR 0127　一个执行者与可恢复的执行回执 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0127-execution-kernel
 - Knowledge Base Overview | echo-agent Documentation: https://echo-agent.dev/en/docs/knowledge-overview
 - Agent Design Patterns | echo-agent Documentation: https://echo-agent.dev/en/docs/agent-patterns
 - MCP Protocol Deep Dive | echo-agent Documentation: https://echo-agent.dev/en/docs/mcp-protocol-deep-dive
