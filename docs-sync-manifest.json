@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "framework": {
     "repository": "https://github.com/EchoYue-lp/echo-agent",
-    "revision": "d0325d12808db74deab49e7ce55c4a4cd456c31a",
+    "revision": "5fc04343f602c53ff2dbb7100ccc3419c439db34",
     "authority": "Framework documents with matching English and Chinese source paths are copied without semantic edits. Language-specific contributor material remains authoritative upstream.",
     "files": [
       {
@@ -1869,9 +1869,9 @@
   },
   "applicationProjection": {
     "repository": "https://github.com/EchoYue-lp/echo-agent-cli",
-    "reviewedRevision": "824dc098f20a53841c3861d6a70b149feb344e21",
+    "reviewedRevision": "e5b33e17aad8b7306f65989b396ebf1b348b4990",
     "status": "source-reviewed-with-execution-limitations",
-    "authority": "已核对 ACP 独立入口与会话恢复、前台活动查询、记忆证据和技能审阅。完整产品文档以 echo-agent-cli/docs 为准。真实设备与模型服务需单独验收。",
+    "authority": "已核对 ACP 进程与会话恢复、跨入口活动查询、记忆证据、技能审阅和原生历史导入。完整产品文档以 echo-agent-cli/docs 为准。真实设备与模型服务需单独验收。",
     "sourceFiles": [
       {
         "sourcePath": "docs/en/adr/0001-agent-collaboration.md",
@@ -2495,7 +2495,7 @@
       },
       {
         "sourcePath": "docs/zh/architecture/persistence.md",
-        "sha256": "377b61dab319ff2a5e43bef09284798299f181faa2f4f563b3cf91e23d420d4e"
+        "sha256": "72bdf81dcd9ca90ca2893f183e86e2e4499c20e32b355e00984e996d140d7c92"
       },
       {
         "sourcePath": "docs/zh/architecture/providers.md",
@@ -2585,7 +2585,7 @@
       },
       {
         "destination": "src/docs/content/eko/zh/capabilities.md",
-        "sha256": "cfd0b10a1c4df84c755c999d725a5fbd887b88817118b83a2faaacb7e7f71b19"
+        "sha256": "83e3a4085f7bfb4a2fbabdd3369eabc7a1dae58c6909940151b201c83295f830"
       },
       {
         "destination": "src/docs/content/eko/zh/getting-started.md",
@@ -2597,7 +2597,7 @@
       },
       {
         "destination": "src/docs/content/eko/zh/storage.md",
-        "sha256": "c7cb84b7b7384cfedeb5711bce975e639762a1b1ffa4cf1d7944aeda3ec1128c"
+        "sha256": "fc32cd4f76984b4c3bb613954f82808a4bec597d0e0fc7cfaf3fbdf86ffc0e6f"
       }
     ]
   }
