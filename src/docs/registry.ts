@@ -183,6 +183,11 @@ export const frameworkDocCategories: DocCategory[] = [
     icon: 'plug',
     docs: [
       {
+        slug: 'acp',
+        title: { zh: 'ACP 会话与恢复', en: 'ACP sessions and recovery' },
+        filePath: './content/echo-agent/44-acp-sessions.md',
+      },
+      {
         slug: 'mcp',
         title: { zh: 'MCP 协议', en: 'MCP Protocol' },
         filePath: './content/echo-agent/08-mcp.md',

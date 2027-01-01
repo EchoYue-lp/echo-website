@@ -175,6 +175,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/factory-modes" />
   </url>
   <url>
+    <loc>https://echo-agent.dev/docs/acp</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/acp" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/acp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/acp" />
+  </url>
+  <url>
     <loc>https://echo-agent.dev/docs/mcp</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/mcp" />
     <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/mcp" />
@@ -1081,6 +1087,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0127-execution-kernel" />
   </url>
   <url>
+    <loc>https://echo-agent.dev/docs/adr-0128-managed-acp-sessions</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0128-managed-acp-sessions" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0128-managed-acp-sessions" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0128-managed-acp-sessions" />
+  </url>
+  <url>
     <loc>https://echo-agent.dev/docs/knowledge-overview</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/knowledge-overview" />
     <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/knowledge-overview" />
@@ -1325,6 +1337,12 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/factory-modes" />
     <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/factory-modes" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/factory-modes" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/acp</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/acp" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/acp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/acp" />
   </url>
   <url>
     <loc>https://echo-agent.dev/en/docs/mcp</loc>
@@ -2231,6 +2249,12 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0127-execution-kernel" />
     <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0127-execution-kernel" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0127-execution-kernel" />
+  </url>
+  <url>
+    <loc>https://echo-agent.dev/en/docs/adr-0128-managed-acp-sessions</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://echo-agent.dev/docs/adr-0128-managed-acp-sessions" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://echo-agent.dev/en/docs/adr-0128-managed-acp-sessions" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://echo-agent.dev/docs/adr-0128-managed-acp-sessions" />
   </url>
   <url>
     <loc>https://echo-agent.dev/en/docs/knowledge-overview</loc>

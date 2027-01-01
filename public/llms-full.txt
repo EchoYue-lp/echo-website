@@ -65,6 +65,7 @@ Each capability below is grounded in a production binding in the current applica
 - 插件系统 | echo-agent 文档: https://echo-agent.dev/docs/plugin-system
 - Graph 工作流 | echo-agent 文档: https://echo-agent.dev/docs/graph-workflow
 - 工厂模式 | echo-agent 文档: https://echo-agent.dev/docs/factory-modes
+- ACP 会话与恢复 | echo-agent 文档: https://echo-agent.dev/docs/acp
 - MCP 协议 | echo-agent 文档: https://echo-agent.dev/docs/mcp
 - Web 工具 | echo-agent 文档: https://echo-agent.dev/docs/web-tools
 - 常用工具 | echo-agent 文档: https://echo-agent.dev/docs/common-tools
@@ -216,6 +217,7 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0125 内容池只读盘点与隔离回收试验 | echo-agent 文档: https://echo-agent.dev/docs/adr-0125-content-pool-inventory
 - ADR 0126 受审技能在原准备事务核对宿主来源 | echo-agent 文档: https://echo-agent.dev/docs/adr-0126-reviewed-skill-prepare-check
 - ADR 0127　一个执行者与可恢复的执行回执 | echo-agent 文档: https://echo-agent.dev/docs/adr-0127-execution-kernel
+- ADR 0128　标准 ACP v1 受管会话 | echo-agent 文档: https://echo-agent.dev/docs/adr-0128-managed-acp-sessions
 - 知识库概述 | echo-agent 文档: https://echo-agent.dev/docs/knowledge-overview
 - Agent 设计模式 | echo-agent 文档: https://echo-agent.dev/docs/agent-patterns
 - MCP 协议深入 | echo-agent 文档: https://echo-agent.dev/docs/mcp-protocol-deep-dive
@@ -255,6 +257,7 @@ Each capability below is grounded in a production binding in the current applica
 - Plugins | echo-agent Documentation: https://echo-agent.dev/en/docs/plugin-system
 - Graph Workflow | echo-agent Documentation: https://echo-agent.dev/en/docs/graph-workflow
 - Factory Modes | echo-agent Documentation: https://echo-agent.dev/en/docs/factory-modes
+- ACP sessions and recovery | echo-agent Documentation: https://echo-agent.dev/en/docs/acp
 - MCP Protocol | echo-agent Documentation: https://echo-agent.dev/en/docs/mcp
 - Web Tools | echo-agent Documentation: https://echo-agent.dev/en/docs/web-tools
 - Common Tools | echo-agent Documentation: https://echo-agent.dev/en/docs/common-tools
@@ -406,6 +409,7 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0125 内容池只读盘点与隔离回收试验 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0125-content-pool-inventory
 - ADR 0126 受审技能在原准备事务核对宿主来源 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0126-reviewed-skill-prepare-check
 - ADR 0127　一个执行者与可恢复的执行回执 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0127-execution-kernel
+- ADR 0128　标准 ACP v1 受管会话 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0128-managed-acp-sessions
 - Knowledge Base Overview | echo-agent Documentation: https://echo-agent.dev/en/docs/knowledge-overview
 - Agent Design Patterns | echo-agent Documentation: https://echo-agent.dev/en/docs/agent-patterns
 - MCP Protocol Deep Dive | echo-agent Documentation: https://echo-agent.dev/en/docs/mcp-protocol-deep-dive
@@ -435,6 +439,8 @@ Source: https://echo-agent.dev/docs/overview
 ---
 
 ## 从这里开始
+
+[标准 ACP v1 受管会话](44-acp-sessions.md)介绍客户端协商、持久历史、权限确认和恢复。
 
 | 指南 | 作用 |
 | --- | --- |
@@ -9266,6 +9272,49 @@ let prompt = templates.render("review", &[("path", "src/lib.rs")])?;
 
 可复用提示文本使用 template；只有会改变 harness 行为的模型事实才进入 `ModelProfile`；产品工作流
 模式继续留在应用层。
+
+
+---
+
+Source: https://echo-agent.dev/docs/acp
+
+# 标准 ACP v1 受管会话
+
+需要从编辑器或独立进程访问一个可以恢复的 Echo Agent 时，启用 `echo_agent/acp`，构造 `AcpManagedHost`，用 `AcpAgentAdapter::managed` 建立连接。只需要一次性会话的调用方继续用 `AcpAgentAdapter::new` 或 `with_config`。旧入口的能力声明保持不变。
+
+## 运行示例
+
+在框架根目录执行下面的命令。示例使用官方客户端、临时会话和脚本化模型，不需要账号。
+
+```sh
+cargo run --locked -p echo-agent-learning --example demo73_acp_sessions --features acp,testing
+```
+
+`AcpHostFactory::create` 收到原会话上下文、已校验的模式与模型、当前客户端连接。它返回一份新的 `ReactAgent`。宿主应明确限定模型、授权目录、MCP 服务和可用工具，不得依赖当前桌面窗口。使用 `human-loop` 时可用 `AcpPermissionProvider::for_session` 绑定一次性批准和会话表单。若宿主要求认证，还要实现认证方法描述、认证验证和注销。
+
+## 客户端能力
+
+| 操作 | 语义 |
+| --- | --- |
+| `initialize`、`auth/status`、`authenticate`、`logout` | 按连接协商 v1。已由宿主完成认证时不提供交互认证方法。初始化成功不能证明模型可用 |
+| `session/options`、`session/new` | 预览不创建会话。初始选择、模型和模式按允许清单验证，系统指令只允许追加非空文本 |
+| `session/prompt`、`session/update`、`session/cancel`、`$/cancel_request` | 按原轮次运行、记录工具与回复、协作取消。原执行者结算后才能复用会话 |
+| `session/set_mode`、`session/set_config_option` | 可在空闲会话切换模式和同一来源的允许模型。只读宿主不提供提权选项 |
+| `session/list`、`session/set_title` | 按授权根与工作目录过滤，支持游标分页。标题去除首尾空白后限 160 个字符 |
+| `session/load`、`session/resume` | 都恢复原模型窗口并保留轮次序号。前者回放历史消息与工具记录，后者静默恢复 |
+| `session/close`、`session/delete` | 关闭释放执行资源并保留历史。删除只接受已关闭且有访问权的会话 |
+| `session/request_permission`、`elicitation/create` | 反向确认只提供单次允许或拒绝，表单仅在客户端声明支持时发送 |
+
+链接保留原始结构。图片、音频、嵌入资源、MCP HTTP/SSE 和附加目录按配置与实现协商。宿主必须拒绝无法落实的输入。未协商的功能不会静默转换为普通文本。稳定契约以 [ACP 会话](https://agentclientprotocol.com/protocol/v1/session-setup)和[配置选项](https://agentclientprotocol.com/protocol/v1/session-config-options)为准。
+
+## 数据与关闭
+
+- `state_root` 必须是独立私有目录。模型窗口可能含工具原文、提供商签名和私有上下文。使用受信存储，禁止提供 Web 静态访问。为不同用户、模型来源和项目策略划分独立 namespace。
+- 每个活跃会话独占其文件锁。单快照上限 64 MiB，以同目录临时文件同步并替换。模型窗口使用 `AgentCheckpoint` 校验工具配对。对话回放使用单独保存的公开更新，不从显示文本重建模型上下文。
+- 开始时先记录待结算轮次。写入未知或进程崩溃时拒绝自动续跑。同一轮次只由原驱动提交检查点。恢复旧执行的最后一个编号后才允许新输入。
+- 在移动适配器之前保留 `close_owner()`。传输结束后检查连接与收尾的独立结果。连接丢失会触发关闭，远程产品应将浏览器订阅与 ACP 连接分开。
+
+架构依据见 [ADR 0128](../adr/0128-managed-acp-sessions.md)。
 
 
 ---
@@ -29766,6 +29815,31 @@ Source: https://echo-agent.dev/docs/adr-0127-execution-kernel
 
 ---
 
+Source: https://echo-agent.dev/docs/adr-0128-managed-acp-sessions
+
+# ADR 0128　标准 ACP v1 受管会话
+
+## 状态
+
+已采纳，2026-12-31。适用于框架新增的可选受管入口，发布与外部消费者验证独立进行。
+
+## 背景
+
+Echo Pilot 需要以同一协议操作多个 Agent。原标准适配器提供单连接创建、对话和取消。SDK 私有扩展有独立协商条件，不能要求第三方客户端理解它。
+
+## 决定
+
+复用官方连接、SessionRegistry、AgentTurnDriver、原取消和关闭租约。增加受管会话来源，宿主提供认证、实现策略和独立 ReactAgent。基础适配器与 SDK 的既有扩展默认不改变。稳定 v1 新增的状态、标题和配置字段由同一 JSON-RPC 连接上的兼容类型承接，框架无需破坏现有 Rust 接口。
+
+每个会话只允许一个写入者。先记录待结算身份，关闭前由原驱动提交模型窗口与展示更新。恢复时遵循 [ADR 0061](0061-acp-recovered-turn-identity.md) 预留原轮次序号。加载可以回放，恢复不产生历史副作用。结果未知的旧执行不能被自动重试。
+
+## 影响与验证
+
+文件归档适用于有界个人会话，保存目录需受操作系统保护。模型签名和工具原文不能被当成可分享历史。新入口的覆盖见 `tests/acp_managed.rs` 及 `demo73_acp_sessions`。保留标准入口取消、扩展和物理关闭的原有测试。
+
+
+---
+
 Source: https://echo-agent.dev/docs/knowledge-overview
 
 # echo-agent 知识库
@@ -31370,6 +31444,12 @@ Source: https://echo-agent.dev/eko/docs/capabilities
 
 Echo 是基于 `echo-agent` 构建的本地个人 AI 助理。以下内容说明当前源码的能力与边界，不构成性能或验收承诺：结果与持续时长取决于模型配置、工具、来源可用性和本机环境。
 
+## 连接 ACP 工作台
+
+源码中的可选 `echo-agent-acp` 进程为 Echo Pilot 或编辑器提供 [ACP v1 会话与恢复](/docs/acp)。它使用独立工作区、凭据和历史目录。启用受管模式后，可创建、列出、关闭、加载、继续和删除会话。工具审批仅接受单次决定。设备断线后应先核对原轮次结果，避免重复发起写入。
+
+在应用仓运行 `cargo build --no-default-features --features acp --bin echo-agent-acp --locked`，通过 `--config` 指定执行机上的配置文件。该进程不随 GUI 自动启动。跨语言 SDK Host 保留自己的发布和契约边界。
+
 ## Coding
 
 编码工作使用文件操作、交互式 Shell、Git、隔离 Worktree 和边界明确的 Subagent。工作空间支持已有本地目录、新建目录与 SSH 项目；项目文件和 Agent 命令使用绑定的同一真实目标。Echo 的 LSP 消费入口及框架的 A2A/LSP 实现已从当前源码退役；MCP、IM、cron、GUI 内置终端、Agent shell 和独立 SDK Host stdio 继续保留。源码退出与各消费者、原生宿主和发布验收分别核对，历史说明见 [LSP 退役与恢复](/docs/lsp)和 [A2A 退役与恢复](/docs/a2a-protocol)。
@@ -31452,6 +31532,8 @@ GUI、IM 与 cron 使用共享应用核心，不各自装配另一份 task、rec
 
 ## GUI 渠道与定时任务
 
+在 IM 或桌面端询问其他会话的进展时，Agent 可用 `agent_list` 的 `active` 范围查看当前工作区的前台活动与任务目标摘要。查看进度不会改变执行状态。需要取消某个任务时，请先核对目标会话。
+
 Agent 与桌面任务管理共用应用服务。修改任务会核对原定义版本，发生冲突时先刷新。任务正文与通知配置当前分步保存，同一次请求同时修改正文与接收人会被拒绝。更换接收人只影响后续接纳，已开始的运行保留原目标。写入结果未知时先核对原任务，避免重复创建或执行。
 
 侧栏“IM 渠道”提供独立的渠道管理，支持 QQ、飞书、钉钉、个人微信和企业微信；定时任务支持通过对话创建、查询、修改、暂停、恢复、删除和手动执行。可指定单次时间、周期或整分整点间隔。Echo 运行时按任务时区触发，在原工作区执行。成功和失败均可通知。可选钉钉、微信、企业微信或飞书，每个任务绑定一个接收会话。保留 QQ 原会话通知。实际发送受平台权限约束。个人微信按源码提供扫码、必要数字确认，当前限制为单个活动账号、扫码本人私聊文字，不承诺群聊或混合媒体自动执行。已配置、Ready、发送 Accepted 与手机收到分别验证；cron 通知保留原冻结目标，Unknown 不自动重发。源码或本地 focused 测试不能代替原生 GUI、真实平台与手机验收。
@@ -31477,6 +31559,8 @@ portable Plugin component 只解析一次，形成不可变 framework `PreparedP
 插件变更已提交但部分组件未启用时，插件页会刷新实际列表与配置，并提示相关诊断。真正失败、回滚或仅验证不会显示为已提交；切换页面或工作空间后，迟到结果不会覆盖当前内容。
 
 ## 记忆与自进化
+
+采纳记忆建议时，工作台会保留已有的来源、主题与证据。工具执行结果可以形成错误解决建议，跨会话重复的流程可以进入技能候选。后台审阅提出的技能仍需经过草稿审阅和激活，才会供 Agent 使用。
 
 打开“智能与自动化 → 记忆与自进化”核对学习建议。展开依据后可编辑、拒绝或采纳，长期记忆、规则、技能和变更记录分别查看。Echo 保留指定网址的网页抓取和提取，联网检索可通过用户配置的 MCP 提供。
 
@@ -31569,6 +31653,8 @@ echo-agent is a composable Agent development framework written in Rust, providin
 ---
 
 ## Start Here
+
+[Managed ACP v1 sessions](./44-acp-sessions.md) covers negotiation, durable context, approval and replay.
 
 | Guide | Purpose |
 | --- | --- |
@@ -40329,6 +40415,37 @@ let prompt = templates.render("review", &[("path", "src/lib.rs")])?;
 
 Use templates for reusable prompt text. Use `ModelProfile` only for facts that alter
 harness behavior, and keep application workflow modes in the application.
+
+
+---
+
+Source: https://echo-agent.dev/en/docs/acp
+
+# Managed ACP v1 sessions
+
+Enable the `acp` feature and use `AcpAgentAdapter::managed` with an `AcpManagedHost` when an editor or process needs durable conversations. The original `new` and `with_config` constructors retain their existing capability set.
+
+## Run the example
+
+Use this command in the framework repository. The example uses a temporary directory, an official client and a scripted model.
+
+```sh
+cargo run --locked -p echo-agent-learning --example demo73_acp_sessions --features acp,testing
+```
+
+The host implements `AcpHostFactory::create` and returns one independent `ReactAgent` per session. Bind the original working directory, configured model and access policy. Validate all MCP declarations. The optional `human-loop` feature provides `AcpPermissionProvider::for_session` for one-time decisions and negotiated session forms.
+
+## Behavior
+
+The managed profile supports initialization, authentication status, host-provided login and logout, session options, creation, listing, titles, mode and model selection, prompts, streamed updates, cancellation, loading, resuming, closing and deleting. Check the negotiated capabilities before using optional features. Initial options are validated before opening a session. System instructions use text-only append mode. A read-only host cannot be upgraded through a session option.
+
+`session/load` restores context and replays public history. `session/resume` restores context without that replay. Closing releases the running agent and retains its history. Close the session before deleting its record. See [session setup](https://agentclientprotocol.com/protocol/v1/session-setup) and [configuration options](https://agentclientprotocol.com/protocol/v1/session-config-options).
+
+## Storage and lifetime
+
+Keep the private state directory outside all working directories. Use a separate namespace per user and provider configuration. Model checkpoints may include private provider state. Each live session holds an exclusive file lock. Snapshots are limited to 64 MiB. Recovery checks the original identity, directory, tool result pairing and turn sequence. A pending turn with an unknown result is never automatically submitted again.
+
+Retain `close_owner()` before consuming the adapter. Inspect transport and cleanup results separately. Mobile clients should disconnect from the event subscription while a persistent host holds the ACP connection. See [ADR 0128](../adr/0128-managed-acp-sessions.md).
 
 
 ---
@@ -60538,6 +60655,31 @@ Source: https://echo-agent.dev/en/docs/adr-0127-execution-kernel
 ## 验证入口
 
 `echo-core/tests/event_replay_contracts.rs`、`echo-core/tests/execution_lifecycle.rs`、`echo-state/tests/*execution*contract.rs`、`echo-orchestration/tests/command_cell_contracts.rs` 分别覆盖回放、原资源回收、SQLite 回执与命令排空。可在框架根目录运行 `cargo run --locked -p echo-agent-learning --features sqlite --example execution_receipts` 查看不依赖外部服务的示例。
+
+
+---
+
+Source: https://echo-agent.dev/en/docs/adr-0128-managed-acp-sessions
+
+# ADR 0128　标准 ACP v1 受管会话
+
+## 状态
+
+已采纳，2026-12-31。适用于框架新增的可选受管入口，发布与外部消费者验证独立进行。
+
+## 背景
+
+Echo Pilot 需要以同一协议操作多个 Agent。原标准适配器提供单连接创建、对话和取消。SDK 私有扩展有独立协商条件，不能要求第三方客户端理解它。
+
+## 决定
+
+复用官方连接、SessionRegistry、AgentTurnDriver、原取消和关闭租约。增加受管会话来源，宿主提供认证、实现策略和独立 ReactAgent。基础适配器与 SDK 的既有扩展默认不改变。稳定 v1 新增的状态、标题和配置字段由同一 JSON-RPC 连接上的兼容类型承接，框架无需破坏现有 Rust 接口。
+
+每个会话只允许一个写入者。先记录待结算身份，关闭前由原驱动提交模型窗口与展示更新。恢复时遵循 [ADR 0061](0061-acp-recovered-turn-identity.md) 预留原轮次序号。加载可以回放，恢复不产生历史副作用。结果未知的旧执行不能被自动重试。
+
+## 影响与验证
+
+文件归档适用于有界个人会话，保存目录需受操作系统保护。模型签名和工具原文不能被当成可分享历史。新入口的覆盖见 `tests/acp_managed.rs` 及 `demo73_acp_sessions`。保留标准入口取消、扩展和物理关闭的原有测试。
 
 
 ---
