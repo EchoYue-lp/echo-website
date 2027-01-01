@@ -1869,7 +1869,7 @@
   },
   "applicationProjection": {
     "repository": "https://github.com/EchoYue-lp/echo-agent-cli",
-    "reviewedRevision": "e5b33e17aad8b7306f65989b396ebf1b348b4990",
+    "reviewedRevision": "15c35282f076cd65413cd9ccf3da8b55164ec628",
     "status": "source-reviewed-with-execution-limitations",
     "authority": "已核对 ACP 进程与会话恢复、跨入口活动查询、记忆证据、技能审阅和原生历史导入。完整产品文档以 echo-agent-cli/docs 为准。真实设备与模型服务需单独验收。",
     "sourceFiles": [

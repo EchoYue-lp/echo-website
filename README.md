@@ -8,7 +8,9 @@
 
 框架文档同步到 [echo-agent #211](https://github.com/EchoYue-lp/echo-agent/pull/211) 合并提交 `5fc04343`，包括 [#210](https://github.com/EchoYue-lp/echo-agent/pull/210) 新增的 ACP 会话指南和 ADR 0128。Echo 产品说明依据 [echo-agent-cli #23](https://github.com/EchoYue-lp/echo-agent-cli/pull/23) 合并提交 `e5b33e17`，涵盖跨入口活动查询、记忆和技能审阅、独立 ACP 进程及历史导入校验。完整来源和逐文件摘要见 [docs-sync-manifest.json](docs-sync-manifest.json)。
 
-在同级的框架与应用检出对应提交并保持工作树干净，运行以下检查。
+[echo-agent-cli #24](https://github.com/EchoYue-lp/echo-agent-cli/pull/24) 仅调整 Rust CI 工作流。应用来源已复核至合并提交 `15c35282`，产品说明沿用 #23 的内容。
+
+在同级的框架与应用仓库检出清单中的提交并保持工作树干净，运行以下检查。
 
 ```sh
 npm run docs:check:source
