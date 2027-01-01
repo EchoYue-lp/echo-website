@@ -1033,4 +1033,12 @@ export const frameworkAdrDocs = [
     },
     filePath: './content/echo-agent/adr/0127-execution-kernel.md',
   },
+  {
+    slug: 'adr-0128-managed-acp-sessions',
+    title: {
+      zh: 'ADR 0128　标准 ACP v1 受管会话',
+      en: 'ADR 0128　标准 ACP v1 受管会话',
+    },
+    filePath: './content/echo-agent/adr/0128-managed-acp-sessions.md',
+  },
 ];

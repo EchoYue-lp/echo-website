@@ -65,6 +65,7 @@ Each capability below is grounded in a production binding in the current applica
 - 插件系统 | echo-agent 文档: https://echo-agent.dev/docs/plugin-system
 - Graph 工作流 | echo-agent 文档: https://echo-agent.dev/docs/graph-workflow
 - 工厂模式 | echo-agent 文档: https://echo-agent.dev/docs/factory-modes
+- ACP 会话与恢复 | echo-agent 文档: https://echo-agent.dev/docs/acp
 - MCP 协议 | echo-agent 文档: https://echo-agent.dev/docs/mcp
 - Web 工具 | echo-agent 文档: https://echo-agent.dev/docs/web-tools
 - 常用工具 | echo-agent 文档: https://echo-agent.dev/docs/common-tools
@@ -216,6 +217,7 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0125 内容池只读盘点与隔离回收试验 | echo-agent 文档: https://echo-agent.dev/docs/adr-0125-content-pool-inventory
 - ADR 0126 受审技能在原准备事务核对宿主来源 | echo-agent 文档: https://echo-agent.dev/docs/adr-0126-reviewed-skill-prepare-check
 - ADR 0127　一个执行者与可恢复的执行回执 | echo-agent 文档: https://echo-agent.dev/docs/adr-0127-execution-kernel
+- ADR 0128　标准 ACP v1 受管会话 | echo-agent 文档: https://echo-agent.dev/docs/adr-0128-managed-acp-sessions
 - 知识库概述 | echo-agent 文档: https://echo-agent.dev/docs/knowledge-overview
 - Agent 设计模式 | echo-agent 文档: https://echo-agent.dev/docs/agent-patterns
 - MCP 协议深入 | echo-agent 文档: https://echo-agent.dev/docs/mcp-protocol-deep-dive
@@ -255,6 +257,7 @@ Each capability below is grounded in a production binding in the current applica
 - Plugins | echo-agent Documentation: https://echo-agent.dev/en/docs/plugin-system
 - Graph Workflow | echo-agent Documentation: https://echo-agent.dev/en/docs/graph-workflow
 - Factory Modes | echo-agent Documentation: https://echo-agent.dev/en/docs/factory-modes
+- ACP sessions and recovery | echo-agent Documentation: https://echo-agent.dev/en/docs/acp
 - MCP Protocol | echo-agent Documentation: https://echo-agent.dev/en/docs/mcp
 - Web Tools | echo-agent Documentation: https://echo-agent.dev/en/docs/web-tools
 - Common Tools | echo-agent Documentation: https://echo-agent.dev/en/docs/common-tools
@@ -406,6 +409,7 @@ Each capability below is grounded in a production binding in the current applica
 - ADR 0125 内容池只读盘点与隔离回收试验 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0125-content-pool-inventory
 - ADR 0126 受审技能在原准备事务核对宿主来源 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0126-reviewed-skill-prepare-check
 - ADR 0127　一个执行者与可恢复的执行回执 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0127-execution-kernel
+- ADR 0128　标准 ACP v1 受管会话 | echo-agent Documentation: https://echo-agent.dev/en/docs/adr-0128-managed-acp-sessions
 - Knowledge Base Overview | echo-agent Documentation: https://echo-agent.dev/en/docs/knowledge-overview
 - Agent Design Patterns | echo-agent Documentation: https://echo-agent.dev/en/docs/agent-patterns
 - MCP Protocol Deep Dive | echo-agent Documentation: https://echo-agent.dev/en/docs/mcp-protocol-deep-dive

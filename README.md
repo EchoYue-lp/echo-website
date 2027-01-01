@@ -4,9 +4,9 @@
 
 品牌展示沿用 `/eko` 路由，官网、发现索引与文档首页展示新名称和音标。框架镜像与产品投影分别记录其真实来源身份。
 
-## R04 主线文档来源
+## 当前文档来源
 
-本轮框架镜像绑定 [echo-agent #209](https://github.com/EchoYue-lp/echo-agent/pull/209) 合并提交 `41d2706a`，产品投影绑定 [echo-agent-cli #22](https://github.com/EchoYue-lp/echo-agent-cli/pull/22) 合并提交 `d1fd5255`。完整来源和逐文件摘要见 [docs-sync-manifest.json](docs-sync-manifest.json)。文档同步不代表已发布或部署。
+框架文档同步到 [echo-agent #211](https://github.com/EchoYue-lp/echo-agent/pull/211) 合并提交 `5fc04343`，包括 [#210](https://github.com/EchoYue-lp/echo-agent/pull/210) 新增的 ACP 会话指南和 ADR 0128。Echo 产品说明依据 [echo-agent-cli #23](https://github.com/EchoYue-lp/echo-agent-cli/pull/23) 合并提交 `e5b33e17`，涵盖跨入口活动查询、记忆和技能审阅、独立 ACP 进程及历史导入校验。完整来源和逐文件摘要见 [docs-sync-manifest.json](docs-sync-manifest.json)。
 
 在同级的框架与应用检出对应提交并保持工作树干净，运行以下检查。
 
@@ -16,6 +16,10 @@ npm run verify
 ```
 
 仅预览未提交文档时使用 `--worktree-snapshot`。这会将来源标为 `uncommitted-worktree-candidate`。主线提交需重新绑定已核实的 Git 修订并校验来源。
+
+## R04 历史来源
+
+框架镜像对应 [echo-agent #209](https://github.com/EchoYue-lp/echo-agent/pull/209) 合并提交 `41d2706a`，产品说明对应 [echo-agent-cli #22](https://github.com/EchoYue-lp/echo-agent-cli/pull/22) 合并提交 `d1fd5255`。
 
 ## 历史来源与发行边界（2026-12-16）
 

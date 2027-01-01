@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "framework": {
     "repository": "https://github.com/EchoYue-lp/echo-agent",
-    "revision": "41d2706a596ff50e9b9f400e68f53a94811926a0",
+    "revision": "5fc04343f602c53ff2dbb7100ccc3419c439db34",
     "authority": "Framework documents with matching English and Chinese source paths are copied without semantic edits. Language-specific contributor material remains authoritative upstream.",
     "files": [
       {
@@ -219,6 +219,11 @@
         "sourcePath": "docs/en/43-data-output-format.md",
         "destination": "src/docs/content/echo-agent/en/43-data-output-format.md",
         "sha256": "c33495dc811a330599ff2095aa2146490890d8b7bd762a589f4cf708e7c0ed4b"
+      },
+      {
+        "sourcePath": "docs/en/44-acp-sessions.md",
+        "destination": "src/docs/content/echo-agent/en/44-acp-sessions.md",
+        "sha256": "c4f36d5d52a1876b9149da7e3f0ff9f13faac975e0270b918eb228bda228527f"
       },
       {
         "sourcePath": "docs/adr/0001-channel-session-sender-scope.md",
@@ -866,6 +871,11 @@
         "sha256": "3808e9864e8621e0a64c5d0f6afb67d5f7d45b4fbbe936076bdf434093f964ef"
       },
       {
+        "sourcePath": "docs/adr/0128-managed-acp-sessions.md",
+        "destination": "src/docs/content/echo-agent/en/adr/0128-managed-acp-sessions.md",
+        "sha256": "03e739b3ab1352289cca3a44cc391e70885bacc2768b682486cb1f4228cce5d2"
+      },
+      {
         "sourcePath": "docs/en/architecture.md",
         "destination": "src/docs/content/echo-agent/en/architecture.md",
         "sha256": "c07080846b2956f818bebeb22ebb1906c31cd4f300016baec983d2eabd7b0161"
@@ -913,7 +923,7 @@
       {
         "sourcePath": "docs/en/README.md",
         "destination": "src/docs/content/echo-agent/en/README.md",
-        "sha256": "ee8710ba25617e0a6c014fd58aae814012146a138f8c69b18cffbd7c8def281b"
+        "sha256": "a4efc0ff5d0aaac3bda3d950ce4d3a8c9104838375547c1a18e0d8e14855833e"
       },
       {
         "sourcePath": "docs/en/security.md",
@@ -1139,6 +1149,11 @@
         "sourcePath": "docs/zh/43-data-output-format.md",
         "destination": "src/docs/content/echo-agent/zh/43-data-output-format.md",
         "sha256": "af60248b57f23ea9eba45277bb728687bbb4f436d56145e85e822f64893e0707"
+      },
+      {
+        "sourcePath": "docs/zh/44-acp-sessions.md",
+        "destination": "src/docs/content/echo-agent/zh/44-acp-sessions.md",
+        "sha256": "a14c94f4c7da4b2e6dff91540e51b9f42f7909c46e873bc8bf3332a2d01fd868"
       },
       {
         "sourcePath": "docs/adr/0001-channel-session-sender-scope.md",
@@ -1786,6 +1801,11 @@
         "sha256": "3808e9864e8621e0a64c5d0f6afb67d5f7d45b4fbbe936076bdf434093f964ef"
       },
       {
+        "sourcePath": "docs/adr/0128-managed-acp-sessions.md",
+        "destination": "src/docs/content/echo-agent/zh/adr/0128-managed-acp-sessions.md",
+        "sha256": "03e739b3ab1352289cca3a44cc391e70885bacc2768b682486cb1f4228cce5d2"
+      },
+      {
         "sourcePath": "docs/zh/architecture.md",
         "destination": "src/docs/content/echo-agent/zh/architecture.md",
         "sha256": "065c644ed590e9ed522a1efaba0c812a72beebf21572c0e6c620227c5e965e8b"
@@ -1833,7 +1853,7 @@
       {
         "sourcePath": "docs/zh/README.md",
         "destination": "src/docs/content/echo-agent/zh/README.md",
-        "sha256": "e2892d2f0aa80a74255f18ff96297424260993320ae1d25a0d3cd918e151158c"
+        "sha256": "54ee1f7ecf3935013aa01716627336f54dbc153ab9280b47cb8b0f005532f01c"
       },
       {
         "sourcePath": "docs/zh/security.md",
@@ -1849,9 +1869,9 @@
   },
   "applicationProjection": {
     "repository": "https://github.com/EchoYue-lp/echo-agent-cli",
-    "reviewedRevision": "d1fd52558fcfbef0d11b28431e24dde5d7cd01e2",
+    "reviewedRevision": "e5b33e17aad8b7306f65989b396ebf1b348b4990",
     "status": "source-reviewed-with-execution-limitations",
-    "authority": "已核对 Echo 格式 12 的存储与恢复、工作区、定时任务与执行边界。完整产品文档以 echo-agent-cli/docs 为准。真实设备、外部投递与发布状态单独验证。",
+    "authority": "已核对 ACP 进程与会话恢复、跨入口活动查询、记忆证据、技能审阅和原生历史导入。完整产品文档以 echo-agent-cli/docs 为准。真实设备与模型服务需单独验收。",
     "sourceFiles": [
       {
         "sourcePath": "docs/en/adr/0001-agent-collaboration.md",
@@ -2462,6 +2482,10 @@
         "sha256": "4bbaafb5dc9502ac056dad3490d1d15e83f0ac61c70518750a7c343e8bc05df5"
       },
       {
+        "sourcePath": "docs/zh/adr/0084-acp-stdio-host.md",
+        "sha256": "d0b1fc84c0cf8afe26fd657eb065a286e2ad814c6e67d6ff520fa11fca98f0ba"
+      },
+      {
         "sourcePath": "docs/zh/architecture/overview.md",
         "sha256": "8016391f5ea7389b15c49c512e27f427ed7db95ab8915a44130274b36ea36617"
       },
@@ -2471,7 +2495,7 @@
       },
       {
         "sourcePath": "docs/zh/architecture/persistence.md",
-        "sha256": "377b61dab319ff2a5e43bef09284798299f181faa2f4f563b3cf91e23d420d4e"
+        "sha256": "72bdf81dcd9ca90ca2893f183e86e2e4499c20e32b355e00984e996d140d7c92"
       },
       {
         "sourcePath": "docs/zh/architecture/providers.md",
@@ -2526,6 +2550,10 @@
         "sha256": "caa39f127b0b3ee3fd5b2ec200e13d25c74a038bdc24e4c93b02a4d6df6484ca"
       },
       {
+        "sourcePath": "docs/zh/operations/acp.md",
+        "sha256": "222a55c606c6b479d173f719da99cd861e31ae0b841dcc89f8cc4f817682fc79"
+      },
+      {
         "sourcePath": "docs/zh/operations/skill-sync.md",
         "sha256": "fbdcf2a2505c96cbb9354b1650d88651b40b6596f10c13753d8704fa6f6177cc"
       },
@@ -2535,7 +2563,7 @@
       },
       {
         "sourcePath": "docs/zh/README.md",
-        "sha256": "257f9d3d0e114e188b29c8423dbcb7f3a21b5facbf2d5b46ca5db27c1ef46d4c"
+        "sha256": "92bb72c246634b4c508a10ae3231c5c210ececa583467a9946a9ef70d7291371"
       }
     ],
     "files": [
@@ -2557,7 +2585,7 @@
       },
       {
         "destination": "src/docs/content/eko/zh/capabilities.md",
-        "sha256": "f7a678ab23807784479c1a2fbecac29e8c82823d55f88d74744c8020226f7c32"
+        "sha256": "83e3a4085f7bfb4a2fbabdd3369eabc7a1dae58c6909940151b201c83295f830"
       },
       {
         "destination": "src/docs/content/eko/zh/getting-started.md",
@@ -2569,7 +2597,7 @@
       },
       {
         "destination": "src/docs/content/eko/zh/storage.md",
-        "sha256": "c7cb84b7b7384cfedeb5711bce975e639762a1b1ffa4cf1d7944aeda3ec1128c"
+        "sha256": "fc32cd4f76984b4c3bb613954f82808a4bec597d0e0fc7cfaf3fbdf86ffc0e6f"
       }
     ]
   }
