@@ -4,7 +4,7 @@ import { frameworkAdrDocs } from './docs/framework-adrs.generated';
 import { getStaticRoutes, renderStaticRoute } from './static-site';
 
 describe('static route registry', () => {
-  it('prerenders the verified ICP filing on all four homepages without JavaScript', async () => {
+  it('prerenders both verified filings on all four homepages without JavaScript', async () => {
     const homes = getStaticRoutes().filter((route) => route.view === 'home');
     expect(homes.map((route) => route.path).sort()).toEqual(['/', '/eko', '/en', '/en/eko']);
     for (const route of homes) {
@@ -13,6 +13,12 @@ describe('static route registry', () => {
       const links = document.querySelectorAll('footer a[href="https://beian.miit.gov.cn/"]');
       expect(links).toHaveLength(1);
       expect(links[0].textContent).toBe('陕ICP备2026014561号-1');
+      const securityLinks = document.querySelectorAll(
+        'footer a[href="https://beian.mps.gov.cn/#/query/webSearch?code=61072302000182"]',
+      );
+      expect(securityLinks).toHaveLength(1);
+      expect(securityLinks[0].textContent).toBe('陕公网安备61072302000182号');
+      expect(securityLinks[0].querySelector('img')?.getAttribute('src')).toBe('/mps-filing.png');
     }
   });
 

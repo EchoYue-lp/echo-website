@@ -57,20 +57,32 @@ test('product navigation and language survive a direct route', async ({ page }, 
   await page.screenshot({ path: testInfo.outputPath('eko-home-final.png'), fullPage: false });
 });
 
-test('the ICP link stays visible and fits the footer across products and languages', async ({
-  page,
-}) => {
+test('both filing links fit the footer across products and languages', async ({ page }) => {
   const footer = page.getByRole('contentinfo');
-  const filing = footer.getByRole('link', { name: '陕ICP备2026014561号-1', exact: true });
+  const filings = [
+    ['陕ICP备2026014561号-1', 'https://beian.miit.gov.cn/'],
+    [
+      '陕公网安备61072302000182号',
+      'https://beian.mps.gov.cn/#/query/webSearch?code=61072302000182',
+    ],
+  ] as const;
   for (const path of ['/', '/eko', '/en', '/en/eko']) {
     await page.goto(path);
     await expect(page.getByRole('tab', { selected: true })).toBeVisible();
-    await expect(filing).toBeVisible();
-    await expect(filing).toHaveAttribute('href', 'https://beian.miit.gov.cn/');
-    await expect(filing).toHaveAttribute('target', '_blank');
-    await expect(filing).toHaveAttribute('rel', /\bnoopener\b/);
-    await filing.scrollIntoViewIfNeeded();
-    await expect(filing).toBeInViewport({ ratio: 1 });
+    for (const [name, url] of filings) {
+      const filing = footer.getByRole('link', { name, exact: true });
+      await expect(filing).toBeVisible();
+      await expect(filing).toHaveAttribute('href', url);
+      await expect(filing).toHaveAttribute('target', '_blank');
+      await expect(filing).toHaveAttribute('rel', /\bnoopener\b/);
+      await filing.scrollIntoViewIfNeeded();
+      await expect(filing).toBeInViewport({ ratio: 1 });
+    }
+    const badge = footer.locator('img[src="/mps-filing.png"]');
+    await expect(badge).toBeVisible();
+    await expect
+      .poll(() => badge.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
     expect(await footer.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
   }
 });
