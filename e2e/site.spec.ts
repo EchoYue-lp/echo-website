@@ -57,6 +57,24 @@ test('product navigation and language survive a direct route', async ({ page }, 
   await page.screenshot({ path: testInfo.outputPath('eko-home-final.png'), fullPage: false });
 });
 
+test('the ICP link stays visible and fits the footer across products and languages', async ({
+  page,
+}) => {
+  const footer = page.getByRole('contentinfo');
+  const filing = footer.getByRole('link', { name: '陕ICP备2026014561号-1', exact: true });
+  for (const path of ['/', '/eko', '/en', '/en/eko']) {
+    await page.goto(path);
+    await expect(page.getByRole('tab', { selected: true })).toBeVisible();
+    await expect(filing).toBeVisible();
+    await expect(filing).toHaveAttribute('href', 'https://beian.miit.gov.cn/');
+    await expect(filing).toHaveAttribute('target', '_blank');
+    await expect(filing).toHaveAttribute('rel', /\bnoopener\b/);
+    await filing.scrollIntoViewIfNeeded();
+    await expect(filing).toBeInViewport({ ratio: 1 });
+    expect(await footer.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
+});
+
 test('legacy English query redirects to the independent English path', async ({ page }) => {
   await page.goto('/eko?lang=en');
   await expect(page).toHaveURL(/\/en\/eko$/);
