@@ -749,7 +749,7 @@ export default function HomePage({ language, product }: { language: Language; pr
       </section>
 
       <footer className="border-t border-white/10 bg-[#0b0d0c]" role="contentinfo">
-        <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-8 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-5 py-5 text-sm text-zinc-400 sm:px-8 md:flex-row md:gap-6">
           <div className="flex items-center gap-3">
             {product === 'eko' ? (
               <img
@@ -764,7 +764,7 @@ export default function HomePage({ language, product }: { language: Language; pr
             )}
             <span>Echo · {copy.title}</span>
           </div>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 md:ml-auto">
             <a className="hover:text-white" href={withLanguage(docsPath, language)}>
               {copy.docsLabel}
             </a>
@@ -777,6 +777,19 @@ export default function HomePage({ language, product }: { language: Language; pr
               <Github aria-hidden="true" className="size-4" /> GitHub
             </a>
           </div>
+          <a
+            href="https://beian.miit.gov.cn/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title={
+              language === 'zh'
+                ? '在工信部查询 echo2ai.com 的备案信息'
+                : 'Look up the ICP filing for echo2ai.com on the MIIT website'
+            }
+            className="inline-flex min-h-8 items-center whitespace-nowrap text-xs hover:text-white"
+          >
+            <span lang="zh-CN">陕ICP备2026014561号-1</span>
+          </a>
         </div>
       </footer>
     </main>

@@ -1,9 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { getAllSlugs } from './docs/registry';
 import { frameworkAdrDocs } from './docs/framework-adrs.generated';
-import { getStaticRoutes } from './static-site';
+import { getStaticRoutes, renderStaticRoute } from './static-site';
 
 describe('static route registry', () => {
+  it('prerenders the verified ICP filing on all four homepages without JavaScript', async () => {
+    const homes = getStaticRoutes().filter((route) => route.view === 'home');
+    expect(homes.map((route) => route.path).sort()).toEqual(['/', '/eko', '/en', '/en/eko']);
+    for (const route of homes) {
+      const html = await renderStaticRoute(route);
+      const document = new DOMParser().parseFromString(html, 'text/html');
+      const links = document.querySelectorAll('footer a[href="https://beian.miit.gov.cn/"]');
+      expect(links).toHaveLength(1);
+      expect(links[0].textContent).toBe('陕ICP备2026014561号-1');
+    }
+  });
+
   it('publishes every product, language, landing, and documentation slug once', () => {
     const routes = getStaticRoutes();
     const paths = routes.map((route) => route.path);
